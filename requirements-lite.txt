@@ -1,0 +1,13 @@
+google-genai
+pydantic
+python-dotenv
+rich
+pymupdf
+pdfplumber
+pytest
+fastapi
+uvicorn
+streamlit
+python-multipart
+requests
+httpx

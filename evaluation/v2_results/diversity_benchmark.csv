@@ -1,0 +1,11 @@
+id,method,source_recall_at_5,complete_source_coverage,retrieved_sources,latency_seconds
+Q021,lite_baseline,0.5,False,"['DenseNet_2016.pdf', 'EfficientNet_2019.pdf']",0.00519701899975189
+Q021,lite_diverse,1.0,True,"['DenseNet_2016.pdf', 'ResNet_2015.pdf', 'VisionTransformer_2020.pdf']",0.0257249980004417
+Q022,lite_baseline,0.5,False,"['GoogLeNet_2014.pdf', 'MobileNetV2_2018.pdf']",0.0035729699993680697
+Q022,lite_diverse,1.0,True,"['MobileNetV2_2018.pdf', 'MobileNet_2017.pdf']",0.02080597799977113
+Q023,lite_baseline,1.0,True,"['GoogLeNet_2014.pdf', 'VGG_2014.pdf']",0.01370265900004597
+Q023,lite_diverse,1.0,True,"['GoogLeNet_2014.pdf', 'VGG_2014.pdf']",0.02346373799991852
+Q024,lite_baseline,0.5,False,"['GoogLeNet_2014.pdf', 'VisionTransformer_2020.pdf']",0.010533569000472198
+Q024,lite_diverse,1.0,True,"['EfficientNet_2019.pdf', 'GoogLeNet_2014.pdf', 'VisionTransformer_2020.pdf']",0.023639817998628132
+Q025,lite_baseline,1.0,True,"['MobileNetV2_2018.pdf', 'ResNet_2015.pdf']",0.008439298999292077
+Q025,lite_diverse,1.0,True,"['MobileNetV2_2018.pdf', 'ResNet_2015.pdf']",0.02404013800151006

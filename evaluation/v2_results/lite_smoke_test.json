@@ -1,0 +1,32 @@
+{
+  "profile": "lite",
+  "test_type": "end_to_end_smoke_test",
+  "questions": 4,
+  "status_matches": 4,
+  "status_accuracy": 1.0,
+  "average_latency_seconds": 3.694,
+  "total_api_calls": 6,
+  "results": [
+    {
+      "question": "EfficientNet-B0 parameters",
+      "status": "SUPPORTED",
+      "latency": 5.609
+    },
+    {
+      "question": "ResNet degradation",
+      "status": "SUPPORTED",
+      "latency": 6.44
+    },
+    {
+      "question": "Private dataset accuracy",
+      "status": "ABSTAINED",
+      "latency": 1.81
+    },
+    {
+      "question": "Best architecture",
+      "status": "AMBIGUOUS",
+      "latency": 0.917
+    }
+  ],
+  "limitation": "Small smoke test, not a full benchmark."
+}

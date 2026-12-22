@@ -1,0 +1,6 @@
+id,baseline_recall,decomposed_recall_at_5,full_context_recall,context_chunks,subqueries
+Q021,0.5,1.0,1.0,18,"['Compare the connectivity of ResNet and DenseNet as described in their original papers.', 'connectivity of ResNet original paper', 'connectivity of DenseNet original paper']"
+Q022,0.5,1.0,1.0,16,"['Compare the original MobileNet and MobileNetV2 architectural building blocks.', 'original MobileNet architectural building blocks', 'MobileNetV2 architectural building blocks']"
+Q023,1.0,1.0,1.0,18,"['How do VGG and GoogLeNet differ in their convolutional architecture?', 'VGG convolutional architecture', 'GoogLeNet convolutional architecture']"
+Q024,0.5,1.0,1.0,16,"['Compare the architectural principles of EfficientNet and Vision Transformer.', 'EfficientNet architectural principles', 'Vision Transformer architectural principles']"
+Q025,0.5,1.0,1.0,13,"['Compare the original ResNet residual block with the MobileNetV2 inverted residual block.', 'original ResNet residual block', 'MobileNetV2 inverted residual block']"

@@ -1,0 +1,7 @@
+{
+  "total_citations": 58,
+  "matched_citations": 58,
+  "original_page_quotation_match_rate": 1.0,
+  "method": "Normalized quotation matching against original PDF page text",
+  "limitation": "Quotation presence does not independently establish semantic claim support."
+}

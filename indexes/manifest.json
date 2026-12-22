@@ -1,0 +1,9 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "total_vectors": 473,
+  "chunks_sha256": "8bf8022244f67758f985bc6a1c749fd3bfd4d6215e4ddb11187b2b621d8fd8b0",
+  "index_sha256": "c0d43d5591a38ff35423e0b50b3e02a3bb818099e6f605b31843f5cfbe5be6fa",
+  "metadata_sha256": "7a8f84ffaa4dcaeb512ba7be796c6865f6a1b0283cad7f1d6436849094118185",
+  "build_seconds": 47.6
+}

@@ -1,0 +1,44 @@
+{
+  "method": "Manual review of generated answers and cited quotations",
+  "sample_size": 5,
+  "selection": "Representative numerical, table and cross-document questions",
+  "results": [
+    {
+      "id": "Q009",
+      "answer_correct": true,
+      "evidence_support": true,
+      "source_coverage_complete": true
+    },
+    {
+      "id": "Q015",
+      "answer_correct": true,
+      "evidence_support": true,
+      "source_coverage_complete": true
+    },
+    {
+      "id": "Q017",
+      "answer_correct": true,
+      "evidence_support": true,
+      "source_coverage_complete": true
+    },
+    {
+      "id": "Q021",
+      "answer_correct": true,
+      "evidence_support": true,
+      "source_coverage_complete": false,
+      "note": "Correct comparison, but only DenseNet was cited."
+    },
+    {
+      "id": "Q025",
+      "answer_correct": true,
+      "evidence_support": true,
+      "source_coverage_complete": true
+    }
+  ],
+  "summary": {
+    "sample_answer_correctness": 1.0,
+    "sample_evidence_support": 1.0,
+    "sample_complete_source_coverage": 0.8
+  },
+  "limitation": "Small purposively selected sample reviewed from answers and quotations, not a full independent semantic audit of all 40 questions."
+}

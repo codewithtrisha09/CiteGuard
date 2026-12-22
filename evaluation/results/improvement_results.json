@@ -1,0 +1,184 @@
+[
+  {
+    "id": "Q003",
+    "question": "How does DenseNet connect its layers?",
+    "expected_status": "SUPPORTED",
+    "actual_status": "SUPPORTED",
+    "answer": "DenseNet connects all layers directly with each other to ensure maximum information flow, where each layer obtains additional inputs from all preceding layers and passes on its own feature-maps to all subsequent layers. [DenseNet_2016.pdf, p. 2]\n\nRather than combining features through summation, DenseNet combines features by concatenating them. [DenseNet_2016.pdf, p. 2]\n\nThe l-th layer receives the feature-maps of all preceding layers as input through concatenation: x_l = H_l([x_0, x_1, ..., x_{l-1}]). [DenseNet_2016.pdf, p. 3]",
+    "regeneration_attempted": false,
+    "initial_validation_errors": [],
+    "final_validation_errors": [],
+    "citations": [
+      {
+        "chunk_id": "chunk_db580a03e29fee40",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "section_title": "1. Introduction",
+        "quote": "to ensure maximum information \ufb02ow between layers in the network, we connect all layers (with matching feature-map sizes) directly with each other. To preserve the feed-forward nature, each layer obtains additional inputs from all preceding layers and passes on its own feature-maps to all subsequent layers."
+      },
+      {
+        "chunk_id": "chunk_db580a03e29fee40",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "section_title": "1. Introduction",
+        "quote": "Crucially, in contrast to ResNets, we never combine features through summation before they are passed into a layer; instead, we combine features by concatenating them."
+      },
+      {
+        "chunk_id": "chunk_3f638b3d2516c4bf",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 3,
+        "section_title": "3. DenseNets",
+        "quote": "Consequently, the \u2113th layer receives the feature-maps of all preceding layers, x0, . . . , x\u2113\u22121, as input: x\u2113= H\u2113([x0, x1, . . . , x\u2113\u22121]), (2) where [x0, x1, . . . , x\u2113\u22121] refers to the concatenation of the feature-maps produced in layers 0, . . . , \u2113\u22121."
+      }
+    ],
+    "latency_seconds": 14.092
+  },
+  {
+    "id": "Q006",
+    "question": "What is compound scaling in EfficientNet?",
+    "expected_status": "SUPPORTED",
+    "actual_status": "SUPPORTED",
+    "answer": "Compound scaling is a method that uniformly scales network width, depth, and resolution with a set of fixed scaling coefficients rather than arbitrarily scaling only one of these factors. [EfficientNet_2019.pdf, p. 1] [EfficientNet_2019.pdf, p. 2]\n\nIf you want to use 2^N times more computational resources, you can increase network depth by alpha^N, width by beta^N, and image size by gamma^N, where alpha, beta, and gamma are constant coefficients determined by a small grid search on the original small model. [EfficientNet_2019.pdf, p. 2]\n\nThe compound scaling method is intuitive because larger input images require greater network depth to increase the receptive field and greater network width to capture more fine-grained patterns. [EfficientNet_2019.pdf, p. 2]",
+    "regeneration_attempted": false,
+    "initial_validation_errors": [],
+    "final_validation_errors": [],
+    "citations": [
+      {
+        "chunk_id": "chunk_b1a06b5b642589a0",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "section_title": "1. Introduction",
+        "quote": "Unlike conventional practice that arbitrary scales these factors, our method uniformly scales network width, depth,"
+      },
+      {
+        "chunk_id": "chunk_0771886305100201",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "section_title": "1. Introduction",
+        "quote": "(e) is our proposed compound scaling method that uniformly scales all three dimensions with a \ufb01xed ratio. and resolution with a set of \ufb01xed scaling coef\ufb01cients."
+      },
+      {
+        "chunk_id": "chunk_0771886305100201",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "section_title": "1. Introduction",
+        "quote": "For example, if we want to use 2N times more computational resources, then we can simply increase the network depth by \u03b1N, width by \u03b2N, and image size by \u03b3N, where \u03b1, \u03b2, \u03b3 are constant coef\ufb01cients determined by a small grid search on the original small model."
+      },
+      {
+        "chunk_id": "chunk_0771886305100201",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "section_title": "1. Introduction",
+        "quote": "Intuitively, the compound scaling method makes sense because if the input image is bigger, then the network needs more layers to increase the receptive \ufb01eld and more channels to capture more \ufb01ne-grained patterns on the bigger image."
+      }
+    ],
+    "latency_seconds": 11.321
+  },
+  {
+    "id": "Q010",
+    "question": "How many layers does VGG-16 contain with learnable weights?",
+    "expected_status": "SUPPORTED",
+    "actual_status": "ABSTAINED",
+    "answer": "The proposed answer failed citation validation.",
+    "regeneration_attempted": true,
+    "initial_validation_errors": [
+      "Claim 0: quotation not found in cited passage."
+    ],
+    "final_validation_errors": [
+      "Claim 0: quotation not found in cited passage."
+    ],
+    "citations": [],
+    "latency_seconds": 7.624
+  },
+  {
+    "id": "Q013",
+    "question": "What convolution kernel size is primarily used in VGG?",
+    "expected_status": "SUPPORTED",
+    "actual_status": "SUPPORTED",
+    "answer": "VGG uses 3 x 3 convolution filters in all layers. [VGG_2014.pdf, p. 1]",
+    "regeneration_attempted": true,
+    "initial_validation_errors": [
+      "Claim 0: quotation not found in cited passage."
+    ],
+    "final_validation_errors": [],
+    "citations": [
+      {
+        "chunk_id": "chunk_7723ed24e7b2bf76",
+        "filename": "VGG_2014.pdf",
+        "page_number": 1,
+        "section_title": "INTRODUCTION",
+        "quote": "(3 \u00d7 3) convolution \ufb01lters in all layers"
+      }
+    ],
+    "latency_seconds": 9.404
+  },
+  {
+    "id": "Q022",
+    "question": "Compare the original MobileNet and MobileNetV2 architectural building blocks.",
+    "expected_status": "SUPPORTED",
+    "actual_status": "PARTIAL",
+    "answer": "MobileNet is built primarily from depthwise separable filters as its core layers. [MobileNet_2017.pdf, p. 2]\n\nMobileNetV2 uses 3 x 3 depthwise separable convolutions. [MobileNetV2_2018.pdf, p. 2]\n\nMissing information: Detailed comparative architectural building blocks of the original MobileNet beyond the use of depthwise separable filters are not fully provided in the given evidence.",
+    "regeneration_attempted": false,
+    "initial_validation_errors": [],
+    "final_validation_errors": [],
+    "citations": [
+      {
+        "chunk_id": "chunk_475fe1d8b627a2f5",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "section_title": "3. MobileNet Architecture",
+        "quote": "In this section we \ufb01rst describe the core layers that MobileNet is built on which are depthwise separable \ufb01lters."
+      },
+      {
+        "chunk_id": "chunk_4a3765b025235548",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 2,
+        "section_title": "3.1. Depthwise Separable Convolutions",
+        "quote": "MobileNetV2 uses k = 3 (3 \u00d7 3 depthwise separable convolutions) so the computational"
+      }
+    ],
+    "latency_seconds": 30.841
+  },
+  {
+    "id": "Q023",
+    "question": "How do VGG and GoogLeNet differ in their convolutional architecture?",
+    "expected_status": "SUPPORTED",
+    "actual_status": "ABSTAINED",
+    "answer": "The provided documents do not contain sufficient evidence to answer this question.",
+    "regeneration_attempted": true,
+    "initial_validation_errors": [
+      "Claim 0: quotation not found in cited passage.",
+      "Claim 1: quotation not found in cited passage."
+    ],
+    "final_validation_errors": [],
+    "citations": [],
+    "latency_seconds": 13.881
+  },
+  {
+    "id": "Q024",
+    "question": "Compare the architectural principles of EfficientNet and Vision Transformer.",
+    "expected_status": "SUPPORTED",
+    "actual_status": "PARTIAL",
+    "answer": "Vision Transformer (ViT) processes an image by splitting it into fixed-size patches, linearly embedding them, adding position embeddings, and feeding the resulting sequence into a standard Transformer encoder without introducing image-specific inductive biases into the architecture apart from the initial patch extraction step. [VisionTransformer_2020.pdf, p. 3] [VisionTransformer_2020.pdf, p. 9]\n\nMissing information: No evidence is provided regarding the architectural principles of EfficientNet to compare against Vision Transformer.",
+    "regeneration_attempted": false,
+    "initial_validation_errors": [],
+    "final_validation_errors": [],
+    "citations": [
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "section_title": "RELATED WORK",
+        "quote": "We split an image into \ufb01xed-size patches, linearly embed each of them, add position embeddings, and feed the resulting sequence of vectors to a standard Transformer encoder."
+      },
+      {
+        "chunk_id": "chunk_a9df890d0200db5a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "section_title": "CONCLUSION",
+        "quote": "Unlike prior works using self-attention in computer vision, we do not introduce image-speci\ufb01c inductive biases into the architecture apart from the initial patch extraction step. Instead, we interpret an image as a sequence of patches and process it by a standard Transformer encoder as used in NLP."
+      }
+    ],
+    "latency_seconds": 23.316
+  }
+]

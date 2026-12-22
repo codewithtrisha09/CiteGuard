@@ -1,0 +1,214 @@
+[
+    {
+        "filename": "DenseNet_2016.pdf",
+        "size_mb": 1.09,
+        "pages": 9,
+        "words": 7238,
+        "characters": 44200,
+        "empty_pages": [],
+        "table_count": 11,
+        "table_pages": [
+            4,
+            5,
+            6,
+            7,
+            8
+        ],
+        "possible_two_column_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+        ],
+        "title": "DenseNet_2016",
+        "errors": [],
+        "status": "OK"
+    },
+    {
+        "filename": "EfficientNet_2019.pdf",
+        "size_mb": 0.89,
+        "pages": 11,
+        "words": 6966,
+        "characters": 43897,
+        "empty_pages": [],
+        "table_count": 4,
+        "table_pages": [
+            5,
+            6,
+            7,
+            8
+        ],
+        "possible_two_column_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+        ],
+        "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+        "errors": [],
+        "status": "OK"
+    },
+    {
+        "filename": "GoogLeNet_2014.pdf",
+        "size_mb": 1.16,
+        "pages": 12,
+        "words": 6458,
+        "characters": 41224,
+        "empty_pages": [],
+        "table_count": 13,
+        "table_pages": [
+            5,
+            6,
+            7,
+            9,
+            10
+        ],
+        "possible_two_column_pages": [],
+        "title": "GoogLeNet_2014",
+        "errors": [],
+        "status": "OK"
+    },
+    {
+        "filename": "MobileNet_2017.pdf",
+        "size_mb": 0.9,
+        "pages": 9,
+        "words": 5862,
+        "characters": 35616,
+        "empty_pages": [],
+        "table_count": 9,
+        "table_pages": [
+            2,
+            3,
+            4
+        ],
+        "possible_two_column_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+        ],
+        "title": "MobileNet_2017",
+        "errors": [],
+        "status": "OK"
+    },
+    {
+        "filename": "MobileNetV2_2018.pdf",
+        "size_mb": 1.47,
+        "pages": 14,
+        "words": 8616,
+        "characters": 52852,
+        "empty_pages": [],
+        "table_count": 8,
+        "table_pages": [
+            3,
+            5,
+            6,
+            7,
+            8
+        ],
+        "possible_two_column_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+        ],
+        "title": "MobileNetV2_2018",
+        "errors": [],
+        "status": "OK"
+    },
+    {
+        "filename": "ResNet_2015.pdf",
+        "size_mb": 0.78,
+        "pages": 12,
+        "words": 9805,
+        "characters": 59425,
+        "empty_pages": [],
+        "table_count": 20,
+        "table_pages": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            11,
+            12
+        ],
+        "possible_two_column_pages": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+        ],
+        "title": "ResNet_2015",
+        "errors": [],
+        "status": "OK"
+    },
+    {
+        "filename": "VGG_2014.pdf",
+        "size_mb": 0.19,
+        "pages": 14,
+        "words": 8760,
+        "characters": 54737,
+        "empty_pages": [],
+        "table_count": 0,
+        "table_pages": [],
+        "possible_two_column_pages": [],
+        "title": "VGG_2014",
+        "errors": [],
+        "status": "OK"
+    },
+    {
+        "filename": "VisionTransformer_2020.pdf",
+        "size_mb": 3.57,
+        "pages": 22,
+        "words": 10594,
+        "characters": 67133,
+        "empty_pages": [],
+        "table_count": 15,
+        "table_pages": [
+            3,
+            6,
+            7,
+            9,
+            18,
+            19,
+            20
+        ],
+        "possible_two_column_pages": [
+            7
+        ],
+        "title": "VisionTransformer_2020",
+        "errors": [],
+        "status": "OK"
+    }
+]

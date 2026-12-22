@@ -1,0 +1,53 @@
+{
+  "test_type": "controlled_synthetic_conflict",
+  "expected_status": "CONFLICT",
+  "actual_status": "CONFLICT",
+  "generated_response": {
+    "status": "CONFLICT",
+    "claims": [
+      {
+        "text": "Model Alpha achieved 85% top-1 accuracy on Dataset X using Protocol P and checkpoint C.",
+        "evidence": [
+          {
+            "chunk_id": "synthetic_conflict_001",
+            "quote": "Model Alpha achieved 85% top-1 accuracy on Dataset X using Protocol P and checkpoint C."
+          }
+        ]
+      },
+      {
+        "text": "Model Alpha achieved 91% top-1 accuracy on Dataset X using Protocol P and checkpoint C.",
+        "evidence": [
+          {
+            "chunk_id": "synthetic_conflict_002",
+            "quote": "Model Alpha achieved 91% top-1 accuracy on Dataset X using Protocol P and checkpoint C."
+          }
+        ]
+      }
+    ],
+    "missing_information": [],
+    "clarification": ""
+  },
+  "citation_validation": {
+    "valid": true,
+    "errors": []
+  },
+  "semantic_verification": {
+    "verdicts": [
+      {
+        "claim_index": 0,
+        "verdict": "SUPPORTED",
+        "reason": "The cited evidence explicitly states that Model Alpha achieved 85% top-1 accuracy on Dataset X using Protocol P and checkpoint C."
+      },
+      {
+        "claim_index": 1,
+        "verdict": "SUPPORTED",
+        "reason": "The cited evidence explicitly states that Model Alpha achieved 91% top-1 accuracy on Dataset X using Protocol P and checkpoint C."
+      }
+    ],
+    "question_coverage": "PARTIAL",
+    "conflict_detected": true,
+    "explanation": "The retrieved context contains contradictory sources reporting two different top-1 accuracy values (85% and 91%) for the same experimental setup. Both claims are individually supported by their respective sources, but they conflict with each other, meaning a single definitive answer cannot be established without resolving the contradiction."
+  },
+  "passed": true,
+  "limitation": "Tests generation and verification using synthetic evidence, not end-to-end PDF retrieval."
+}

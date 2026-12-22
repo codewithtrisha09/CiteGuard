@@ -1,0 +1,11 @@
+{
+  "documents": 8,
+  "records": 1981,
+  "total_chunks": 473,
+  "paragraph_chunks": 426,
+  "table_chunks": 47,
+  "average_chunk_words": 160.12,
+  "unique_chunk_ids": 473,
+  "processing_seconds": 20.21,
+  "errors": []
+}
