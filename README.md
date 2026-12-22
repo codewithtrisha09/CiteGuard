@@ -1,62 +1,1170 @@
-## CiteGuard V2 — End-to-End Research Intelligence Platform
 
-V2 extends the original evidence-grounded RAG pipeline into a locally runnable full-stack research application.
+# 🛡️ CiteGuard
 
-### New Features
+### Evidence-Grounded Scientific Document Intelligence Platform
 
-- Streamlit research workspace
-- FastAPI REST backend
-- SQLite document registry and persistent query history
-- Dynamic PDF upload, validation and deletion
-- SHA-256 duplicate detection
-- Automatic lightweight retrieval refresh
-- Interactive original PDF page viewer
-- Document-diverse retrieval
-- Lite, Standard and Full execution profiles
-- Resource-efficient BM25 retrieval without PyTorch or FAISS
-- Live corpus and response analytics
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)
+![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-LLM-4285F4?logo=google)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)
+![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
+![Tests](https://img.shields.io/badge/Development_Tests-48_Passed-brightgreen)
+![Version](https://img.shields.io/badge/Version-2.0-blueviolet)
 
-### Running the Application
+**Retrieve. Verify. Cite.**
 
-Recommended environment: Python 3.11.
+CiteGuard is an end-to-end Retrieval-Augmented Generation (RAG) platform designed for reliable scientific document question answering.
 
-Install lightweight dependencies:
+Unlike conventional PDF chatbots, CiteGuard prioritizes evidence-grounded responses, verifiable citations, explicit abstention, ambiguity handling, conflict detection, and measurable reliability.
+
+The system combines scientific PDF processing, resource-aware information retrieval, structured LLM generation, deterministic citation validation, semantic evidence verification, and an interactive research workspace.
+
+---
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Key Results](#key-results)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [Reliability Pipeline](#reliability-pipeline)
+- [Execution Profiles](#execution-profiles)
+- [Technology Stack](#technology-stack)
+- [Research Dataset](#research-dataset)
+- [Installation](#installation)
+- [Running the Application](#running-the-application)
+- [Example Queries](#example-queries)
+- [API Reference](#api-reference)
+- [Experimental Evaluation](#experimental-evaluation)
+- [Failure Analysis](#failure-analysis)
+- [Testing](#testing)
+- [Project Structure](#project-structure)
+- [Limitations](#limitations)
+- [Future Roadmap](#future-roadmap)
+
+---
+
+## Project Overview
+
+Scientific documents contain complex terminology, mathematical expressions, multi-column layouts, structured tables, and results reported under different experimental conditions.
+
+Traditional LLM-based document assistants may:
+
+- Generate unsupported scientific claims.
+- Fabricate citations or page numbers.
+- Misinterpret numerical results.
+- Ignore conflicting evidence.
+- Answer questions outside the available document corpus.
+- Fail to retrieve evidence from multiple documents.
+
+CiteGuard addresses these challenges through a multi-stage retrieval and verification architecture.
+
+Every accepted factual claim must be associated with retrieved evidence and supporting quotations. When evidence is insufficient or cannot be verified, the system explicitly abstains rather than presenting an unsupported answer.
+
+---
+
+## Key Results
+
+The original V1 pipeline was evaluated on eight computer vision research papers using a 40-question benchmark.
+
+| Metric | Result |
+|---|---:|
+| Research documents | 8 |
+| PDF pages | 103 |
+| Extracted words | 64,299 |
+| Evidence chunks | 473 |
+| Table chunks | 47 |
+| Best source Recall@5 | **96.55%** |
+| Baseline QA status accuracy | **82.50%** |
+| Original-page quotation match | **100% (58/58)** |
+| Citation ID validity | **100%** |
+| Abstention recall | **100%** |
+| Abstention precision | 66.67% |
+| Ambiguity status accuracy | **100%** |
+| Table-question status accuracy | **100%** |
+| Representative answer correctness | **5/5** |
+| Comparative retrieval experiments | 116 |
+| V2 development tests passed | **48** |
+
+> The quantitative benchmark results above belong to V1. V2 extends the system into a full-stack application and has undergone functional testing and smoke testing. A complete post-upgrade benchmark remains future work.
+
+---
+
+## Key Features
+
+### Document Intelligence
+
+- Dynamic multi-document PDF uploads.
+- Scientific text, heading, and table extraction.
+- Structure-aware document chunking.
+- Filename, page number, and section metadata preservation.
+- SHA-256 duplicate document detection.
+- PDF validation and document removal.
+- Persistent SQLite document registry.
+- Automatic Lite retrieval refresh after corpus changes.
+
+### Advanced Retrieval
+
+- Lightweight BM25 keyword retrieval.
+- MiniLM sentence embeddings.
+- FAISS vector similarity search.
+- Hybrid dense and sparse retrieval.
+- Reciprocal Rank Fusion (RRF).
+- Cross-encoder reranking.
+- Multi-part query decomposition.
+- Document-diverse evidence selection.
+- Resource-aware execution profiles.
+
+### Reliable Generation
+
+- Structured Gemini responses using Pydantic schemas.
+- Evidence-grounded answer generation.
+- Deterministic citation identifier validation.
+- Supporting quotation verification.
+- Safe citation identifier normalization.
+- Controlled citation regeneration.
+- Semantic claim verification.
+- Explicit abstention.
+- Ambiguity detection.
+- Cross-document conflict detection.
+
+### Full-Stack Application
+
+- Interactive Streamlit research workspace.
+- FastAPI REST backend.
+- Persistent SQLite query history.
+- Original PDF page viewer.
+- Expandable source evidence cards.
+- Dynamic document management.
+- Corpus statistics.
+- Response status and latency analytics.
+- Lightweight local execution without PyTorch or FAISS.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> UI[Streamlit Research Workspace]
+    UI <--> API[FastAPI REST Backend]
+
+    API --> DM[Document Management Service]
+    DM --> PV[PDF Validation and SHA-256 Deduplication]
+    PV --> PP[Scientific PDF Parsing]
+    PP --> SC[Structure-Aware Chunking]
+    SC --> CS[(Evidence Chunk Store)]
+
+    DM --> DB[(SQLite Document Registry)]
+    API --> QH[(SQLite Query History)]
+
+    API --> QA[Query Analysis and Decomposition]
+    QA --> RE[Resource-Aware Retrieval Engine]
+
+    CS --> RE
+
+    RE --> L[Lite - BM25]
+    RE --> S[Standard - Dense and Sparse]
+    RE --> F[Full - Hybrid and Reranking]
+
+    L --> DD[Evidence Selection]
+    S --> DD
+    F --> DD
+
+    DD --> G[Gemini Structured Generation]
+    G --> CV[Deterministic Citation Validation]
+    CV --> EV[Semantic Evidence Verification]
+    EV --> R[Final Response]
+
+    R --> API
+    API --> UI
+
+    classDef interface fill:#2563eb,color:#fff,stroke:#1d4ed8
+    classDef storage fill:#475569,color:#fff,stroke:#334155
+    classDef retrieval fill:#7c3aed,color:#fff,stroke:#6d28d9
+    classDef validation fill:#0f766e,color:#fff,stroke:#115e59
+    classDef generation fill:#b45309,color:#fff,stroke:#92400e
+
+    class U,UI,API interface
+    class CS,DB,QH storage
+    class RE,L,S,F,DD retrieval
+    class CV,EV,R validation
+    class G generation
+```
+
+The web application currently uses Lite retrieval with document-diverse evidence selection. Standard and Full retrieval profiles are available through the CLI.
+
+---
+
+## Reliability Pipeline
+
+CiteGuard uses multiple validation layers instead of trusting unrestricted LLM-generated answers.
+
+```mermaid
+flowchart TD
+    Q[Natural Language Question] --> RET[Retrieve Relevant Evidence]
+    RET --> GEN[Generate Structured Claims]
+    GEN --> NORM[Normalize Citation Identifiers]
+    NORM --> VALID{Citations Valid?}
+
+    VALID -->|No| RETRY[One Controlled Regeneration Attempt]
+    RETRY --> CHECK{Citations Valid Now?}
+
+    CHECK -->|No| ABS[Abstain]
+    CHECK -->|Yes| SEM[Semantic Evidence Verification]
+    VALID -->|Yes| SEM
+
+    SEM --> SUPPORT{Claims Supported?}
+    SUPPORT -->|No| ABS
+    SUPPORT -->|Yes| CONFLICT{Conflicting Evidence?}
+
+    CONFLICT -->|Yes| FLAG[Report Conflicting Claims]
+    CONFLICT -->|No| COVER{Question Coverage}
+
+    COVER -->|Complete| ANS[Supported Answer]
+    COVER -->|Partial| PART[Partial Answer]
+    COVER -->|None| ABS
+
+    classDef success fill:#15803d,color:#fff,stroke:#166534
+    classDef warning fill:#b45309,color:#fff,stroke:#92400e
+    classDef failure fill:#b91c1c,color:#fff,stroke:#991b1b
+    classDef process fill:#2563eb,color:#fff,stroke:#1d4ed8
+
+    class ANS success
+    class PART,FLAG,RETRY warning
+    class ABS failure
+    class RET,GEN,NORM,SEM process
+```
+
+Ambiguous questions can return a clarification request, while external API failures are reported separately as system errors.
+
+### Response Statuses
+
+| Status | Meaning |
+|---|---|
+| `SUPPORTED` | Claims passed citation and semantic validation. |
+| `PARTIAL` | Some requested information could not be supported. |
+| `ABSTAINED` | Evidence is insufficient or validation failed. |
+| `AMBIGUOUS` | The question requires additional clarification. |
+| `CONFLICT` | Comparable sources contain contradictory statements. |
+| `ERROR` | An external API or software failure occurred. |
+
+### Citation Validation
+
+The deterministic citation validator checks:
+
+1. Whether the cited chunk identifier exists.
+2. Whether the chunk belongs to the retrieved context.
+3. Whether a supporting quotation is present.
+4. Whether the quotation occurs in the cited passage after normalization.
+5. Whether the response structure is consistent with its declared status.
+
+Filename and page numbers are resolved programmatically from source metadata rather than generated freely by the LLM.
+
+A separate semantic verification pass evaluates whether the cited evidence supports the generated claims.
+
+These safeguards reduce unsupported generation but do not provide a mathematical guarantee of factual correctness.
+
+---
+
+## Execution Profiles
+
+CiteGuard supports three retrieval configurations for different hardware and resource requirements.
+
+| Capability | Lite | Standard | Full |
+|---|:---:|:---:|:---:|
+| BM25 retrieval | Yes | Yes | Yes |
+| Dense embeddings | No | Yes | Yes |
+| FAISS | No | Yes | Yes |
+| Hybrid retrieval | No | Yes | Yes |
+| Cross-encoder reranking | No | No | Yes |
+| Gemini generation | Yes | Yes | Yes |
+| Citation validation | Yes | Yes | Yes |
+| Semantic verification | Yes | Yes | Yes |
+| PyTorch required | No | Yes | Yes |
+| Resource requirement | Low | Medium | High |
+
+### Lite Mode
+
+Uses a standard-library BM25 implementation without requiring neural retrieval models.
+
+Designed for:
+
+- Low-resource laptops.
+- CPU-only execution.
+- Storage-constrained environments.
+- Lightweight local application deployment.
+
+### Standard Mode
+
+Combines dense semantic retrieval and sparse keyword retrieval using Reciprocal Rank Fusion.
+
+### Full Mode
+
+Adds cross-encoder reranking to the hybrid retrieval pipeline.
+
+All profiles retain the same core citation and evidence verification mechanisms.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Programming language | Python |
+| Frontend | Streamlit |
+| Backend | FastAPI, Uvicorn |
+| Database | SQLite |
+| PDF processing | PyMuPDF, pdfplumber |
+| Sparse retrieval | BM25 |
+| Dense retrieval | Sentence Transformers, MiniLM |
+| Vector indexing | FAISS |
+| Neural computation | PyTorch |
+| Ranking | Reciprocal Rank Fusion, Cross-Encoder |
+| Language model | Google Gemini |
+| Structured responses | Pydantic |
+| Evaluation | pandas, NumPy, matplotlib |
+| Testing | pytest |
+| CLI | argparse, Rich |
+| Development | Google Colab, VS Code |
+
+---
+
+## Research Dataset
+
+The initial evaluation corpus consists of eight influential computer vision research papers.
+
+| Paper | Year | Pages | Source |
+|---|---:|---:|---|
+| VGG | 2014 | 14 | [arXiv:1409.1556](https://arxiv.org/abs/1409.1556) |
+| GoogLeNet | 2014 | 12 | [arXiv:1409.4842](https://arxiv.org/abs/1409.4842) |
+| ResNet | 2015 | 12 | [arXiv:1512.03385](https://arxiv.org/abs/1512.03385) |
+| DenseNet | 2016 | 9 | [arXiv:1608.06993](https://arxiv.org/abs/1608.06993) |
+| MobileNet | 2017 | 9 | [arXiv:1704.04861](https://arxiv.org/abs/1704.04861) |
+| MobileNetV2 | 2018 | 14 | [arXiv:1801.04381](https://arxiv.org/abs/1801.04381) |
+| EfficientNet | 2019 | 11 | [arXiv:1905.11946](https://arxiv.org/abs/1905.11946) |
+| Vision Transformer | 2020 | 22 | [arXiv:2010.11929](https://arxiv.org/abs/2010.11929) |
+| **Total** | | **103** | |
+
+### Corpus Statistics
+
+| Attribute | Count |
+|---|---:|
+| Documents | 8 |
+| PDF pages | 103 |
+| Extracted words | 64,299 |
+| Detected table candidates | 80 |
+| Evidence chunks | 473 |
+| Table chunks | 47 |
+
+Table detection, section identification, and layout reconstruction are heuristic.
+
+The original research papers remain the intellectual property of their respective authors and rights holders.
+
+---
+
+## Installation
+
+### Prerequisites
+
+- Python 3.11 recommended.
+- Git.
+- Gemini API key.
+- Internet connectivity for LLM requests.
+
+A dedicated GPU is not required for Lite mode.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/codewithtrisha09/CiteGuard.git
+cd CiteGuard
+```
+
+### 2. Create a dedicated environment
+
+Using Conda:
+
+```bash
+conda create -n citeguard python=3.11 pip -y
+conda activate citeguard
+```
+
+Alternatively, using Python's virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+For the lightweight web application:
 
 ```bash
 python -m pip install -r requirements-lite.txt
 ```
 
-Create a `.env` file using `.env.example` and configure your Gemini API key.
+For neural retrieval and Full mode:
 
-Start the backend:
+```bash
+python -m pip install -r requirements.txt
+```
+
+The full dependency versions were originally recorded in Google Colab. Platform-specific adjustments may be necessary.
+
+### 4. Configure environment variables
+
+Create a `.env` file using `.env.example` as a template.
+
+```env
+GEMINI_API_KEY=your_api_key_here
+GEMINI_MODEL=gemini-3.1-flash-lite
+GEMINI_FALLBACK_MODEL=gemini-2.5-flash
+```
+
+Model availability depends on the Gemini API account and current service availability.
+
+Never commit API keys or `.env` files.
+
+### 5. Initialize the document registry
+
+The local SQLite database is excluded from version control.
+
+For a fresh clone containing the original PDF corpus and processed chunks, run the following Python code from the project root:
+
+```python
+import json
+from pathlib import Path
+
+import pymupdf
+
+from src.document_registry import DocumentRegistry
+
+registry = DocumentRegistry()
+
+chunks = json.loads(
+    Path("data/processed/chunks.json").read_text(
+        encoding="utf-8"
+    )
+)
+
+represented = {
+    chunk["filename"]
+    for chunk in chunks
+}
+
+for path in Path("data/pdfs").glob("*.pdf"):
+
+    with pymupdf.open(path) as pdf:
+
+        document = registry.register(
+            path,
+            page_count=len(pdf)
+        )
+
+    if path.name in represented:
+
+        registry.update_status(
+            document["id"],
+            "READY"
+        )
+
+print("Registered documents:", len(registry.list_documents()))
+```
+
+This restores the registry without repeating PDF ingestion or rebuilding embeddings.
+
+---
+
+## Running the Application
+
+### Web Application
+
+Open two terminals in the project directory using the same Python environment.
+
+#### Terminal 1 — FastAPI Backend
 
 ```bash
 python -m uvicorn api.app:app --host 127.0.0.1 --port 8000
 ```
 
-In a separate terminal, start the frontend:
+#### Terminal 2 — Streamlit Frontend
 
 ```bash
 python -m streamlit run frontend/app.py --server.address 127.0.0.1
 ```
 
-Open http://127.0.0.1:8501 in your browser.
+Open:
 
-API documentation: http://127.0.0.1:8000/docs
+| Service | URL |
+|---|---|
+| Research workspace | http://127.0.0.1:8501 |
+| FastAPI documentation | http://127.0.0.1:8000/docs |
+| Backend health | http://127.0.0.1:8000/health |
 
-### V2 Validation
+Keep both terminals running while using the application.
 
-- 48 automated tests passed across development test suites.
-- Lightweight dependency isolation verified.
-- Local CLI and web-based question answering verified.
-- PDF page rendering verified.
-- Six final QA acceptance checks completed.
-- Dynamic document processing and deletion tested.
+### Command-Line Interface
 
-### Limitations
+Lightweight interactive mode:
 
-The quantitative 40-question benchmark results reported above belong to V1. V2 has undergone functional and smoke testing but has not yet received a complete comparative benchmark.
+```bash
+python main.py --profile lite --interactive
+```
 
-External LLM availability may affect response latency. Cross-document evidence coverage remains an area for improvement.
+Single question:
 
-The application is designed for local, single-user execution and does not currently provide production authentication or multi-user isolation.
+```bash
+python main.py --profile lite --query "How many parameters does EfficientNet-B0 have?"
+```
+
+Standard retrieval:
+
+```bash
+python main.py --profile standard --interactive
+```
+
+Full retrieval:
+
+```bash
+python main.py --profile full --interactive
+```
+
+Detailed diagnostics:
+
+```bash
+python main.py --profile lite --query "Compare ResNet and DenseNet" --debug
+```
+
+Machine-readable output:
+
+```bash
+python main.py --profile lite --query "What is compound scaling?" --json
+```
+
+### Document Processing
+
+Inspect the PDF corpus:
+
+```bash
+python inspect_pdfs.py
+```
+
+Parse and chunk documents:
+
+```bash
+python ingest.py
+```
+
+Build the neural retrieval index:
+
+```bash
+python build_index.py
+```
+
+Lite mode does not require a FAISS index.
+
+After document uploads or deletions, Standard and Full profiles require rebuilding their index before use.
+
+---
+
+## Example Queries
+
+### Numerical Question
+
+**Question:**
+
+> How many parameters does EfficientNet-B0 have?
+
+**Answer:**
+
+EfficientNet-B0 has **5.3 million parameters**.
+
+`[EfficientNet_2019.pdf, p. 6]`
+
+**Supporting evidence:**
+
+```text
+EfficientNet-B0 77.1% 93.3% 5.3M 1x 0.39B 1x
+```
+
+### Architectural Question
+
+**Question:**
+
+> How does ResNet address the degradation problem?
+
+**Answer:**
+
+ResNet introduces residual learning, allowing stacked layers to learn a residual mapping rather than directly learning the desired underlying mapping.
+
+Shortcut connections enable the original mapping to be represented as:
+
+$$H(x)=F(x)+x$$
+
+`[ResNet_2015.pdf, p. 2]`
+
+### Cross-Document Comparison
+
+**Question:**
+
+> Compare the connectivity of ResNet and DenseNet.
+
+ResNet combines features through additive shortcut connections, whereas DenseNet concatenates feature maps from preceding layers.
+
+This question tests multi-document retrieval, evidence coverage, and comparative reasoning.
+
+### Unanswerable Question
+
+**Question:**
+
+> What accuracy did VGG achieve on my private medical dataset that is not included in the documents?
+
+**Status:** `ABSTAINED`
+
+The provided documents do not contain sufficient evidence to answer this question.
+
+### Ambiguous Question
+
+**Question:**
+
+> Which architecture is the best?
+
+**Status:** `AMBIGUOUS`
+
+The system requests clarification regarding the task, dataset, or evaluation metric.
+
+### Conflicting Evidence
+
+In a controlled synthetic experiment, two sources reported different accuracy values under identical experimental conditions.
+
+CiteGuard returned `CONFLICT`, preserved both reported values, and avoided selecting an unsupported definitive result.
+
+---
+
+## API Reference
+
+The FastAPI backend exposes the following REST endpoints.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Backend health and version |
+| GET | `/documents` | List registered documents |
+| POST | `/documents/upload` | Upload and process a PDF |
+| DELETE | `/documents/{id}` | Remove a document |
+| GET | `/documents/{id}/pdf` | Retrieve original PDF |
+| GET | `/documents/{id}/pages/{page}` | Render original PDF page |
+| POST | `/ask` | Evidence-grounded question answering |
+| GET | `/stats` | Corpus statistics |
+| GET | `/history` | Persistent query history |
+| DELETE | `/history` | Clear query history |
+
+### Example API Request
+
+```json
+{
+  "question": "How many parameters does EfficientNet-B0 have?",
+  "debug": false
+}
+```
+
+Send this request to:
+
+```text
+POST /ask
+```
+
+### Example Response
+
+```json
+{
+  "status": "SUPPORTED",
+  "answer": "EfficientNet-B0 has 5.3M parameters. [EfficientNet_2019.pdf, p. 6]",
+  "citations": [
+    {
+      "filename": "EfficientNet_2019.pdf",
+      "page_number": 6,
+      "section_title": "5.1. Scaling Up MobileNets and ResNets",
+      "quote": "EfficientNet-B0 77.1% 93.3% 5.3M 1x 0.39B 1x"
+    }
+  ]
+}
+```
+
+The actual response also includes additional metadata, validation information, and latency measurements.
+
+---
+
+## Experimental Evaluation
+
+### Benchmark Design
+
+The V1 benchmark consists of 40 questions spanning eight evaluation categories.
+
+| Category | Questions |
+|---|---:|
+| Direct factual | 8 |
+| Numerical | 6 |
+| Table-based | 6 |
+| Cross-document | 5 |
+| Multi-part | 4 |
+| Unanswerable | 5 |
+| Ambiguous | 3 |
+| Adversarial and false premise | 3 |
+| **Total** | **40** |
+
+The evaluation prioritizes citation location accuracy, evidence grounding, explicit abstention, edge-case handling, and failure analysis.
+
+### Retrieval Benchmark
+
+Twenty-nine answerable questions were evaluated across four retrieval configurations, resulting in 116 retrieval experiments.
+
+| Retrieval Configuration | Source Recall@5 | Complete Source Coverage |
+|---|---:|---:|
+| BM25 | 91.38% | 86.21% |
+| Dense | **96.55%** | **93.10%** |
+| Hybrid | 94.83% | 89.66% |
+| Hybrid + Reranking | 93.10% | 86.21% |
+
+![Retrieval Performance Comparison](evaluation/results/retrieval_comparison.png)
+
+Dense retrieval achieved the highest source-level recall in this experiment.
+
+The results demonstrate that increasing retrieval complexity does not necessarily improve document-level coverage.
+
+Source-level recall measures retrieval of the expected research papers, not exact gold-passage retrieval.
+
+### End-to-End Baseline Evaluation
+
+| Metric | Result |
+|---|---:|
+| Completed questions | 40 |
+| Correct response statuses | 33 |
+| Status accuracy | **82.50%** |
+| Abstention recall | **100%** |
+| Abstention precision | 66.67% |
+| False abstentions | 4 |
+| False abstention rate on answerable questions | 13.79% |
+| Citation ID validity | **100%** |
+| Original-page quotation match | **58/58** |
+| Average latency | 12.83 seconds |
+
+### Category-Wise Status Accuracy
+
+| Category | Correct | Total | Accuracy |
+|---|---:|---:|---:|
+| Factual | 6 | 8 | 75.00% |
+| Numerical | 4 | 6 | 66.67% |
+| Table-based | 6 | 6 | 100% |
+| Cross-document | 2 | 5 | 40.00% |
+| Multi-part | 4 | 4 | 100% |
+| Unanswerable | 5 | 5 | 100% |
+| Ambiguous | 3 | 3 | 100% |
+| Adversarial and false premise | 3 | 3 | 100% |
+
+### Baseline Response Distribution
+
+```mermaid
+pie showData
+    title Response Distribution - 40 Questions
+    "SUPPORTED" : 22
+    "ABSTAINED" : 12
+    "PARTIAL" : 3
+    "AMBIGUOUS" : 3
+```
+
+### Citation Audit
+
+All 58 emitted baseline quotations were checked against their original cited PDF pages.
+
+| Audit Metric | Result |
+|---|---:|
+| Total quotations | 58 |
+| Matched quotations | 58 |
+| Original-page quotation match rate | **100%** |
+
+The audit independently checks quotation presence and source location using normalized PDF page text.
+
+Quotation presence alone does not establish complete semantic claim support.
+
+### Representative Semantic Audit
+
+Five selected answers were reviewed against their expected answers and cited quotations.
+
+| Metric | Result |
+|---|---:|
+| Factual correctness | 5/5 |
+| Evidence support | 5/5 |
+| Complete required source coverage | 4/5 |
+
+One answer correctly compared ResNet and DenseNet but cited only the DenseNet paper.
+
+This demonstrates the distinction between factual correctness, citation support, and complete source coverage.
+
+These findings describe a small selected sample and must not be generalized to all benchmark questions.
+
+### Controlled Conflict Evaluation
+
+Two synthetic sources reported contradictory top-1 accuracy values of 85% and 91% under identical experimental conditions.
+
+The system:
+
+- Returned `CONFLICT`.
+- Preserved both reported values.
+- Validated both quotations.
+- Verified both individual claims.
+- Avoided choosing an unsupported definitive result.
+
+This experiment tested generation and verification using synthetic evidence rather than full end-to-end conflict retrieval from actual PDFs.
+
+### V2 Lightweight Smoke Test
+
+| Query Type | Status | Latency |
+|---|---|---:|
+| Numerical | SUPPORTED | 5.609s |
+| Architectural | SUPPORTED | 6.440s |
+| Unanswerable | ABSTAINED | 1.810s |
+| Ambiguous | AMBIGUOUS | 0.917s |
+
+- Expected status matches: 4/4.
+- Average latency: 3.694 seconds.
+- Total API calls: 6.
+
+This small smoke test demonstrates lightweight execution but is not a controlled latency comparison against the full V1 benchmark.
+
+---
+
+## Failure Analysis
+
+CiteGuard intentionally prioritizes reliability over unrestricted answer generation.
+
+The evaluation identified several failure modes.
+
+### 1. Citation Identifier Formatting
+
+The LLM occasionally omitted the required `chunk_` identifier prefix.
+
+A deterministic normalization function was introduced to repair identifiers only when the corrected identifier exactly matches an existing retrieved chunk.
+
+Unknown identifiers and fabricated quotations remain rejected.
+
+### 2. Quotation Mismatch
+
+Some generated quotations did not occur in their cited passages.
+
+A controlled regeneration mechanism was introduced to provide one additional opportunity to produce valid supporting evidence.
+
+Seven failed baseline questions were retested.
+
+| Outcome | Count |
+|---|---:|
+| Recovered to SUPPORTED | 3 |
+| Improved to PARTIAL | 1 |
+| Unchanged | 1 |
+| Regressed | 2 |
+
+Only one recovery was directly associated with the regeneration attempt.
+
+Other recoveries demonstrate model response variability.
+
+### 3. Cross-Document Retrieval
+
+The baseline cross-document status accuracy was 40%.
+
+Retrieval sometimes overrepresented one research paper while excluding relevant evidence from another.
+
+V2 introduces document-aware retrieval and balanced evidence selection to address this limitation.
+
+A full post-upgrade evaluation remains pending.
+
+### 4. Scientific PDF Extraction
+
+Observed extraction artifacts include:
+
+- Unicode ligatures.
+- Incorrect reading order.
+- Broken mathematical expressions.
+- Incorrect section classification.
+- Ambiguous table serialization.
+
+### 5. External LLM Availability
+
+Temporary Gemini service errors interrupted evaluation and application requests.
+
+The project includes checkpoint-based benchmark recovery and explicit error reporting.
+
+API timeout handling and model fallback are resilience improvements, but external service availability can still affect application latency.
+
+### Detailed Report
+
+See [Failure Analysis](evaluation/FAILURE_ANALYSIS.md) for additional experimental findings and corrective actions.
+
+---
+
+## Testing
+
+The development test suites cover ingestion, retrieval, citation normalization, lightweight execution, and execution profile integration.
+
+| Test Suite | Tests Passed |
+|---|---:|
+| Document ingestion | 10 |
+| Neural and hybrid retrieval | 16 |
+| Citation normalization | 6 |
+| Lightweight retrieval | 10 |
+| Execution profile integration | 6 |
+| **Total** | **48** |
+
+### Run the Complete Test Suite
+
+Requires full retrieval dependencies:
+
+```bash
+python -m pytest tests/ -v
+```
+
+### Run Lightweight Tests
+
+```bash
+python -m pytest tests/test_ingestion.py tests/test_citation_normalization.py tests/test_lite_retriever.py tests/test_execution_profiles.py -v
+```
+
+### Test Coverage
+
+- Document and chunk integrity.
+- Source metadata preservation.
+- Persistent index integrity.
+- Dense and sparse retrieval.
+- Hybrid retrieval and reranking.
+- Empty and invalid queries.
+- Citation identifier normalization.
+- Rejection of fabricated identifiers.
+- Rejection of invalid quotations.
+- Unicode normalization.
+- Lightweight retrieval initialization.
+- Execution profile compatibility.
+
+The 48 passing tests were recorded across development test suites. They do not constitute a measured code coverage percentage or exhaustive production integration testing.
+
+---
+
+## Project Structure
+
+```text
+CiteGuard/
+|
+|-- api/
+|   `-- app.py
+|
+|-- frontend/
+|   `-- app.py
+|
+|-- data/
+|   |-- pdfs/
+|   `-- processed/
+|       |-- chunks.json
+|       |-- parsed_documents.json
+|       |-- ingestion_summary.json
+|       `-- inspection_report.json
+|
+|-- indexes/
+|   |-- faiss.index
+|   |-- metadata.json
+|   `-- manifest.json
+|
+|-- src/
+|   |-- pdf_parser.py
+|   |-- chunker.py
+|   |-- embeddings.py
+|   |-- retriever.py
+|   |-- lite_retriever.py
+|   |-- retriever_factory.py
+|   |-- diverse_retriever.py
+|   |-- document_diversity.py
+|   |-- document_registry.py
+|   |-- document_service.py
+|   |-- query_history.py
+|   |-- query_analyzer.py
+|   |-- generator.py
+|   |-- schemas.py
+|   |-- llm_client.py
+|   |-- citation_validator.py
+|   |-- evidence_validator.py
+|   `-- pipeline.py
+|
+|-- tests/
+|   |-- test_ingestion.py
+|   |-- test_retrieval.py
+|   |-- test_citation_normalization.py
+|   |-- test_lite_retriever.py
+|   `-- test_execution_profiles.py
+|
+|-- evaluation/
+|   |-- build_dataset.py
+|   |-- test_dataset.json
+|   |-- retrieval_benchmark.py
+|   |-- qa_benchmark.py
+|   |-- FAILURE_ANALYSIS.md
+|   |-- results/
+|   `-- v2_results/
+|
+|-- storage/                 # Generated locally
+|-- config.py
+|-- inspect_pdfs.py
+|-- ingest.py
+|-- build_index.py
+|-- search.py
+|-- main.py
+|-- requirements.txt
+|-- requirements-lite.txt
+|-- .env.example
+|-- .gitignore
+`-- README.md
+```
+
+---
+
+## Version History
+
+### V1 — Reliable Scientific RAG Engine
+
+- Fixed eight-document research corpus.
+- Structure-aware PDF ingestion.
+- Persistent FAISS indexing.
+- Hybrid retrieval and cross-encoder reranking.
+- Structured answer generation.
+- Citation and evidence validation.
+- Explicit abstention and ambiguity handling.
+- Forty-question benchmark.
+- Original-page quotation audit.
+- Controlled conflict evaluation.
+- Detailed failure analysis.
+
+### V2 — End-to-End Research Intelligence Platform
+
+- Resource-aware execution profiles.
+- Standard-library BM25 retrieval.
+- Dynamic PDF document management.
+- SQLite document registry.
+- Document-diverse retrieval.
+- FastAPI REST backend.
+- Streamlit research workspace.
+- Interactive PDF page rendering.
+- Persistent query history.
+- Live system analytics.
+- Lightweight local execution.
+- Expanded automated testing.
+
+---
+
+## Limitations
+
+- Scientific PDF parsing remains heuristic.
+- Scanned PDFs without extractable text require OCR, which is not currently implemented.
+- Exact quotation validation may cause false abstentions.
+- Semantic verification relies on an LLM and is not infallible.
+- Cross-document evidence coverage remains imperfect.
+- Conflict detection is limited to retrieved evidence.
+- Full gold-passage annotation is incomplete.
+- The complete V2 pipeline has not undergone a full comparative benchmark.
+- External Gemini API availability affects latency and reliability.
+- Questions are currently evaluated independently rather than using full conversational context.
+- The web application currently uses Lite retrieval.
+- Dynamic corpus changes require rebuilding neural indexes for Standard and Full profiles.
+- The application is intended for local, single-user execution.
+- Production authentication and multi-user isolation are not implemented.
+
+---
+
+## Future Roadmap
+
+- [x] Scientific PDF ingestion
+- [x] Metadata-preserving chunking
+- [x] Hybrid retrieval
+- [x] Citation validation
+- [x] Semantic evidence verification
+- [x] Explicit abstention
+- [x] Ambiguity handling
+- [x] Controlled conflict detection
+- [x] Resource-aware execution profiles
+- [x] Lightweight local execution
+- [x] Dynamic document management
+- [x] FastAPI backend
+- [x] Streamlit frontend
+- [x] Original PDF page viewer
+- [x] Persistent query history
+- [ ] Evidence highlighting on PDF pages
+- [ ] Context-aware conversational retrieval
+- [ ] Improved scientific table reconstruction
+- [ ] Corpus-aware answer caching
+- [ ] Deterministic numerical reasoning
+- [ ] Full V1 versus V2 comparative benchmark
+- [ ] End-to-end conflicting PDF evaluation
+- [ ] Automated document registry initialization
+- [ ] Docker-based deployment
+- [ ] Authentication and multi-user isolation
+- [ ] Production monitoring
+
+---
+
+## Security and Privacy
+
+CiteGuard is designed for local research workflows.
+
+API credentials and local query history are excluded from version control.
+
+Retrieved evidence passages and user questions are sent to the configured external LLM provider for generation and verification.
+
+Users should only upload documents that they are authorized to process and transmit.
+
+The application should not be exposed publicly without appropriate authentication, access control, and deployment security.
+
+---
+
+## Author
+
+**Trisha Shetty**
+
+AI/ML Developer | Computer Vision | Generative AI | NLP
+
+[GitHub](https://github.com/codewithtrisha09)
+
+---
+
+## Acknowledgements
+
+This project builds upon open scientific research and the following technologies:
+
+- Google Gemini
+- Sentence Transformers
+- FAISS
+- PyTorch
+- PyMuPDF
+- pdfplumber
+- FastAPI
+- Streamlit
+- SQLite
+
+The original research papers are credited to their respective authors.
+
+---
+
+<p align="center">
+  <strong>CiteGuard — Retrieve. Verify. Cite.</strong>
+</p>
+
+<p align="center">
+  Building AI systems that know when not to answer.
+</p>
