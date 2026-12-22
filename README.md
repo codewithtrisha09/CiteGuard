@@ -1,4 +1,3 @@
-
 # 🛡️ CiteGuard
 
 ### Evidence-Grounded Scientific Document Intelligence Platform
@@ -9,8 +8,9 @@
 ![Gemini](https://img.shields.io/badge/Gemini-LLM-4285F4?logo=google)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
-![Tests](https://img.shields.io/badge/Development_Tests-48_Passed-brightgreen)
-![Version](https://img.shields.io/badge/Version-2.0-blueviolet)
+![Tests](https://img.shields.io/badge/V2_Development_Tests-48_Passed-brightgreen)
+![Version](https://img.shields.io/badge/Version-3.0--dev-blueviolet)
+![V3 Progress](https://img.shields.io/badge/V3_Progress-4%2F11-orange)
 
 **Retrieve. Verify. Cite.**
 
@@ -40,6 +40,8 @@ The system combines scientific PDF processing, resource-aware information retrie
 - [Failure Analysis](#failure-analysis)
 - [Testing](#testing)
 - [Project Structure](#project-structure)
+- [V3 Development](#v3--advanced-research-intelligence-platform)
+- [Version History](#version-history)
 - [Limitations](#limitations)
 - [Future Roadmap](#future-roadmap)
 
@@ -144,6 +146,8 @@ The original V1 pipeline was evaluated on eight computer vision research papers 
 ---
 
 ## System Architecture
+
+The following diagram describes the V2 core; V3 extensions are shown in the dedicated development section below.
 
 ```mermaid
 flowchart TD
@@ -389,7 +393,7 @@ A dedicated GPU is not required for Lite mode.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/codewithtrisha09/CiteGuard.git
+git clone -b development/v3 https://github.com/codewithtrisha09/CiteGuard.git
 cd CiteGuard
 ```
 
@@ -450,53 +454,6 @@ Model availability depends on the Gemini API account and current service availab
 
 Never commit API keys or `.env` files.
 
-### 5. Initialize the document registry
-
-The local SQLite database is excluded from version control.
-
-For a fresh clone containing the original PDF corpus and processed chunks, run the following Python code from the project root:
-
-```python
-import json
-from pathlib import Path
-
-import pymupdf
-
-from src.document_registry import DocumentRegistry
-
-registry = DocumentRegistry()
-
-chunks = json.loads(
-    Path("data/processed/chunks.json").read_text(
-        encoding="utf-8"
-    )
-)
-
-represented = {
-    chunk["filename"]
-    for chunk in chunks
-}
-
-for path in Path("data/pdfs").glob("*.pdf"):
-
-    with pymupdf.open(path) as pdf:
-
-        document = registry.register(
-            path,
-            page_count=len(pdf)
-        )
-
-    if path.name in represented:
-
-        registry.update_status(
-            document["id"],
-            "READY"
-        )
-
-print("Registered documents:", len(registry.list_documents()))
-```
-
-This restores the registry without repeating PDF ingestion or rebuilding embeddings.
 
 ---
 
@@ -775,6 +732,8 @@ Source-level recall measures retrieval of the expected research papers, not exac
 
 ### Category-Wise Status Accuracy
 
+> Historical breakdown retained for review: the category counts below sum to 31 correct, not the reported baseline total of 33. Reconcile against saved evaluation artifacts before citing these category metrics.
+
 | Category | Correct | Total | Accuracy |
 |---|---:|---:|---:|
 | Factual | 6 | 8 | 75.00% |
@@ -938,6 +897,17 @@ The development test suites cover ingestion, retrieval, citation normalization, 
 | Execution profile integration | 6 |
 | **Total** | **48** |
 
+### V3 regression tests
+
+```bash
+python -m pytest tests/test_pdf_highlighter.py tests/test_answer_cache.py tests/test_registry_initializer.py tests/test_corpus_integrity.py tests/test_conversation_manager.py tests/test_query_rewriter.py -v
+```
+
+Confirmed separately: 17 cache tests, 14 registry and
+integrity tests, and 28 conversation regression tests.
+All 59 tests passed across these V3 development suites.
+The highlighting suite total remains to be confirmed.
+
 ### Run the Complete Test Suite
 
 Requires full retrieval dependencies:
@@ -1013,6 +983,12 @@ CiteGuard/
 |   |-- llm_client.py
 |   |-- citation_validator.py
 |   |-- evidence_validator.py
+|   |-- pdf_highlighter.py
+|   |-- answer_cache.py
+|   |-- registry_initializer.py
+|   |-- corpus_integrity.py
+|   |-- conversation_manager.py
+|   |-- query_rewriter.py
 |   `-- pipeline.py
 |
 |-- tests/
@@ -1020,7 +996,13 @@ CiteGuard/
 |   |-- test_retrieval.py
 |   |-- test_citation_normalization.py
 |   |-- test_lite_retriever.py
-|   `-- test_execution_profiles.py
+|   |-- test_execution_profiles.py
+|   |-- test_pdf_highlighter.py
+|   |-- test_answer_cache.py
+|   |-- test_registry_initializer.py
+|   |-- test_corpus_integrity.py
+|   |-- test_conversation_manager.py
+|   `-- test_query_rewriter.py
 |
 |-- evaluation/
 |   |-- build_dataset.py
@@ -1044,8 +1026,6 @@ CiteGuard/
 |-- .gitignore
 `-- README.md
 ```
-
----
 
 ---
 
@@ -1111,6 +1091,63 @@ CiteGuard now stores previously verified answers in a
 persistent SQLite cache to reduce redundant LLM requests,
 response latency, and API token consumption.
 
+
+#### Cache Architecture
+
+```mermaid
+flowchart TD
+    Q[User Question] --> K[Generate Cache Key]
+
+    C[Corpus SHA-256 Fingerprint] --> K
+    M[Model Configuration] --> K
+    P[Pipeline Fingerprint] --> K
+
+    K --> L{Cache Lookup}
+
+    L -->|HIT| A[Return Previously Verified Answer]
+    L -->|MISS| R[Execute RAG Pipeline]
+
+    R --> V[Citation and Semantic Verification]
+    V --> S{Supported Answer?}
+
+    S -->|Yes| DB[(SQLite Answer Cache)]
+    S -->|No| N[Return Without Caching]
+
+    DB --> O[Display Cited Response]
+    A --> O
+    N --> O
+```
+
+#### Cache Safety Mechanisms
+
+- SHA-256 corpus fingerprinting.
+- Model-aware cache keys.
+- Pipeline configuration fingerprinting.
+- Automatic cache-key changes after corpus updates.
+- 24-hour cache expiration.
+- Persistent SQLite storage.
+- Cache statistics and manual clearing.
+- Preservation of original supporting citations.
+
+Only SUPPORTED responses containing citations and no
+reported validation errors are eligible for caching.
+
+Errors, partial answers, abstentions, ambiguous responses,
+and conflicting responses are not cached.
+
+#### Measured Results
+
+| Metric | Result |
+|---|---|
+| Cache regression tests | 17/17 passed |
+| Original response latency | 7.583 seconds |
+| Live cache HIT | Verified |
+| New Gemini API calls on cache HIT | 0 |
+| Original citations preserved | Yes |
+| Cache lifetime | 24 hours |
+
+Cached response latency and end-to-end corpus-change
+invalidation will be evaluated in the final V3 benchmark.
 
 ### 3. Automated Document Registry Initialization
 
@@ -1180,62 +1217,60 @@ Unprocessed PDFs still require ingestion before retrieval.
 Live API rejection of modified or missing documents remains
 to be validated through integration testing.
 
-#### Cache Architecture
+### 4. Context-Aware Conversational Retrieval
+
+The web application supports bounded, browser-session conversation memory and deterministic query rewriting. Previous generated answers are not used as scientific evidence.
+
+- Up to five eligible turns retained.
+- Model variant substitution and pronoun resolution.
+- Missing-context and ambiguous-reference clarification.
+- Context-aware cache keys and visible standalone queries.
+- Conversation reset and memory clearing after corpus changes.
+- No additional LLM calls for deterministic rewriting.
 
 ```mermaid
 flowchart TD
-    Q[User Question] --> K[Generate Cache Key]
-
-    C[Corpus SHA-256 Fingerprint] --> K
-    M[Model Configuration] --> K
-    P[Pipeline Fingerprint] --> K
-
-    K --> L{Cache Lookup}
-
-    L -->|HIT| A[Return Previously Verified Answer]
-    L -->|MISS| R[Execute RAG Pipeline]
-
-    R --> V[Citation and Semantic Verification]
-    V --> S{Supported Answer?}
-
-    S -->|Yes| DB[(SQLite Answer Cache)]
-    S -->|No| N[Return Without Caching]
-
-    DB --> O[Display Cited Response]
-    A --> O
-    N --> O
+    Q[User Question] --> R[Query Rewriter]
+    M[Session Memory] --> R
+    R --> A{Clarification Needed?}
+    A -->|Yes| C[Request Clarification]
+    A -->|No| S[Resolved Question]
+    S --> K{Context-Aware Cache}
+    K -->|Hit| O[Previously Verified Answer]
+    K -->|Miss| E[PDF Retrieval and Verification]
+    E --> O
+    O --> U[Display Response]
+    O --> T{Eligible Turn?}
+    T -->|Yes| M
 ```
 
-#### Cache Safety Mechanisms
+#### Live validation
 
-- SHA-256 corpus fingerprinting.
-- Model-aware cache keys.
-- Pipeline configuration fingerprinting.
-- Automatic cache-key changes after corpus updates.
-- 24-hour cache expiration.
-- Persistent SQLite storage.
-- Cache statistics and manual clearing.
-- Preservation of original supporting citations.
-
-Only SUPPORTED responses containing citations and no
-reported validation errors are eligible for caching.
-
-Errors, partial answers, abstentions, ambiguous responses,
-and conflicting responses are not cached.
-
-#### Measured Results
+| Question | Resolved question | Status | Latency |
+|---|---|---|---:|
+| How many parameters does EfficientNet-B0 have? | Unchanged | SUPPORTED | 7.260s |
+| What about B7? | How many parameters does EfficientNet-B7 have? | SUPPORTED | 6.472s |
+| What is its accuracy? | What is EfficientNet-B7's accuracy? | SUPPORTED | 23.481s |
+| What about B0? | What is EfficientNet-B0's accuracy? | ABSTAINED | 12.036s |
 
 | Metric | Result |
 |---|---|
-| Cache regression tests | 17/17 passed |
-| Original response latency | 7.583 seconds |
-| Live cache HIT | Verified |
-| New Gemini API calls on cache HIT | 0 |
-| Original citations preserved | Yes |
-| Cache lifetime | 24 hours |
+| Original conversation regression suite | 25/25 passed |
+| Expanded regression suite | 28/28 passed |
+| Conversation manager tests | 14/14 passed |
+| Query rewriter tests | 14/14 passed |
+| Regression execution time | 0.33 seconds |
+| Correct follow-up resolutions | 3/3 |
+| Supported answers | 3/4 |
+| Mean response latency | 12.31s |
+| Missing-context clarification after reset | Verified in live UI |
+| Additional LLM rewriting calls | 0 |
 
-Cached response latency and end-to-end corpus-change
-invalidation will be evaluated in the final V3 benchmark.
+The final turn failed citation validation despite correct query resolution. After clearing the conversation, asking "What about B7?" correctly returned a clarification request. These are functional smoke tests, not a comprehensive conversational benchmark.
+
+#### Limitations
+
+Rule-based resolution covers recognized architectures and common follow-up patterns only. Complex comparisons and general reference resolution remain incomplete. Context-aware cache keys may reduce reuse. The current UI may display a cache miss label even for clarification responses that do not require generation.
 
 ### New API Endpoints
 
@@ -1244,13 +1279,14 @@ invalidation will be evaluated in the final V3 benchmark.
 | POST | `/documents/{id}/pages/{page}/highlight` | Render highlighted supporting evidence |
 | GET | `/cache/stats` | Retrieve answer cache statistics |
 | DELETE | `/cache` | Clear cached answers |
+| GET | `/registry/status` | Registry and corpus integrity diagnostics |
 
 ### V3 Development Progress
 
 - [x] Interactive PDF evidence highlighting
 - [x] Corpus-aware answer caching
 - [x] Automated document registry initialization
-- [ ] Context-aware conversational retrieval
+- [x] Context-aware conversational retrieval
 - [ ] Improved scientific table reconstruction
 - [ ] Deterministic numerical reasoning
 - [ ] Full comparative benchmark
@@ -1309,7 +1345,7 @@ deployment validation are pending.
 - Full gold-passage annotation is incomplete.
 - The complete V2 pipeline has not undergone a full comparative benchmark.
 - External Gemini API availability affects latency and reliability.
-- Questions are currently evaluated independently rather than using full conversational context.
+- Web conversation resolution is rule-based and session-scoped; general-purpose conversational retrieval remains incomplete.
 - The web application currently uses Lite retrieval.
 - Dynamic corpus changes require rebuilding neural indexes for Standard and Full profiles.
 - The application is intended for local, single-user execution.
@@ -1337,11 +1373,11 @@ deployment validation are pending.
 - [x] Evidence highlighting on PDF pages
 - [x] Context-aware conversational retrieval
 - [ ] Improved scientific table reconstruction
-- [ ] Corpus-aware answer caching
+- [x] Corpus-aware answer caching
 - [ ] Deterministic numerical reasoning
 - [ ] Full V1 versus V2 comparative benchmark
 - [ ] End-to-end conflicting PDF evaluation
-- [ ] Automated document registry initialization
+- [x] Automated document registry initialization
 - [ ] Docker-based deployment
 - [ ] Authentication and multi-user isolation
 - [ ] Production monitoring
