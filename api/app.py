@@ -2,16 +2,19 @@ import pymupdf
 import time
 import os
 import hashlib
+import logging
 
+from src.registry_initializer import initialize_registry
+from src.corpus_integrity import check_corpus_integrity
 from src.answer_cache import (
     AnswerCache,
     build_cache_key,
     corpus_fingerprint
 )
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
 from src.query_history import QueryHistory
 from src.pdf_highlighter import render_highlighted_page
-from fastapi.responses import Response
+
 
 import threading
 
@@ -46,6 +49,12 @@ app = FastAPI(
 )
 
 service = DocumentService(ROOT)
+registry_report = initialize_registry(ROOT)
+
+logging.getLogger("uvicorn.error").info(
+    "Registry initialization: %s",
+    registry_report
+)
 history = QueryHistory(ROOT / "storage/citeguard.db")
 answer_cache = AnswerCache(
     db_path=ROOT / "storage/citeguard.db",
@@ -213,6 +222,26 @@ def ask(request: QuestionRequest):
     started = time.perf_counter()
 
     with application_lock:
+        integrity = check_corpus_integrity(service)
+
+        if not integrity["valid"]:
+
+            return {
+                "status": "ERROR",
+                "answer": (
+                    "Document integrity check failed. "
+                    "One or more indexed documents are "
+                    "missing, modified, or unavailable. "
+                    "Reprocessing is required."
+                ),
+                "citations": [],
+                "integrity_errors": integrity["errors"],
+                "cache_hit": False,
+                "latency_seconds": round(
+                    time.perf_counter() - started,
+                    6
+                )
+            }
 
         if not service.load_chunks():
 
@@ -470,4 +499,15 @@ def clear_answer_cache():
 
         return {
             "status": "CACHE_CLEARED"
+        }
+@app.get("/registry/status")
+def registry_status():
+
+    with application_lock:
+
+        return {
+            "startup_report": registry_report,
+            "integrity": check_corpus_integrity(
+                service
+            )
         }

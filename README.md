@@ -365,6 +365,17 @@ The original research papers remain the intellectual property of their respectiv
 ---
 
 ## Installation
+### Document Registry Initialization
+
+The document registry initializes automatically when
+the FastAPI backend starts.
+
+For an existing processed corpus, no manual registration
+is required.
+
+Registry and corpus integrity diagnostics are available at:
+
+http://127.0.0.1:8000/registry/status
 
 ### Prerequisites
 
@@ -1100,6 +1111,75 @@ CiteGuard now stores previously verified answers in a
 persistent SQLite cache to reduce redundant LLM requests,
 response latency, and API token consumption.
 
+
+### 3. Automated Document Registry Initialization
+
+CiteGuard automatically initializes its SQLite document
+registry when the FastAPI backend starts, eliminating
+manual registration of the existing research corpus.
+
+#### Implementation
+
+- Automatic PDF discovery at startup.
+- Idempotent document registration.
+- SHA-256 document fingerprinting.
+- PDF page-count validation.
+- Detection of missing and modified documents.
+- Indexed versus unprocessed document classification.
+- Corpus integrity checks before retrieval and cache lookup.
+- Explicit error responses when indexed evidence is unavailable.
+
+#### Initialization Workflow
+
+```mermaid
+flowchart TD
+    A[Backend Startup] --> B[Discover PDF Documents]
+    B --> C[Validate PDFs and Compute SHA-256]
+    C --> D[Initialize SQLite Registry]
+    D --> E[Check Processed Evidence]
+    E --> F{Document State}
+    F -->|Indexed| G[READY]
+    F -->|Unprocessed| H[REGISTERED]
+    F -->|Missing or Modified| I[FAILED]
+
+    Q[User Question] --> J[Corpus Integrity Check]
+    J --> K{Corpus Valid?}
+    K -->|Yes| L[Cache Lookup and RAG Pipeline]
+    K -->|No| M[Block Answer and Report Error]
+```
+
+#### Validation Results
+
+| Metric | Result |
+|---|---|
+| Registry initialization tests | 8/8 passed |
+| Corpus integrity tests | 6/6 passed |
+| Total regression tests | 14/14 passed |
+| Registered research documents | 8 |
+| Ready documents | 8 |
+| Corpus integrity | Valid |
+| Initialization errors | 0 |
+
+#### Diagnostic API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/registry/status` | Startup registration report and corpus integrity status |
+
+#### Limitations
+
+Corpus integrity checking currently hashes indexed PDFs
+before answering questions, introducing additional disk I/O.
+
+Fresh registry initialization trusts the filename association
+between existing PDFs and processed chunks. Stronger
+ingestion-time provenance tracking remains future work.
+
+Unprocessed PDFs still require ingestion before retrieval.
+
+Live API rejection of modified or missing documents remains
+to be validated through integration testing.
+
 #### Cache Architecture
 
 ```mermaid
@@ -1169,7 +1249,7 @@ invalidation will be evaluated in the final V3 benchmark.
 
 - [x] Interactive PDF evidence highlighting
 - [x] Corpus-aware answer caching
-- [ ] Automated document registry initialization
+- [x] Automated document registry initialization
 - [ ] Context-aware conversational retrieval
 - [ ] Improved scientific table reconstruction
 - [ ] Deterministic numerical reasoning
