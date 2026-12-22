@@ -14,6 +14,7 @@ from src.answer_cache import (
 from fastapi.responses import FileResponse, Response
 from src.query_history import QueryHistory
 from src.pdf_highlighter import render_highlighted_page
+from src.query_rewriter import rewrite_question
 
 
 import threading
@@ -29,7 +30,6 @@ from fastapi import (
     HTTPException
 )
 
-from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from src.document_service import DocumentService
@@ -65,6 +65,19 @@ pipeline = None
 application_lock = threading.RLock()
 
 
+class ConversationTurn(BaseModel):
+
+    question: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+    resolved_question: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+
 class QuestionRequest(BaseModel):
 
     question: str = Field(
@@ -74,6 +87,10 @@ class QuestionRequest(BaseModel):
 
     debug: bool = False
 
+    conversation_history: list[ConversationTurn] = Field(
+        default_factory=list,
+        max_length=5
+    )
 
 def get_pipeline():
 
@@ -253,6 +270,26 @@ def ask(request: QuestionRequest):
                 "latency_seconds": 0
             }
 
+        conversation = [turn.model_dump() for turn in request.conversation_history]
+        rewrite = rewrite_question(request.question, conversation)
+        resolved_question = rewrite["resolved_question"]
+
+        if rewrite["requires_clarification"]:
+            result = {
+                "status": "AMBIGUOUS",
+                "answer": (
+                    "Your question requires additional context. "
+                    "Please specify the architecture and the "
+                    "information you would like to know."
+                ),
+                "citations": [],
+                "cache_hit": False,
+                "query_rewrite": rewrite,
+                "latency_seconds": round(time.perf_counter() - started, 6)
+            }
+            history.add(request.question, result)
+            return result
+
         active_pipeline = get_pipeline()
 
         model = getattr(
@@ -268,7 +305,7 @@ def ask(request: QuestionRequest):
         )
 
         cache_key = build_cache_key(
-            question=request.question,
+            question=resolved_question,
             corpus_hash=corpus_fingerprint(
                 service.chunks_path
             ),
@@ -278,7 +315,8 @@ def ask(request: QuestionRequest):
                 "pipeline_fingerprint": pipeline_fingerprint(),
                 "fallback_model": fallback_model,
                 "retrieval_mode": active_pipeline.mode,
-                "debug": request.debug
+                "debug": request.debug,
+                "conversation": conversation
             }
         )
 
@@ -292,6 +330,7 @@ def ask(request: QuestionRequest):
             )
 
             cached["cache_hit"] = True
+            cached["query_rewrite"] = rewrite
 
             cached["latency_seconds"] = round(
                 time.perf_counter() - started,
@@ -310,10 +349,11 @@ def ask(request: QuestionRequest):
 
         # Cache miss: execute the full RAG pipeline.
         result = active_pipeline.answer(
-            request.question
+            resolved_question
         )
 
         result["cache_hit"] = False
+        result["query_rewrite"] = rewrite
 
         if not request.debug:
 

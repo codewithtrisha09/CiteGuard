@@ -2,6 +2,7 @@ import os
 import requests
 import streamlit as st
 from collections import Counter
+from src.conversation_manager import ConversationManager
 
 
 API_URL = os.getenv(
@@ -26,6 +27,10 @@ if "messages" not in st.session_state:
 
 if "highlighted_pages" not in st.session_state:
     st.session_state.highlighted_pages = {}
+
+if "conversation_manager" not in st.session_state:
+    st.session_state.conversation_manager = ConversationManager(max_turns=5)
+
 
 
 # ==========================================
@@ -241,6 +246,15 @@ def show_answer(result, key):
 
     show_status(status)
 
+    rewrite = result.get("query_rewrite", {})
+    if rewrite.get("rewritten"):
+        with st.expander("Conversational query resolution", expanded=True):
+            st.caption("Original question")
+            st.write(rewrite.get("original_question", ""))
+            st.caption("Resolved standalone question")
+            st.write(rewrite.get("resolved_question", ""))
+            st.caption("Resolution method: " + rewrite.get("method", "UNKNOWN"))
+
     if result.get("cache_hit") is True:
         st.success(
             "Cache HIT — previously verified answer. "
@@ -402,6 +416,7 @@ with st.sidebar:
                         )
 
         st.session_state.highlighted_pages = {}
+        st.session_state.conversation_manager.clear()
 
         st.rerun()
 
@@ -438,6 +453,7 @@ with st.sidebar:
                 if response is not None:
 
                     st.session_state.highlighted_pages = {}
+                    st.session_state.conversation_manager.clear()
 
                     st.rerun()
 
@@ -447,6 +463,7 @@ with st.sidebar:
 
         st.session_state.messages = []
         st.session_state.highlighted_pages = {}
+        st.session_state.conversation_manager.clear()
 
         st.rerun()
 
@@ -498,8 +515,8 @@ with workspace:
     st.subheader("Ask your documents")
 
     st.caption(
-        "Questions are evaluated independently. "
-        "Answers are grounded in retrieved evidence."
+        "Conversational research assistant with bounded memory "
+        "and PDF-grounded answers."
     )
 
     for i, message in enumerate(
@@ -522,27 +539,18 @@ with workspace:
     )
 
     if question:
-
-        with st.spinner(
-            "Retrieving and verifying evidence..."
-        ):
-
+        manager = st.session_state.conversation_manager
+        with st.spinner("Resolving context and verifying evidence..."):
             response = api_request(
-                "POST",
-                "/ask",
-                json={
-                    "question": question,
-                    "debug": False
-                }
+                "POST", "/ask",
+                json={"question": question, "debug": False,
+                      "conversation_history": manager.get_query_context()}
             )
-
             if response is not None:
-
-                st.session_state.messages.append({
-                    "question": question,
-                    "result": response.json()
-                })
-
+                result = response.json()
+                rewrite = result.get("query_rewrite", {})
+                manager.add_turn(question, result, rewrite.get("resolved_question", question))
+                st.session_state.messages.append({"question": question, "result": result})
                 st.rerun()
 
 
@@ -590,6 +598,7 @@ with history_tab:
         if response is not None:
 
             st.session_state.highlighted_pages = {}
+            st.session_state.conversation_manager.clear()
 
             st.rerun()
 
