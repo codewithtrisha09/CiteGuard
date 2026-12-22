@@ -1,4 +1,13 @@
 import pymupdf
+import time
+import os
+import hashlib
+
+from src.answer_cache import (
+    AnswerCache,
+    build_cache_key,
+    corpus_fingerprint
+)
 from fastapi.responses import Response
 from src.query_history import QueryHistory
 from src.pdf_highlighter import render_highlighted_page
@@ -38,7 +47,10 @@ app = FastAPI(
 
 service = DocumentService(ROOT)
 history = QueryHistory(ROOT / "storage/citeguard.db")
-
+answer_cache = AnswerCache(
+    db_path=ROOT / "storage/citeguard.db",
+    ttl_seconds=86400
+)
 pipeline = None
 
 application_lock = threading.RLock()
@@ -173,10 +185,32 @@ def download_pdf(document_id: str):
         filename=document["filename"],
         content_disposition_type="inline"
     )
+def pipeline_fingerprint():
+
+    files = [
+        ROOT / "config.py",
+        *sorted((ROOT / "src").glob("*.py"))
+    ]
+
+    digest = hashlib.sha256()
+
+    for path in files:
+
+        if path.is_file():
+
+            digest.update(
+                path.name.encode("utf-8")
+            )
+
+            digest.update(path.read_bytes())
+
+    return digest.hexdigest()
 
 
 @app.post("/ask")
 def ask(request: QuestionRequest):
+
+    started = time.perf_counter()
 
     with application_lock:
 
@@ -185,21 +219,91 @@ def ask(request: QuestionRequest):
             return {
                 "status": "ABSTAINED",
                 "answer": "Upload a document before asking questions.",
-                "citations": []
+                "citations": [],
+                "cache_hit": False,
+                "latency_seconds": 0
             }
 
-        result = get_pipeline().answer(
+        active_pipeline = get_pipeline()
+
+        model = getattr(
+            active_pipeline.llm,
+            "model",
+            os.getenv("GEMINI_MODEL", "unknown")
+        )
+
+        fallback_model = getattr(
+            active_pipeline.llm,
+            "fallback_model",
+            os.getenv("GEMINI_FALLBACK_MODEL", "")
+        )
+
+        cache_key = build_cache_key(
+            question=request.question,
+            corpus_hash=corpus_fingerprint(
+                service.chunks_path
+            ),
+            model=model,
+            profile="lite",
+            configuration={
+                "pipeline_fingerprint": pipeline_fingerprint(),
+                "fallback_model": fallback_model,
+                "retrieval_mode": active_pipeline.mode,
+                "debug": request.debug
+            }
+        )
+
+        # Check for a previously verified answer.
+        cached = answer_cache.get(cache_key)
+
+        if cached is not None:
+
+            cached["original_latency_seconds"] = (
+                cached.get("latency_seconds", 0)
+            )
+
+            cached["cache_hit"] = True
+
+            cached["latency_seconds"] = round(
+                time.perf_counter() - started,
+                6
+            )
+
+            cached["usage"] = {
+                "api_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0
+            }
+
+            history.add(request.question, cached)
+
+            return cached
+
+        # Cache miss: execute the full RAG pipeline.
+        result = active_pipeline.answer(
             request.question
         )
 
-        history.add(request.question, result)
+        result["cache_hit"] = False
 
         if not request.debug:
 
             result.pop("retrieved_chunks", None)
             result.pop("verification", None)
 
+        result["latency_seconds"] = round(
+            time.perf_counter() - started,
+            6
+        )
+
+        # Only supported answers with valid citations
+        # are accepted by AnswerCache.put().
+        answer_cache.put(cache_key, result)
+
+        history.add(request.question, result)
+
         return result
+
 
 
 @app.get("/stats")
@@ -231,8 +335,13 @@ def get_history(limit: int = 50):
 
 @app.delete("/history")
 def clear_history():
-    history.clear()
-    return {"status": "CLEARED"}
+
+    with application_lock:
+
+        history.clear()
+        answer_cache.clear()
+
+        return {"status": "CLEARED"}
 
 
 @app.get("/documents/{document_id}/pages/{page_number}")
@@ -344,3 +453,21 @@ def highlight_page(
                 )
             }
         )
+@app.get("/cache/stats")
+def cache_stats():
+
+    with application_lock:
+
+        return answer_cache.stats()
+
+
+@app.delete("/cache")
+def clear_answer_cache():
+
+    with application_lock:
+
+        answer_cache.clear()
+
+        return {
+            "status": "CACHE_CLEARED"
+        }

@@ -1,4 +1,3 @@
-
 import os
 import requests
 import streamlit as st
@@ -242,6 +241,17 @@ def show_answer(result, key):
 
     show_status(status)
 
+    if result.get("cache_hit") is True:
+        st.success(
+            "Cache HIT — previously verified answer. "
+            "No new Gemini API calls."
+        )
+        original_latency = result.get("original_latency_seconds")
+        if original_latency is not None:
+            st.caption(f"Original processing time: {original_latency:.3f}s")
+    elif result.get("cache_hit") is False:
+        st.caption("Cache MISS — freshly processed response.")
+
     st.write(result.get("answer", ""))
 
     citations = result.get("citations", [])
@@ -300,7 +310,7 @@ def show_answer(result, key):
     if latency is not None:
 
         st.caption(
-            f"Latency: {latency:.2f}s"
+            f"Latency: {latency:.3f}s"
         )
 
 
@@ -651,3 +661,24 @@ with analytics:
         "to benchmark accuracy. Highlight statistics "
         "describe the current browser session."
     )
+
+    st.divider()
+    st.markdown("#### Answer cache")
+
+    cache_stats = get_json("/cache/stats")
+
+    if cache_stats is not None:
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Cached answers", cache_stats.get("cached_answers", 0))
+        c2.metric("Cache hits", cache_stats.get("cache_hits", 0))
+        c3.metric(
+            "Cache lifetime",
+            f"{cache_stats.get('ttl_seconds', 86400) / 3600:.0f}h"
+        )
+
+        if st.button("Clear answer cache", key="clear_answer_cache"):
+            response = api_request("DELETE", "/cache")
+            if response is not None:
+                st.rerun()
+    else:
+        st.info("Cache statistics are unavailable. Check the backend cache endpoints.")
