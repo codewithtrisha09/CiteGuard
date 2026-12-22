@@ -19,3 +19,5 @@ logs/
 # Temporary highlighting demos
 /highlight_*.png
 /test_highlight_demo.py
+
+/test_registry_demo.py
