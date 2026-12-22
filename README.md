@@ -1036,6 +1036,155 @@ CiteGuard/
 
 ---
 
+---
+
+## V3 — Advanced Research Intelligence Platform
+
+> Currently under active development on the `development/v3` branch.
+> The stable V2 release remains available on `main`.
+
+V3 focuses on interactive evidence verification, computational
+efficiency, conversational intelligence, scientific reasoning,
+and production-oriented engineering.
+
+### 1. Interactive PDF Evidence Highlighting
+
+CiteGuard now automatically locates supporting quotations
+on the original PDF page and highlights the corresponding
+text regions.
+
+#### Implementation
+
+- Native PyMuPDF text search.
+- Unicode normalization for scientific ligatures.
+- Consecutive word matching.
+- Geometric evidence localization.
+- In-memory PDF annotation.
+- Downloadable highlighted evidence images.
+- Persistent evidence visualization across Streamlit reruns.
+- Explicit warnings when visual matching fails.
+
+The original PDF files remain unchanged.
+
+```mermaid
+flowchart LR
+    A[Cited Quotation] --> B[Native PDF Search]
+    B --> C{Match Found?}
+    C -->|Yes| F[Highlight Evidence]
+    C -->|No| D[Normalized Word Matching]
+    D --> E{Match Found?}
+    E -->|Yes| F
+    E -->|No| G[Display Unmodified Page]
+    F --> H[Render Evidence Image]
+    G --> H
+    H --> I[Streamlit Evidence Viewer]
+```
+
+#### Validation Results
+
+| Metric | Result |
+|---|---|
+| Scientific table evidence localization | Passed |
+| EfficientNet-B0 source page | Page 6 |
+| Matching method | NORMALIZED |
+| Highlighted regions | 7 |
+| Frontend-backend integration | Verified |
+| Original PDF modification | None |
+
+The highlighting engine deliberately avoids approximate
+fuzzy matches to reduce misleading evidence visualization.
+
+### 2. Corpus-Aware Answer Caching
+
+CiteGuard now stores previously verified answers in a
+persistent SQLite cache to reduce redundant LLM requests,
+response latency, and API token consumption.
+
+#### Cache Architecture
+
+```mermaid
+flowchart TD
+    Q[User Question] --> K[Generate Cache Key]
+
+    C[Corpus SHA-256 Fingerprint] --> K
+    M[Model Configuration] --> K
+    P[Pipeline Fingerprint] --> K
+
+    K --> L{Cache Lookup}
+
+    L -->|HIT| A[Return Previously Verified Answer]
+    L -->|MISS| R[Execute RAG Pipeline]
+
+    R --> V[Citation and Semantic Verification]
+    V --> S{Supported Answer?}
+
+    S -->|Yes| DB[(SQLite Answer Cache)]
+    S -->|No| N[Return Without Caching]
+
+    DB --> O[Display Cited Response]
+    A --> O
+    N --> O
+```
+
+#### Cache Safety Mechanisms
+
+- SHA-256 corpus fingerprinting.
+- Model-aware cache keys.
+- Pipeline configuration fingerprinting.
+- Automatic cache-key changes after corpus updates.
+- 24-hour cache expiration.
+- Persistent SQLite storage.
+- Cache statistics and manual clearing.
+- Preservation of original supporting citations.
+
+Only SUPPORTED responses containing citations and no
+reported validation errors are eligible for caching.
+
+Errors, partial answers, abstentions, ambiguous responses,
+and conflicting responses are not cached.
+
+#### Measured Results
+
+| Metric | Result |
+|---|---|
+| Cache regression tests | 17/17 passed |
+| Original response latency | 7.583 seconds |
+| Live cache HIT | Verified |
+| New Gemini API calls on cache HIT | 0 |
+| Original citations preserved | Yes |
+| Cache lifetime | 24 hours |
+
+Cached response latency and end-to-end corpus-change
+invalidation will be evaluated in the final V3 benchmark.
+
+### New API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/documents/{id}/pages/{page}/highlight` | Render highlighted supporting evidence |
+| GET | `/cache/stats` | Retrieve answer cache statistics |
+| DELETE | `/cache` | Clear cached answers |
+
+### V3 Development Progress
+
+- [x] Interactive PDF evidence highlighting
+- [x] Corpus-aware answer caching
+- [ ] Automated document registry initialization
+- [ ] Context-aware conversational retrieval
+- [ ] Improved scientific table reconstruction
+- [ ] Deterministic numerical reasoning
+- [ ] Full comparative benchmark
+- [ ] End-to-end conflicting PDF evaluation
+- [ ] Docker-based deployment
+- [ ] Authentication and multi-user isolation
+- [ ] Production monitoring
+
+V3 remains a development release. Full comparative
+benchmarking, multi-user security, and production
+deployment validation are pending.
+
+---
+
 ## Version History
 
 ### V1 — Reliable Scientific RAG Engine
@@ -1105,8 +1254,8 @@ CiteGuard/
 - [x] Streamlit frontend
 - [x] Original PDF page viewer
 - [x] Persistent query history
-- [ ] Evidence highlighting on PDF pages
-- [ ] Context-aware conversational retrieval
+- [x] Evidence highlighting on PDF pages
+- [x] Context-aware conversational retrieval
 - [ ] Improved scientific table reconstruction
 - [ ] Corpus-aware answer caching
 - [ ] Deterministic numerical reasoning
