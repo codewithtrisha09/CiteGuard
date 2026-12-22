@@ -1,7 +1,8 @@
 import pymupdf
 from fastapi.responses import Response
 from src.query_history import QueryHistory
-
+from src.pdf_highlighter import render_highlighted_page
+from fastapi.responses import Response
 
 import threading
 
@@ -273,3 +274,73 @@ def render_page(document_id: str, page_number: int):
                 content=pixmap.tobytes("png"),
                 media_type="image/png"
             )
+
+# ==========================================
+# V3 PDF EVIDENCE HIGHLIGHTING
+# ==========================================
+
+class HighlightRequest(BaseModel):
+
+    quote: str = Field(
+        min_length=1,
+        max_length=10000
+    )
+
+
+@app.post("/documents/{document_id}/pages/{page_number}/highlight")
+def highlight_page(
+    document_id: str,
+    page_number: int,
+    request: HighlightRequest
+):
+
+    with application_lock:
+
+        document = service.registry.get_document(
+            document_id
+        )
+
+        if document is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Document not found."
+            )
+
+        path = service.pdf_dir / document["filename"]
+
+        if not path.is_file():
+            raise HTTPException(
+                status_code=404,
+                detail="PDF file missing."
+            )
+
+        try:
+
+            result = render_highlighted_page(
+                pdf_path=path,
+                page_number=page_number,
+                quote=request.quote
+            )
+
+        except ValueError as error:
+
+            raise HTTPException(
+                status_code=400,
+                detail=str(error)
+            )
+
+        return Response(
+            content=result["image"],
+            media_type="image/png",
+            headers={
+                "X-Highlight-Found": str(
+                    result["highlight_found"]
+                ).lower(),
+
+                "X-Match-Method": result["match_method"],
+
+                "X-Highlight-Regions": str(
+                    result["regions"]
+                )
+            }
+        )

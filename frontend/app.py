@@ -2,6 +2,7 @@
 import os
 import requests
 import streamlit as st
+from collections import Counter
 
 
 API_URL = os.getenv(
@@ -16,6 +17,21 @@ st.set_page_config(
     layout="wide"
 )
 
+
+# ==========================================
+# SESSION STATE
+# ==========================================
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+if "highlighted_pages" not in st.session_state:
+    st.session_state.highlighted_pages = {}
+
+
+# ==========================================
+# API CLIENT
+# ==========================================
 
 def api_request(method, endpoint, **kwargs):
 
@@ -49,6 +65,10 @@ def get_json(endpoint, default=None):
     return response.json()
 
 
+# ==========================================
+# RESPONSE STATUS
+# ==========================================
+
 def show_status(status):
 
     messages = {
@@ -63,19 +83,158 @@ def show_status(status):
     message = messages.get(status, status)
 
     if status == "SUPPORTED":
+
         st.success(message)
 
     elif status in {
         "PARTIAL", "ABSTAINED", "CONFLICT"
     }:
+
         st.warning(message)
 
     elif status == "AMBIGUOUS":
+
         st.info(message)
 
     else:
+
         st.error(message)
 
+
+# ==========================================
+# V3 EVIDENCE HIGHLIGHTING
+# ==========================================
+
+def show_highlighted_evidence(
+    document,
+    citation,
+    key
+):
+
+    filename = citation["filename"]
+    page_number = citation["page_number"]
+    quote = citation.get("quote", "")
+
+    cache_key = (
+        f"{document['id']}_"
+        f"{page_number}_"
+        f"{citation.get('chunk_id', '')}_"
+        f"{quote}"
+    )
+
+    if st.button(
+        "View highlighted evidence",
+        key=f"highlight_{key}"
+    ):
+
+        with st.spinner(
+            "Locating supporting evidence on PDF page..."
+        ):
+
+            response = api_request(
+                "POST",
+                f"/documents/{document['id']}"
+                f"/pages/{page_number}/highlight",
+                json={
+                    "quote": quote
+                }
+            )
+
+            if response is not None:
+
+                st.session_state.highlighted_pages[
+                    cache_key
+                ] = {
+                    "image": response.content,
+
+                    "found": (
+                        response.headers.get(
+                            "X-Highlight-Found",
+                            "false"
+                        ).lower() == "true"
+                    ),
+
+                    "method": response.headers.get(
+                        "X-Match-Method",
+                        "UNKNOWN"
+                    ),
+
+                    "regions": response.headers.get(
+                        "X-Highlight-Regions",
+                        "0"
+                    )
+                }
+
+    highlighted = (
+        st.session_state.highlighted_pages.get(
+            cache_key
+        )
+    )
+
+    if highlighted is not None:
+
+        if highlighted["found"]:
+
+            st.success(
+                "Supporting evidence highlighted."
+            )
+
+        else:
+
+            st.warning(
+                "The quotation could not be located "
+                "visually on this page. "
+                "Showing the original source page "
+                "without highlights."
+            )
+
+        col1, col2 = st.columns(2)
+
+        col1.metric(
+            "Match method",
+            highlighted["method"]
+        )
+
+        col2.metric(
+            "Highlighted regions",
+            highlighted["regions"]
+        )
+
+        st.image(
+            highlighted["image"],
+            caption=(
+                f"{filename} — Page {page_number}"
+            ),
+            use_container_width=True
+        )
+
+        st.download_button(
+            label="Download evidence image",
+            data=highlighted["image"],
+            file_name=(
+                f"{filename.removesuffix('.pdf')}"
+                f"_page_{page_number}_evidence.png"
+            ),
+            mime="image/png",
+            key=f"download_{key}"
+        )
+
+        if st.button(
+            "Hide evidence image",
+            key=f"hide_{key}"
+        ):
+
+            st.session_state.highlighted_pages.pop(
+                cache_key,
+                None
+            )
+
+            st.rerun()
+
+
+# ==========================================
+# ANSWER DISPLAY
+# ==========================================
 
 def show_answer(result, key):
 
@@ -83,7 +242,7 @@ def show_answer(result, key):
 
     show_status(status)
 
-    st.text(result.get("answer", ""))
+    st.write(result.get("answer", ""))
 
     citations = result.get("citations", [])
 
@@ -104,7 +263,11 @@ def show_answer(result, key):
                     citation.get("section_title", "")
                 )
 
-                st.text(citation.get("quote", ""))
+                st.markdown("**Supporting quotation**")
+
+                st.text(
+                    citation.get("quote", "")
+                )
 
                 document = next(
                     (
@@ -116,41 +279,41 @@ def show_answer(result, key):
 
                 if document:
 
-                    if st.button(
-                        "View original PDF page",
-                        key=f"page_{key}_{i}"
-                    ):
+                    show_highlighted_evidence(
+                        document=document,
+                        citation=citation,
+                        key=f"{key}_{i}"
+                    )
 
-                        response = api_request(
-                            "GET",
-                            f"/documents/{document['id']}"
-                            f"/pages/{page_number}"
-                        )
+                else:
 
-                        if response is not None:
+                    st.warning(
+                        "The original PDF is no longer "
+                        "available in the document library."
+                    )
 
-                            st.image(
-                                response.content,
-                                caption=(
-                                    f"{filename}, "
-                                    f"page {page_number}"
-                                )
-                            )
+    latency = result.get(
+        "latency_seconds",
+        result.get("latency")
+    )
 
-    if "latency_seconds" in result:
+    if latency is not None:
 
         st.caption(
-            f"Latency: "
-            f"{result['latency_seconds']:.2f}s"
+            f"Latency: {latency:.2f}s"
         )
 
+
+# ==========================================
+# APPLICATION HEADER
+# ==========================================
 
 st.title("🛡️ CiteGuard")
 
 st.caption(
-    "Evidence-Grounded Scientific Document Intelligence"
+    "V3 Development | Evidence-Grounded "
+    "Scientific Document Intelligence"
 )
-
 
 health = get_json("/health")
 
@@ -168,9 +331,9 @@ documents = get_json("/documents", [])
 stats = get_json("/stats", {})
 
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
+# ==========================================
+# DOCUMENT LIBRARY
+# ==========================================
 
 with st.sidebar:
 
@@ -228,6 +391,8 @@ with st.sidebar:
                             f"{uploaded.name}: indexed"
                         )
 
+        st.session_state.highlighted_pages = {}
+
         st.rerun()
 
     st.divider()
@@ -261,6 +426,9 @@ with st.sidebar:
                 )
 
                 if response is not None:
+
+                    st.session_state.highlighted_pages = {}
+
                     st.rerun()
 
     st.divider()
@@ -268,9 +436,14 @@ with st.sidebar:
     if st.button("Clear current conversation"):
 
         st.session_state.messages = []
+        st.session_state.highlighted_pages = {}
 
         st.rerun()
 
+
+# ==========================================
+# CORPUS METRICS
+# ==========================================
 
 cols = st.columns(4)
 
@@ -295,12 +468,20 @@ cols[3].metric(
 )
 
 
+# ==========================================
+# APPLICATION TABS
+# ==========================================
+
 workspace, history_tab, analytics = st.tabs([
     "Research workspace",
     "Query history",
     "System analytics"
 ])
 
+
+# ==========================================
+# RESEARCH WORKSPACE
+# ==========================================
 
 with workspace:
 
@@ -316,10 +497,15 @@ with workspace:
     ):
 
         with st.chat_message("user"):
+
             st.write(message["question"])
 
         with st.chat_message("assistant"):
-            show_answer(message["result"], i)
+
+            show_answer(
+                message["result"],
+                f"chat_{i}"
+            )
 
     question = st.chat_input(
         "Ask a question about your research papers..."
@@ -349,6 +535,10 @@ with workspace:
 
                 st.rerun()
 
+
+# ==========================================
+# QUERY HISTORY
+# ==========================================
 
 with history_tab:
 
@@ -388,24 +578,33 @@ with history_tab:
         )
 
         if response is not None:
+
+            st.session_state.highlighted_pages = {}
+
             st.rerun()
 
 
+# ==========================================
+# SYSTEM ANALYTICS
+# ==========================================
+
 with analytics:
 
-    st.subheader("Corpus and reliability analytics")
+    st.subheader(
+        "Corpus and reliability analytics"
+    )
 
     st.json(stats)
 
     if history:
 
-        from collections import Counter
-
         counts = Counter(
             item["status"] for item in history
         )
 
-        st.markdown("#### Response status distribution")
+        st.markdown(
+            "#### Response status distribution"
+        )
 
         st.bar_chart(dict(counts))
 
@@ -422,7 +621,33 @@ with analytics:
                 f"{sum(latencies)/len(latencies):.2f}s"
             )
 
+    st.divider()
+
+    st.markdown("#### Evidence visualization")
+
+    highlighted_pages = (
+        st.session_state.highlighted_pages
+    )
+
+    successful_highlights = sum(
+        item["found"]
+        for item in highlighted_pages.values()
+    )
+
+    hcol1, hcol2 = st.columns(2)
+
+    hcol1.metric(
+        "Rendered evidence images",
+        len(highlighted_pages)
+    )
+
+    hcol2.metric(
+        "Successfully highlighted",
+        successful_highlights
+    )
+
     st.info(
         "Live query statistics are not equivalent "
-        "to benchmark accuracy."
+        "to benchmark accuracy. Highlight statistics "
+        "describe the current browser session."
     )
