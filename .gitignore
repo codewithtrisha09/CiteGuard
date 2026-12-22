@@ -16,3 +16,6 @@ logs/
 *.bak
 *.zip
 .ipynb_checkpoints/
+# Temporary highlighting demos
+/highlight_*.png
+/test_highlight_demo.py
