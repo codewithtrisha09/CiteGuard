@@ -1,5 +1,8 @@
  
 import time
+import logging
+import re
+import unicodedata
  
 from config import (
 
@@ -36,10 +39,12 @@ class CiteGuardPipeline:
         retriever=None,
         llm=None,
         mode=None,
-        profile="full"
+        profile="full",
+        table_retriever=None
     ):
 
         self.profile = profile
+        self.table_retriever = table_retriever
 
         if retriever is None:
             self.retriever, default_mode = create_retriever(
@@ -195,6 +200,42 @@ class CiteGuardPipeline:
  
             chunks = self.retrieve_context(queries)
  
+            # Experimental table hints only reorder existing source chunks.
+            # They never become citations or authorize an answer directly.
+            result["table_retrieval"] = {"status": "DISABLED", "matched_records": 0, "promoted_chunks": 0}
+            if self.table_retriever is not None:
+                try:
+                    hints = self.table_retriever.retrieve(question)
+                    records = hints.get("evidence", [])
+                    def normalized(text):
+                        return unicodedata.normalize("NFKC", str(text)).casefold()
+                    def matches(chunk):
+                        if chunk.get("content_type") != "table":
+                            return False
+                        for record in records:
+                            source = record["source"]
+                            if (chunk.get("filename") != source["filename"]
+                                or chunk.get("page_number") != source["page_number"]):
+                                continue
+                            model = normalized(record["model"])
+                            value = normalized(record["raw_value"])
+                            for line in normalized(chunk.get("text", "")).splitlines():
+                                if (re.search(r"(?<![\w-])" + re.escape(model) + r"(?![\w-])", line)
+                                    and re.search(r"(?<![\w.])" + re.escape(value) + r"(?![\w.])", line)):
+                                    return True
+                        return False
+                    promoted = [c for c in chunks if matches(c)]
+                    ids = {c["chunk_id"] for c in promoted}
+                    chunks = promoted + [c for c in chunks if c["chunk_id"] not in ids]
+                    result["table_retrieval"] = {
+                        "status": hints["status"],
+                        "matched_records": len(records),
+                        "promoted_chunks": len(promoted)
+                    }
+                except Exception:
+                    logging.getLogger(__name__).exception("Table hints unavailable; using ordinary RAG")
+                    result["table_retrieval"]["status"] = "UNAVAILABLE"
+
             result["retrieved_chunks"] = chunks
  
             if not chunks:

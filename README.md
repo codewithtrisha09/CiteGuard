@@ -10,7 +10,7 @@
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
 ![Tests](https://img.shields.io/badge/V2_Development_Tests-48_Passed-brightgreen)
 ![Version](https://img.shields.io/badge/Version-3.0--dev-blueviolet)
-![V3 Progress](https://img.shields.io/badge/V3_Progress-4%2F11-orange)
+![V3 Progress](https://img.shields.io/badge/V3_Progress-5%2F11-orange)
 
 **Retrieve. Verify. Cite.**
 
@@ -62,7 +62,7 @@ Traditional LLM-based document assistants may:
 
 CiteGuard addresses these challenges through a multi-stage retrieval and verification architecture.
 
-Every accepted factual claim must be associated with retrieved evidence and supporting quotations. When evidence is insufficient or cannot be verified, the system explicitly abstains rather than presenting an unsupported answer.
+Accepted RAG claims must be associated with retrieved evidence and supporting quotations. Supported local table lookups instead use audited numerical cells and source coordinates. When evidence is insufficient or cannot be verified, the system explicitly abstains rather than presenting an unsupported answer.
 
 ---
 
@@ -247,7 +247,7 @@ Ambiguous questions can return a clarification request, while external API failu
 
 | Status | Meaning |
 |---|---|
-| `SUPPORTED` | Claims passed citation and semantic validation. |
+| `SUPPORTED` | RAG claims passed citation and semantic validation, or a supported lookup matched audited table evidence. |
 | `PARTIAL` | Some requested information could not be supported. |
 | `ABSTAINED` | Evidence is insufficient or validation failed. |
 | `AMBIGUOUS` | The question requires additional clarification. |
@@ -908,6 +908,23 @@ integrity tests, and 28 conversation regression tests.
 All 59 tests passed across these V3 development suites.
 The highlighting suite total remains to be confirmed.
 
+### Scientific table regression tests
+
+| Suite | Passed |
+|---|---:|
+| Numerical normalization | 25 |
+| Geometry reconstruction | 10 |
+| Native table detection | 10 |
+| Structural quality validation | 12 |
+| Table retrieval | 16 |
+| **Total** | **73** |
+
+```bash
+python -m pytest tests/test_table_retriever.py tests/test_table_quality.py tests/test_native_table_detector.py tests/test_table_geometry.py tests/test_numeric_normalizer.py -v
+```
+
+The 73 tests passed in 11.56 seconds in the recorded run. This is a development regression result, not exhaustive API integration coverage.
+
 ### Run the Complete Test Suite
 
 Requires full retrieval dependencies:
@@ -989,6 +1006,19 @@ CiteGuard/
 |   |-- corpus_integrity.py
 |   |-- conversation_manager.py
 |   |-- query_rewriter.py
+|   |-- numeric_normalizer.py
+|   |-- table_reconstructor.py
+|   |-- table_geometry.py
+|   |-- column_detector.py
+|   |-- header_detector.py
+|   |-- automatic_table_reconstructor.py
+|   |-- native_table_detector.py
+|   |-- table_quality.py
+|   |-- hybrid_table_extractor.py
+|   |-- table_evidence_store.py
+|   |-- table_retriever.py
+|   |-- structured_table_chunks.py
+|   |-- structured_answer.py
 |   `-- pipeline.py
 |
 |-- tests/
@@ -1002,7 +1032,12 @@ CiteGuard/
 |   |-- test_registry_initializer.py
 |   |-- test_corpus_integrity.py
 |   |-- test_conversation_manager.py
-|   `-- test_query_rewriter.py
+|   |-- test_query_rewriter.py
+|   |-- test_numeric_normalizer.py
+|   |-- test_table_geometry.py
+|   |-- test_native_table_detector.py
+|   |-- test_table_quality.py
+|   `-- test_table_retriever.py
 |
 |-- evaluation/
 |   |-- build_dataset.py
@@ -1011,9 +1046,20 @@ CiteGuard/
 |   |-- qa_benchmark.py
 |   |-- FAILURE_ANALYSIS.md
 |   |-- results/
-|   `-- v2_results/
+|   |-- v2_results/
+|   |-- table_benchmark.py
+|   |-- hybrid_table_benchmark.py
+|   |-- table_gold_benchmark.py
+|   |-- table_region_experiment.py
+|   |-- table_visual_audit.py
+|   `-- v3_results/
 |
-|-- storage/                 # Generated locally
+|-- storage/
+|   `-- table_evidence.json   # Approved public evidence
+|-- build_table_evidence.py
+|-- approve_table_evidence.py
+|-- verify_table_evidence.py
+|-- verify_table_context.py
 |-- config.py
 |-- inspect_pdfs.py
 |-- ingest.py
@@ -1272,6 +1318,86 @@ The final turn failed citation validation despite correct query resolution. Afte
 
 Rule-based resolution covers recognized architectures and common follow-up patterns only. Complex comparisons and general reference resolution remain incomplete. Context-aware cache keys may reduce reuse. The current UI may display a cache miss label even for clarification responses that do not require generation.
 
+### 5. Scientific Table Reconstruction and Verified Local Retrieval
+
+V3 combines native PyMuPDF table detection with word geometry, automatic column and header detection, numerical normalization, structural quality checks and conservative extraction fallbacks.
+
+Verified local lookup is implemented for EfficientNet B0–B7, using four metrics from ImageNet Table 2 (PDF page 6): top-1 accuracy, top-5 accuracy, parameters and FLOPS. The 32 approved cells retain model identity, source coordinates, dataset context and SHA-256 document fingerprints.
+
+```mermaid
+flowchart TD
+    A[Scientific PDF] --> B[Native Region Detection]
+    B --> C[Geometry Reconstruction]
+    C --> D{Structural Quality Gate}
+    D -->|Pass| E[Reference and PDF Audit]
+    D -->|Fail| F[Preserve Original or Native Evidence]
+    E --> G[Verified Evidence Store]
+    Q[Resolved User Question] --> H[Corpus Integrity Check]
+    H --> I{Supported Verified Lookup?}
+    G --> I
+    I -->|Yes| J[Local Answer with PDF Citations]
+    I -->|No| K[Answer Cache and RAG]
+    F --> K
+```
+
+#### Experimental results
+
+| Metric | Result |
+|---|---:|
+| Original table candidates evaluated | 41 |
+| Native regions matched | 16 |
+| Geometry reconstruction completion | 8/41 (19.51%) |
+| Structurally accepted candidates | 1/41 (2.44%) |
+| Native fallback candidates | 15 |
+| Original fallback candidates | 25 |
+| Recovered EfficientNet table | 24 rows × 7 columns |
+| Reference agreement | 32/32 |
+| PDF coordinate audit | 32/32 |
+| Audited and approved numerical cells | 32 |
+| Approved cell bounding-box coverage | 100% |
+| Model-level structured chunks generated | 8 |
+| Table regression tests | 73/73 |
+| Offline retrieval smoke tests | 7/7 |
+| Geometry baseline runtime | 1.0093s |
+| Hybrid benchmark runtime | 40.5035s |
+
+The hybrid approach recovered missing model identities and metric columns in the EfficientNet performance table, but did not improve overall geometry completion. Structural acceptance and cell counts are not corpus-wide extraction accuracy.
+
+#### Live lookup performance
+
+| Query | Execution path | Observed latency |
+|---|---|---:|
+| EfficientNet-B3 accuracy (original run) | RAG | 10.130s |
+| EfficientNet-B3 accuracy (verified lookup) | Local | 0.249s |
+| EfficientNet-B4 FLOPS | Local | 0.429s |
+| B0 versus B7 parameter comparison | RAG fallback | 11.635s |
+
+The B3 lookup showed an observed 40.68× speedup and 97.54% latency reduction, with zero external LLM calls. These are individual executions, not a controlled aggregate benchmark. The comparison punctuation fix remains to be confirmed.
+
+#### Reproducibility
+
+```bash
+python evaluation/table_benchmark.py
+python evaluation/hybrid_table_benchmark.py
+python evaluation/table_gold_benchmark.py
+python build_table_evidence.py
+python verify_table_evidence.py
+python verify_table_context.py
+```
+
+The approval script (`approve_table_evidence.py`) is specific to the audited EfficientNet PDF and reference values. Review the source and context before running it. Rebuilding the evidence store resets approval; do not approve arbitrary PDFs automatically.
+
+The approved public research evidence is stored in `storage/table_evidence.json`. Local SQLite databases and query history must not be committed.
+
+#### Limitations
+
+- Only the audited EfficientNet table cells are approved for local lookup.
+- Unsupported question formats and contexts use ordinary RAG.
+- The local lookup path is integrated into the web API; CLI parity is not established.
+- Structured citations display the original PDF page; exact coordinate-based highlighting is pending.
+- General arithmetic, ranking and cross-table numerical reasoning are separate future work.
+- Local lookup avoids external generation, but ordinary RAG still depends on Gemini.
+
 ### New API Endpoints
 
 | Method | Endpoint | Description |
@@ -1283,11 +1409,13 @@ Rule-based resolution covers recognized architectures and common follow-up patte
 
 ### V3 Development Progress
 
+**5 of 11 milestones implemented (45.45%).**
+
 - [x] Interactive PDF evidence highlighting
 - [x] Corpus-aware answer caching
 - [x] Automated document registry initialization
 - [x] Context-aware conversational retrieval
-- [ ] Improved scientific table reconstruction
+- [x] Improved scientific table reconstruction (verified EfficientNet scope)
 - [ ] Deterministic numerical reasoning
 - [ ] Full comparative benchmark
 - [ ] End-to-end conflicting PDF evaluation
@@ -1332,11 +1460,20 @@ deployment validation are pending.
 - Lightweight local execution.
 - Expanded automated testing.
 
+### V3 — Advanced Research Intelligence (Development)
+
+- Interactive evidence highlighting.
+- Corpus-aware answer caching.
+- Automated registry initialization and corpus integrity checks.
+- Bounded conversational query rewriting.
+- Hybrid scientific table reconstruction and audited local lookups.
+
 ---
 
 ## Limitations
 
 - Scientific PDF parsing remains heuristic.
+- Verified local table lookup is limited to 32 audited EfficientNet cells; corpus-wide extraction and general numerical reasoning remain incomplete.
 - Scanned PDFs without extractable text require OCR, which is not currently implemented.
 - Exact quotation validation may cause false abstentions.
 - Semantic verification relies on an LLM and is not infallible.
@@ -1372,7 +1509,7 @@ deployment validation are pending.
 - [x] Persistent query history
 - [x] Evidence highlighting on PDF pages
 - [x] Context-aware conversational retrieval
-- [ ] Improved scientific table reconstruction
+- [x] Improved scientific table reconstruction (verified EfficientNet scope)
 - [x] Corpus-aware answer caching
 - [ ] Deterministic numerical reasoning
 - [ ] Full V1 versus V2 comparative benchmark
@@ -1390,7 +1527,7 @@ CiteGuard is designed for local research workflows.
 
 API credentials and local query history are excluded from version control.
 
-Retrieved evidence passages and user questions are sent to the configured external LLM provider for generation and verification.
+For ordinary RAG, retrieved evidence passages and user questions are sent to the configured external LLM provider for generation and verification. Supported verified table lookups execute locally without external LLM requests.
 
 Users should only upload documents that they are authorized to process and transmit.
 

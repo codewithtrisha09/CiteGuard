@@ -21,3 +21,16 @@ logs/
 /test_highlight_demo.py
 
 /test_registry_demo.py
+# Local runtime storage
+storage/*
+!storage/table_evidence.json
+
+# Temporary backups
+src/chunker_backup.txt
+
+# Local table extraction demo images
+table_context_audit.png
+table_geometry_demo.png
+
+# Temporary visual audit outputs
+evaluation/v3_results/table_visual_audit/

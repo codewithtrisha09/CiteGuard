@@ -3,7 +3,8 @@ import time
 import os
 import hashlib
 import logging
-
+from src.structured_answer import try_structured_answer
+from src.table_retriever import TableRetriever
 from src.registry_initializer import initialize_registry
 from src.corpus_integrity import check_corpus_integrity
 from src.answer_cache import (
@@ -108,6 +109,16 @@ def get_pipeline():
             retriever=retriever,
             profile="lite"
         )
+
+    try:
+        from src.table_retriever import TableRetriever
+        pipeline.table_retriever = TableRetriever(
+            evidence_path=ROOT / "storage/table_evidence.json",
+            pdf_directory=service.pdf_dir
+        )
+    except Exception:
+        logging.getLogger(__name__).exception("Table evidence unavailable")
+        pipeline.table_retriever = None
 
     return pipeline
 
@@ -290,6 +301,31 @@ def ask(request: QuestionRequest):
             history.add(request.question, result)
             return result
 
+        # V3: Verified scientific table lookup before LLM and cache.
+        try:
+            table_lookup = TableRetriever(
+                evidence_path=ROOT / "storage/table_evidence.json",
+                pdf_directory=service.pdf_dir
+            )
+            structured = try_structured_answer(
+                resolved_question,
+                table_lookup
+            )
+        except Exception:
+            logging.getLogger(__name__).exception(
+                "Structured lookup unavailable"
+            )
+            structured = None
+
+        if structured is not None:
+            structured["query_rewrite"] = rewrite
+            structured["cache_hit"] = False
+            structured["latency_seconds"] = round(
+                time.perf_counter() - started, 6
+            )
+            history.add(request.question, structured)
+            return structured
+
         active_pipeline = get_pipeline()
 
         model = getattr(
@@ -313,6 +349,10 @@ def ask(request: QuestionRequest):
             profile="lite",
             configuration={
                 "pipeline_fingerprint": pipeline_fingerprint(),
+                "table_evidence_hash": (
+                    hashlib.sha256((ROOT / "storage/table_evidence.json").read_bytes()).hexdigest()
+                    if (ROOT / "storage/table_evidence.json").is_file() else "missing"
+                ),
                 "fallback_model": fallback_model,
                 "retrieval_mode": active_pipeline.mode,
                 "debug": request.debug,

@@ -245,6 +245,16 @@ def show_answer(result, key):
     status = result.get("status", "ERROR")
 
     show_status(status)
+    if result.get("answer_method") == "VERIFIED_TABLE_LOOKUP":
+
+        st.success(
+            "Verified scientific table lookup"
+        )
+
+        st.caption(
+            "Retrieved directly from audited PDF table cells. "
+            "No Gemini API calls required."
+        )
 
     rewrite = result.get("query_rewrite", {})
     if rewrite.get("rewritten"):
@@ -255,7 +265,10 @@ def show_answer(result, key):
             st.write(rewrite.get("resolved_question", ""))
             st.caption("Resolution method: " + rewrite.get("method", "UNKNOWN"))
 
-    if result.get("cache_hit") is True:
+    if (
+        result.get("cache_hit") is True
+        and result.get("answer_method") != "VERIFIED_TABLE_LOOKUP"
+    ):
         st.success(
             "Cache HIT — previously verified answer. "
             "No new Gemini API calls."
@@ -263,8 +276,22 @@ def show_answer(result, key):
         original_latency = result.get("original_latency_seconds")
         if original_latency is not None:
             st.caption(f"Original processing time: {original_latency:.3f}s")
-    elif result.get("cache_hit") is False:
+    elif (
+        result.get("cache_hit") is False
+        and result.get("answer_method") != "VERIFIED_TABLE_LOOKUP"
+    ):
         st.caption("Cache MISS — freshly processed response.")
+
+    table_info = result.get("table_retrieval", {})
+    if (
+        table_info.get("matched_records", 0)
+        and result.get("answer_method") != "VERIFIED_TABLE_LOOKUP"
+    ):
+        st.caption(
+            f"Experimental table retrieval: {table_info['matched_records']} candidate cells; "
+            f"{table_info.get('promoted_chunks', 0)} matching source chunks prioritized. "
+            "Candidates are not independently verified answers."
+        )
 
     st.write(result.get("answer", ""))
 
@@ -287,7 +314,11 @@ def show_answer(result, key):
                     citation.get("section_title", "")
                 )
 
-                st.markdown("**Supporting quotation**")
+                st.markdown(
+                    "**Verified table value**"
+                    if citation.get("structured_evidence")
+                    else "**Supporting quotation**"
+                )
 
                 st.text(
                     citation.get("quote", "")
@@ -300,22 +331,46 @@ def show_answer(result, key):
                     ),
                     None
                 )
-
                 if document:
 
-                    show_highlighted_evidence(
-                        document=document,
-                        citation=citation,
-                        key=f"{key}_{i}"
-                    )
+                    if citation.get("structured_evidence"):
+
+                        st.caption(
+                            "Verified table cell: "
+                            + citation.get("model", "")
+                            + " | "
+                            + citation.get("metric", "")
+                        )
+
+                        if st.button(
+                            "View original PDF page",
+                            key=f"structured_{key}_{i}"
+                        ):
+
+                            response = api_request(
+                                "GET",
+                                f"/documents/{document['id']}"
+                                f"/pages/{page_number}"
+                            )
+
+                            if response is not None:
+                                st.image(response.content)
+
+                    else:
+
+                        show_highlighted_evidence(
+                            document=document,
+                            citation=citation,
+                            key=f"{key}_{i}"
+                        )
 
                 else:
 
                     st.warning(
-                        "The original PDF is no longer "
-                        "available in the document library."
+                        "The original PDF is no longer available."
                     )
 
+                
     latency = result.get(
         "latency_seconds",
         result.get("latency")

@@ -1,0 +1,28 @@
+{
+  "total_candidates": 41,
+  "status_distribution": {
+    "NATIVE_FALLBACK": 15,
+    "ORIGINAL_FALLBACK": 25,
+    "STRUCTURED_CANDIDATE": 1
+  },
+  "geometry_status_distribution": {
+    "UNCERTAIN": 12,
+    "REJECTED": 21,
+    "RECONSTRUCTED": 8
+  },
+  "native_regions_found": 16,
+  "structured_candidates": 1,
+  "structured_candidate_rate": 0.024390243902439025,
+  "structured_data_rows": 24,
+  "structured_data_cells": 168,
+  "baseline_geometry_completion_rate": 0.1951219512195122,
+  "hybrid_geometry_completion_rate": 0.1951219512195122,
+  "total_runtime_seconds": 40.5035,
+  "limitations": [
+    "Structural validity is not extraction accuracy.",
+    "Manual ground-truth verification is pending.",
+    "Native fallback tables may contain merged cells.",
+    "Original candidate regions may overlap.",
+    "Numerical reasoning remains disabled."
+  ]
+}

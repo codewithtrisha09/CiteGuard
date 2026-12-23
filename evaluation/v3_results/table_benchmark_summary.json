@@ -1,0 +1,27 @@
+{
+  "total_table_candidates": 41,
+  "status_distribution": {
+    "RECONSTRUCTED": 8,
+    "REJECTED": 22,
+    "UNCERTAIN": 11
+  },
+  "reconstruction_completion_rate": 0.1951219512195122,
+  "original_corpus": {
+    "data_rows": 165,
+    "data_cells": 1583,
+    "numeric_cells": 176
+  },
+  "matched_candidate_comparison": {
+    "table_candidates": 8,
+    "original_rows": 48,
+    "reconstructed_rows": 103,
+    "original_cells": 175,
+    "reconstructed_cells": 408,
+    "original_numeric_cells": 43,
+    "reconstructed_numeric_cells": 237,
+    "populated_cells": 389,
+    "cells_with_bbox": 389
+  },
+  "total_runtime_seconds": 1.0093,
+  "limitation": "Reconstruction completion and cell counts do not establish extraction accuracy. Manual gold-standard verification is required."
+}

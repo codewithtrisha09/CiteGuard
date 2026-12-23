@@ -1,0 +1,482 @@
+[
+  {
+    "model": "EfficientNet-B0",
+    "metric": "Top-1 Acc.",
+    "expected": "77.1",
+    "actual": "77.1%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      218.55735778808594,
+      144.8570556640625,
+      241.29754638671875,
+      153.126220703125
+    ]
+  },
+  {
+    "model": "EfficientNet-B0",
+    "metric": "Top-5 Acc.",
+    "expected": "93.3",
+    "actual": "93.3%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      265.4765319824219,
+      144.8570556640625,
+      288.21673583984375,
+      153.126220703125
+    ]
+  },
+  {
+    "model": "EfficientNet-B0",
+    "metric": "Parameters",
+    "expected": "5300000",
+    "actual": "5.3M",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      312.027587890625,
+      144.8570556640625,
+      330.17010498046875,
+      153.126220703125
+    ]
+  },
+  {
+    "model": "EfficientNet-B0",
+    "metric": "FLOPS",
+    "expected": "390000000",
+    "actual": "0.39B",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      430.6399230957031,
+      144.8570556640625,
+      450.6265563964844,
+      153.126220703125
+    ]
+  },
+  {
+    "model": "EfficientNet-B1",
+    "metric": "Top-1 Acc.",
+    "expected": "79.1",
+    "actual": "79.1%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      218.55735778808594,
+      178.7783203125,
+      241.29754638671875,
+      187.0474853515625
+    ]
+  },
+  {
+    "model": "EfficientNet-B1",
+    "metric": "Top-5 Acc.",
+    "expected": "94.4",
+    "actual": "94.4%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      265.4765319824219,
+      178.7783203125,
+      288.21673583984375,
+      187.0474853515625
+    ]
+  },
+  {
+    "model": "EfficientNet-B1",
+    "metric": "Parameters",
+    "expected": "7800000",
+    "actual": "7.8M",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      312.027587890625,
+      178.7783203125,
+      330.17010498046875,
+      187.0474853515625
+    ]
+  },
+  {
+    "model": "EfficientNet-B1",
+    "metric": "FLOPS",
+    "expected": "700000000",
+    "actual": "0.70B",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      430.6399230957031,
+      178.7783203125,
+      450.6265563964844,
+      187.0474853515625
+    ]
+  },
+  {
+    "model": "EfficientNet-B2",
+    "metric": "Top-1 Acc.",
+    "expected": "80.1",
+    "actual": "80.1%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      218.55735778808594,
+      232.54534912109375,
+      241.29754638671875,
+      240.81451416015625
+    ]
+  },
+  {
+    "model": "EfficientNet-B2",
+    "metric": "Top-5 Acc.",
+    "expected": "94.9",
+    "actual": "94.9%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      265.4765319824219,
+      232.54534912109375,
+      288.21673583984375,
+      240.81451416015625
+    ]
+  },
+  {
+    "model": "EfficientNet-B2",
+    "metric": "Parameters",
+    "expected": "9200000",
+    "actual": "9.2M",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      312.027587890625,
+      232.54534912109375,
+      330.17010498046875,
+      240.81451416015625
+    ]
+  },
+  {
+    "model": "EfficientNet-B2",
+    "metric": "FLOPS",
+    "expected": "1000000000",
+    "actual": "1.0B",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      432.7074890136719,
+      232.54534912109375,
+      448.55950927734375,
+      240.81451416015625
+    ]
+  },
+  {
+    "model": "EfficientNet-B3",
+    "metric": "Top-1 Acc.",
+    "expected": "81.6",
+    "actual": "81.6%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      218.55735778808594,
+      266.4657897949219,
+      241.29754638671875,
+      274.7349548339844
+    ]
+  },
+  {
+    "model": "EfficientNet-B3",
+    "metric": "Top-5 Acc.",
+    "expected": "95.7",
+    "actual": "95.7%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      265.4765319824219,
+      266.4657897949219,
+      288.21673583984375,
+      274.7349548339844
+    ]
+  },
+  {
+    "model": "EfficientNet-B3",
+    "metric": "Parameters",
+    "expected": "12000000",
+    "actual": "12M",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      313.0617980957031,
+      266.4657897949219,
+      329.13702392578125,
+      274.7349548339844
+    ]
+  },
+  {
+    "model": "EfficientNet-B3",
+    "metric": "FLOPS",
+    "expected": "1800000000",
+    "actual": "1.8B",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      432.7074890136719,
+      266.4657897949219,
+      448.55950927734375,
+      274.7349548339844
+    ]
+  },
+  {
+    "model": "EfficientNet-B4",
+    "metric": "Top-1 Acc.",
+    "expected": "82.9",
+    "actual": "82.9%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      218.55735778808594,
+      300.38702392578125,
+      241.29754638671875,
+      308.65618896484375
+    ]
+  },
+  {
+    "model": "EfficientNet-B4",
+    "metric": "Top-5 Acc.",
+    "expected": "96.4",
+    "actual": "96.4%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      265.4765319824219,
+      300.38702392578125,
+      288.21673583984375,
+      308.65618896484375
+    ]
+  },
+  {
+    "model": "EfficientNet-B4",
+    "metric": "Parameters",
+    "expected": "19000000",
+    "actual": "19M",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      313.0617980957031,
+      300.38702392578125,
+      329.13702392578125,
+      308.65618896484375
+    ]
+  },
+  {
+    "model": "EfficientNet-B4",
+    "metric": "FLOPS",
+    "expected": "4200000000",
+    "actual": "4.2B",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      432.7074890136719,
+      300.38702392578125,
+      448.55950927734375,
+      308.65618896484375
+    ]
+  },
+  {
+    "model": "EfficientNet-B5",
+    "metric": "Top-1 Acc.",
+    "expected": "83.6",
+    "actual": "83.6%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      218.55735778808594,
+      354.154052734375,
+      241.29754638671875,
+      362.4232177734375
+    ]
+  },
+  {
+    "model": "EfficientNet-B5",
+    "metric": "Top-5 Acc.",
+    "expected": "96.7",
+    "actual": "96.7%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      265.4765319824219,
+      354.154052734375,
+      288.21673583984375,
+      362.4232177734375
+    ]
+  },
+  {
+    "model": "EfficientNet-B5",
+    "metric": "Parameters",
+    "expected": "30000000",
+    "actual": "30M",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      313.0617980957031,
+      354.154052734375,
+      329.13702392578125,
+      362.4232177734375
+    ]
+  },
+  {
+    "model": "EfficientNet-B5",
+    "metric": "FLOPS",
+    "expected": "9900000000",
+    "actual": "9.9B",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      432.7074890136719,
+      354.154052734375,
+      448.55950927734375,
+      362.4232177734375
+    ]
+  },
+  {
+    "model": "EfficientNet-B6",
+    "metric": "Top-1 Acc.",
+    "expected": "84.0",
+    "actual": "84.0%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      218.55735778808594,
+      378.151611328125,
+      241.29754638671875,
+      386.4207763671875
+    ]
+  },
+  {
+    "model": "EfficientNet-B6",
+    "metric": "Top-5 Acc.",
+    "expected": "96.8",
+    "actual": "96.8%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      265.4765319824219,
+      378.151611328125,
+      288.21673583984375,
+      386.4207763671875
+    ]
+  },
+  {
+    "model": "EfficientNet-B6",
+    "metric": "Parameters",
+    "expected": "43000000",
+    "actual": "43M",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      313.0617980957031,
+      378.151611328125,
+      329.13702392578125,
+      386.4207763671875
+    ]
+  },
+  {
+    "model": "EfficientNet-B6",
+    "metric": "FLOPS",
+    "expected": "19000000000",
+    "actual": "19B",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      433.7408752441406,
+      378.151611328125,
+      447.5256042480469,
+      386.4207763671875
+    ]
+  },
+  {
+    "model": "EfficientNet-B7",
+    "metric": "Top-1 Acc.",
+    "expected": "84.3",
+    "actual": "84.3%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      218.55735778808594,
+      392.22625732421875,
+      241.29754638671875,
+      400.49542236328125
+    ]
+  },
+  {
+    "model": "EfficientNet-B7",
+    "metric": "Top-5 Acc.",
+    "expected": "97.0",
+    "actual": "97.0%",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      265.4765319824219,
+      392.22625732421875,
+      288.21673583984375,
+      400.49542236328125
+    ]
+  },
+  {
+    "model": "EfficientNet-B7",
+    "metric": "Parameters",
+    "expected": "66000000",
+    "actual": "66M",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      313.0617980957031,
+      392.22625732421875,
+      329.13702392578125,
+      400.49542236328125
+    ]
+  },
+  {
+    "model": "EfficientNet-B7",
+    "metric": "FLOPS",
+    "expected": "37000000000",
+    "actual": "37B",
+    "correct": true,
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "bbox": [
+      433.7408752441406,
+      392.22625732421875,
+      447.5256042480469,
+      400.49542236328125
+    ]
+  }
+]
