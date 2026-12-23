@@ -1,0 +1,13 @@
+{
+  "total_questions": 12,
+  "correct": 12,
+  "incorrect": 0,
+  "expected_outcome_agreement": 1.0,
+  "mean_latency_seconds": 0.006223666666666666,
+  "median_latency_seconds": 0.006693,
+  "min_latency_seconds": 0.000101,
+  "max_latency_seconds": 0.012838,
+  "total_api_calls": 0,
+  "scope": "Verified EfficientNet B0-B7 ImageNet Table 2",
+  "limitation": "Development benchmark using supported query templates. Not an independent general-purpose reasoning benchmark. Latency excludes HTTP and Streamlit overhead."
+}

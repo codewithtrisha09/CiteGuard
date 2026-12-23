@@ -1,0 +1,12 @@
+{
+  "models_evaluated": 8,
+  "metrics_per_model": 4,
+  "total_reference_cells": 32,
+  "correct_cells": 32,
+  "incorrect_cells": 0,
+  "reference_agreement": 1.0,
+  "cells_with_provenance": 32,
+  "provenance_coverage": 1.0,
+  "scope": "EfficientNet Table 2, page 6",
+  "limitation": "Reference values require independent verification against the original PDF. Results do not represent corpus-wide accuracy."
+}

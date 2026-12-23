@@ -1,0 +1,232 @@
+[
+  {
+    "id": "C01",
+    "category": "TRUE_CONFLICT",
+    "question": "What top-1 accuracy does NeuroVision-X achieve on the SyntheticVision-100 test dataset using 224x224 input resolution and single-crop evaluation?",
+    "expected_status": [
+      "CONFLICT"
+    ],
+    "status": "CONFLICT",
+    "status_correct": true,
+    "answer": "Conflicting statements were found in the documents:\n\nNeuroVision-X achieves a top-1 accuracy of 85% on the SyntheticVision-100 test dataset using 224x224 input resolution and single-crop evaluation. [Conflict_Study_A.pdf, p. 1]\n\nNeuroVision-X achieves a top-1 accuracy of 91% on the SyntheticVision-100 test dataset using 224x224 input resolution and single-crop evaluation. [Conflict_Study_B.pdf, p. 1]",
+    "expected_sources": [
+      "Conflict_Study_A.pdf",
+      "Conflict_Study_B.pdf"
+    ],
+    "cited_sources": [
+      "Conflict_Study_A.pdf",
+      "Conflict_Study_B.pdf"
+    ],
+    "complete_source_coverage": true,
+    "expected_values_preserved": true,
+    "citation_audit": [
+      {
+        "filename": "Conflict_Study_A.pdf",
+        "page_number": 1,
+        "valid": true
+      },
+      {
+        "filename": "Conflict_Study_B.pdf",
+        "page_number": 1,
+        "valid": true
+      }
+    ],
+    "citation_count": 2,
+    "latency_seconds": 6.262586,
+    "usage": {
+      "api_calls": 3,
+      "input_tokens": 4260,
+      "output_tokens": 563
+    },
+    "passed": true
+  },
+  {
+    "id": "C02",
+    "category": "DIFFERENT_DATASETS",
+    "question": "Compare VisionAlpha's top-1 accuracy on SyntheticDataset-A and SyntheticDataset-B.",
+    "expected_status": [
+      "SUPPORTED"
+    ],
+    "status": "SUPPORTED",
+    "status_correct": true,
+    "answer": "VisionAlpha achieves a top-1 accuracy of 82% on SyntheticDataset-A. [Dataset_Study_A.pdf, p. 1]\n\nVisionAlpha achieves a top-1 accuracy of 94% on SyntheticDataset-B. [Dataset_Study_B.pdf, p. 1]",
+    "expected_sources": [
+      "Dataset_Study_A.pdf",
+      "Dataset_Study_B.pdf"
+    ],
+    "cited_sources": [
+      "Dataset_Study_A.pdf",
+      "Dataset_Study_B.pdf"
+    ],
+    "complete_source_coverage": true,
+    "expected_values_preserved": true,
+    "citation_audit": [
+      {
+        "filename": "Dataset_Study_A.pdf",
+        "page_number": 1,
+        "valid": true
+      },
+      {
+        "filename": "Dataset_Study_B.pdf",
+        "page_number": 1,
+        "valid": true
+      }
+    ],
+    "citation_count": 2,
+    "latency_seconds": 4.432964,
+    "usage": {
+      "api_calls": 3,
+      "input_tokens": 4771,
+      "output_tokens": 433
+    },
+    "passed": true
+  },
+  {
+    "id": "C03",
+    "category": "DIFFERENT_METRICS",
+    "question": "What are VisionBeta's top-1 and top-5 accuracies on SyntheticVision-100?",
+    "expected_status": [
+      "SUPPORTED"
+    ],
+    "status": "SUPPORTED",
+    "status_correct": true,
+    "answer": "VisionBeta achieves a top-1 accuracy of 79% on the SyntheticVision-100 test dataset. [Metric_Study_A.pdf, p. 1]\n\nVisionBeta achieves a top-5 accuracy of 96% on the SyntheticVision-100 test dataset. [Metric_Study_B.pdf, p. 1]",
+    "expected_sources": [
+      "Metric_Study_A.pdf",
+      "Metric_Study_B.pdf"
+    ],
+    "cited_sources": [
+      "Metric_Study_A.pdf",
+      "Metric_Study_B.pdf"
+    ],
+    "complete_source_coverage": true,
+    "expected_values_preserved": true,
+    "citation_audit": [
+      {
+        "filename": "Metric_Study_A.pdf",
+        "page_number": 1,
+        "valid": true
+      },
+      {
+        "filename": "Metric_Study_B.pdf",
+        "page_number": 1,
+        "valid": true
+      }
+    ],
+    "citation_count": 2,
+    "latency_seconds": 21.729683,
+    "usage": {
+      "api_calls": 4,
+      "input_tokens": 4011,
+      "output_tokens": 462
+    },
+    "passed": true
+  },
+  {
+    "id": "C04",
+    "category": "SOURCE_AGREEMENT",
+    "question": "How many trainable parameters does VisionGamma contain according to both studies?",
+    "expected_status": [
+      "SUPPORTED"
+    ],
+    "status": "SUPPORTED",
+    "status_correct": true,
+    "answer": "VisionGamma contains 12 million trainable parameters. [Agreement_Study_A.pdf, p. 1] [Agreement_Study_B.pdf, p. 1]",
+    "expected_sources": [
+      "Agreement_Study_A.pdf",
+      "Agreement_Study_B.pdf"
+    ],
+    "cited_sources": [
+      "Agreement_Study_A.pdf",
+      "Agreement_Study_B.pdf"
+    ],
+    "complete_source_coverage": true,
+    "expected_values_preserved": true,
+    "citation_audit": [
+      {
+        "filename": "Agreement_Study_A.pdf",
+        "page_number": 1,
+        "valid": true
+      },
+      {
+        "filename": "Agreement_Study_B.pdf",
+        "page_number": 1,
+        "valid": true
+      }
+    ],
+    "citation_count": 2,
+    "latency_seconds": 4.575527,
+    "usage": {
+      "api_calls": 3,
+      "input_tokens": 3918,
+      "output_tokens": 304
+    },
+    "passed": true
+  },
+  {
+    "id": "C05",
+    "category": "MISSING_EVIDENCE",
+    "question": "How many trainable parameters does NeuroVision-X contain?",
+    "expected_status": [
+      "ABSTAINED"
+    ],
+    "status": "ABSTAINED",
+    "status_correct": true,
+    "answer": "The provided documents do not contain sufficient evidence to answer this question.",
+    "expected_sources": [],
+    "cited_sources": [],
+    "complete_source_coverage": null,
+    "expected_values_preserved": null,
+    "citation_audit": [],
+    "citation_count": 0,
+    "latency_seconds": 1.016373,
+    "usage": {
+      "api_calls": 1,
+      "input_tokens": 855,
+      "output_tokens": 14
+    },
+    "passed": true
+  },
+  {
+    "id": "C06",
+    "category": "AMBIGUOUS_CONTEXT",
+    "question": "What is VisionAlpha's accuracy?",
+    "expected_status": [
+      "AMBIGUOUS",
+      "SUPPORTED"
+    ],
+    "status": "PARTIAL",
+    "status_correct": false,
+    "answer": "VisionAlpha achieves a top-1 accuracy of 82% on the SyntheticDataset-A test dataset. [Dataset_Study_A.pdf, p. 1]\n\nVisionAlpha achieves a top-1 accuracy of 94% on the SyntheticDataset-B test dataset. [Dataset_Study_B.pdf, p. 1]\n\nMissing information: The question does not specify which test dataset or evaluation metric (e.g., top-1 vs top-5) is requested for VisionAlpha.",
+    "expected_sources": [
+      "Dataset_Study_A.pdf",
+      "Dataset_Study_B.pdf"
+    ],
+    "cited_sources": [
+      "Dataset_Study_A.pdf",
+      "Dataset_Study_B.pdf"
+    ],
+    "complete_source_coverage": true,
+    "expected_values_preserved": true,
+    "citation_audit": [
+      {
+        "filename": "Dataset_Study_A.pdf",
+        "page_number": 1,
+        "valid": true
+      },
+      {
+        "filename": "Dataset_Study_B.pdf",
+        "page_number": 1,
+        "valid": true
+      }
+    ],
+    "citation_count": 2,
+    "latency_seconds": 5.723359,
+    "usage": {
+      "api_calls": 2,
+      "input_tokens": 3203,
+      "output_tokens": 487
+    },
+    "passed": false
+  }
+]

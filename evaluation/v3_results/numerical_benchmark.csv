@@ -1,0 +1,13 @@
+question,expected,actual,correct,latency_seconds,api_calls
+How many more parameters does EfficientNet-B7 have than EfficientNet-B0?,60700000,6.07E+7,True,0.00336,0
+How many times as many parameters does EfficientNet-B7 have as EfficientNet-B0?,12.45,12.45,True,0.003841,0
+What is the top-1 accuracy improvement from EfficientNet-B0 to EfficientNet-B7?,7.2,7.2,True,0.003371,0
+What is the relative top-1 accuracy improvement from EfficientNet-B0 to EfficientNet-B7?,9.34,9.34,True,0.005143,0
+What is the difference in FLOPS between EfficientNet-B7 and EfficientNet-B0?,36610000000,3.661E+10,True,0.008846,0
+Which EfficientNet variant has the highest top-1 accuracy under 20M parameters?,EfficientNet-B4,EfficientNet-B4,True,0.006543,0
+Which EfficientNet variant has the lowest FLOPS?,EfficientNet-B0,EfficientNet-B0,True,0.007705,0
+Which EfficientNet variant has the highest top-1 accuracy?,EfficientNet-B7,EfficientNet-B7,True,0.007692,0
+Which EfficientNet variant has the highest top-1 accuracy under 12M parameters?,EfficientNet-B2,EfficientNet-B2,True,0.008401,0
+Which EfficientNet variant has the highest top-1 accuracy at most 12M parameters?,EfficientNet-B3,EfficientNet-B3,True,0.006843,0
+Which EfficientNet variant has the highest top-1 accuracy under 1M parameters?,ABSTAINED,ABSTAINED,True,0.012838,0
+What is the top-1 accuracy improvement from EfficientNet-B0 to EfficientNet-B7 on my private dataset?,UNSUPPORTED,UNSUPPORTED,True,0.000101,0

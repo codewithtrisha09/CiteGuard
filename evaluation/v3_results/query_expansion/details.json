@@ -1,0 +1,5802 @@
+[
+  {
+    "id": "Q001",
+    "question": "What is the main architectural contribution of VGG?",
+    "category": "factual",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.008057000115513802,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "MobileNetV2_2018.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_7b7a7cc8c0008ded",
+        "filename": "VGG_2014.pdf",
+        "page_number": 1,
+        "score": 11.33613
+      },
+      {
+        "chunk_id": "chunk_60cbaddeeacefe27",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 1,
+        "score": 9.344131
+      },
+      {
+        "chunk_id": "chunk_932f22fee9f9aaf8",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 8.448383
+      },
+      {
+        "chunk_id": "chunk_cc1504755777cd72",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 7.645481
+      },
+      {
+        "chunk_id": "chunk_364a69ccdef49d08",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 7.419418
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "question": "What problem does residual learning address in ResNet?",
+    "category": "factual",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0022901000920683146,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_d57570e21f47dba3",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 13.246113
+      },
+      {
+        "chunk_id": "chunk_f0a501d5e602d0db",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 11.370895
+      },
+      {
+        "chunk_id": "chunk_86e30ddf2ccd5e69",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 5,
+        "score": 11.124953
+      },
+      {
+        "chunk_id": "chunk_4b04532ab2cae3e2",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 11.047135
+      },
+      {
+        "chunk_id": "chunk_b8c937599ef4237e",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 1,
+        "score": 9.63123
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "question": "How does DenseNet connect its layers?",
+    "category": "factual",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.002559100044891238,
+    "expected_sources": [
+      "DenseNet_2016.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 14.989085
+      },
+      {
+        "chunk_id": "chunk_db580a03e29fee40",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 12.811985
+      },
+      {
+        "chunk_id": "chunk_4991b017b3dad8fc",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 2,
+        "score": 10.064702
+      },
+      {
+        "chunk_id": "chunk_022bada61a6a6751",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 9.774237
+      },
+      {
+        "chunk_id": "chunk_7dea00aa9c1d59d4",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 8,
+        "score": 9.217801
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "question": "What convolution technique makes MobileNet computationally efficient?",
+    "category": "factual",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.001648500096052885,
+    "expected_sources": [
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNet_2017.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_d0aaecad7a427538",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 10.392093
+      },
+      {
+        "chunk_id": "chunk_8c5ba36aa17ad191",
+        "filename": "VGG_2014.pdf",
+        "page_number": 3,
+        "score": 9.950809
+      },
+      {
+        "chunk_id": "chunk_af431ff94160e55b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 8.562176
+      },
+      {
+        "chunk_id": "chunk_f23d670663f0ddc3",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 7,
+        "score": 8.477106
+      },
+      {
+        "chunk_id": "chunk_be5271a7f55bc8a7",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 7.727104
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "question": "What are inverted residuals in MobileNetV2?",
+    "category": "factual",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0021428000181913376,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 16.882997
+      },
+      {
+        "chunk_id": "chunk_09964adc4a04123d",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 15.964223
+      },
+      {
+        "chunk_id": "chunk_0478e778ba652929",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 13.069995
+      },
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.601404
+      },
+      {
+        "chunk_id": "chunk_2f455f4f9177e439",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.182284
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "question": "What is compound scaling in EfficientNet?",
+    "category": "factual",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.00313110020942986,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_c09dadf9ee23be15",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 15.738736
+      },
+      {
+        "chunk_id": "chunk_7f04cb7b36e25847",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 14.011081
+      },
+      {
+        "chunk_id": "chunk_27359620b4966cac",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 9,
+        "score": 13.717534
+      },
+      {
+        "chunk_id": "chunk_0771886305100201",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 13.67878
+      },
+      {
+        "chunk_id": "chunk_95dc38cd59d018a3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 12.976669
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "question": "How does Vision Transformer represent an input image?",
+    "category": "factual",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0018929000943899155,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 15.445253
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 14.040231
+      },
+      {
+        "chunk_id": "chunk_8fda579d54b75a4f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 13.41774
+      },
+      {
+        "chunk_id": "chunk_8045700771b918fa",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 10.73318
+      },
+      {
+        "chunk_id": "chunk_4c9aa0505ac9d1ec",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 10.254636
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "question": "What is the purpose of the Inception module in GoogLeNet?",
+    "category": "factual",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.008176099974662066,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_508de14b4068b54b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 17.835533
+      },
+      {
+        "chunk_id": "chunk_a94440abff5395ab",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 13.608357
+      },
+      {
+        "chunk_id": "chunk_5539a8cdb586edd7",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.807053
+      },
+      {
+        "chunk_id": "chunk_b90ad8e651e90be6",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.136992
+      },
+      {
+        "chunk_id": "chunk_cc1504755777cd72",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 11.686425
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "question": "How many parameters does EfficientNet-B0 have?",
+    "category": "numerical",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.002640299964696169,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_b81af3a3a642b349",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 18.965966
+      },
+      {
+        "chunk_id": "chunk_4880ec32dbff5137",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 18.313248
+      },
+      {
+        "chunk_id": "chunk_da0d0ae0ff6a64c0",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 17.908684
+      },
+      {
+        "chunk_id": "chunk_c09dadf9ee23be15",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 15.982079
+      },
+      {
+        "chunk_id": "chunk_d6eb03e2236ff6a1",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 6,
+        "score": 15.696328
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "question": "How many layers does VGG-16 contain with learnable weights?",
+    "category": "numerical",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.0028920001350343227,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_69307fec10eee219",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 10,
+        "score": 14.247753
+      },
+      {
+        "chunk_id": "chunk_dca10ff8e233878a",
+        "filename": "VGG_2014.pdf",
+        "page_number": 12,
+        "score": 12.14522
+      },
+      {
+        "chunk_id": "chunk_2d6e699e54de6c27",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 12.081398
+      },
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 12.014065
+      },
+      {
+        "chunk_id": "chunk_56713371cdb180e3",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 8,
+        "score": 11.060258
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "question": "How many layers does the deepest ResNet evaluated in the original paper on ImageNet contain?",
+    "category": "numerical",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.006318000145256519,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf",
+      "MobileNet_2017.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 14.890989
+      },
+      {
+        "chunk_id": "chunk_ae6ae93f7e95ddfe",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 12.681756
+      },
+      {
+        "chunk_id": "chunk_103d4b0f988cec2e",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 11.806126
+      },
+      {
+        "chunk_id": "chunk_6d3d4a7820d2e4cd",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 11.62391
+      },
+      {
+        "chunk_id": "chunk_7ba81ee1738de0c6",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 11.615815
+      }
+    ]
+  },
+  {
+    "id": "Q012",
+    "question": "How many layers deep is GoogLeNet when counting layers with parameters?",
+    "category": "numerical",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.002807899843901396,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_57f1548f4edf580b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 6,
+        "score": 17.893593
+      },
+      {
+        "chunk_id": "chunk_b90ad8e651e90be6",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.262744
+      },
+      {
+        "chunk_id": "chunk_07b5f7cdd0618d65",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 11.801545
+      },
+      {
+        "chunk_id": "chunk_2dedc0cd111f2cd0",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 11.415348
+      },
+      {
+        "chunk_id": "chunk_d7fa990093e37477",
+        "filename": "VGG_2014.pdf",
+        "page_number": 4,
+        "score": 11.130528
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "question": "What convolution kernel size is primarily used in VGG?",
+    "category": "numerical",
+    "configuration": "BM25",
+    "source_recall": 0.0,
+    "source_hit": 0,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 0.0,
+    "latency_seconds": 0.004192299908027053,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_609d81140255281b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "score": 13.728617
+      },
+      {
+        "chunk_id": "chunk_7ba81ee1738de0c6",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 13.130342
+      },
+      {
+        "chunk_id": "chunk_af431ff94160e55b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 12.149726
+      },
+      {
+        "chunk_id": "chunk_cf259311d8399869",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 11.549933
+      },
+      {
+        "chunk_id": "chunk_e2eabe740d4bf419",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "score": 11.208947
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "question": "What patch size is indicated by ViT-B/16?",
+    "category": "numerical",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004521500086411834,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17c1536e5814cf53",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "score": 21.414896
+      },
+      {
+        "chunk_id": "chunk_a55424b206997b15",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 19.346953
+      },
+      {
+        "chunk_id": "chunk_0e943d3c3834ca93",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 18.937792
+      },
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 18.929415
+      },
+      {
+        "chunk_id": "chunk_eab7d9b38d83066e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 7,
+        "score": 18.740264
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "question": "What ImageNet top-1 accuracy is reported for EfficientNet-B7?",
+    "category": "table",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.003923799842596054,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_7d14eff85650b1c3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 27.587839
+      },
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 25.203245
+      },
+      {
+        "chunk_id": "chunk_8161301b8ef3bfef",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 20.088759
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 19.485097
+      },
+      {
+        "chunk_id": "chunk_63b38aa06c1d142d",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 6,
+        "score": 19.370922
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "question": "How many parameters does EfficientNet-B7 have in the reported model comparison?",
+    "category": "table",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.006236099870875478,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 28.433739
+      },
+      {
+        "chunk_id": "chunk_7d14eff85650b1c3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 19.649216
+      },
+      {
+        "chunk_id": "chunk_b81af3a3a642b349",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 17.871775
+      },
+      {
+        "chunk_id": "chunk_e06a3a7bbe9f7f18",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 16.842611
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 14.281429
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "question": "How many parameters does ViT-Base have according to its model configuration table?",
+    "category": "table",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0031739999540150166,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 18.057266
+      },
+      {
+        "chunk_id": "chunk_2d6ea461c3e45d8a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 6,
+        "score": 17.048373
+      },
+      {
+        "chunk_id": "chunk_0dfda641550b2369",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 19,
+        "score": 12.690754
+      },
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 11.19331
+      },
+      {
+        "chunk_id": "chunk_4991b017b3dad8fc",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 2,
+        "score": 10.772373
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "question": "What is the hidden size of ViT-Large in the model configuration table?",
+    "category": "table",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.003981899935752153,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 26.508952
+      },
+      {
+        "chunk_id": "chunk_2d6ea461c3e45d8a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 6,
+        "score": 15.696915
+      },
+      {
+        "chunk_id": "chunk_eab7d9b38d83066e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 7,
+        "score": 13.082356
+      },
+      {
+        "chunk_id": "chunk_a8958d4821e75b2e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 16,
+        "score": 12.988485
+      },
+      {
+        "chunk_id": "chunk_0dfda641550b2369",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 19,
+        "score": 12.789756
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "question": "What is the number of attention heads in ViT-Base?",
+    "category": "table",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0036253000143915415,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 22.65405
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 18.427684
+      },
+      {
+        "chunk_id": "chunk_05721c04f14fe7d9",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 18.167322
+      },
+      {
+        "chunk_id": "chunk_2e801148ff12fcae",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 17.121188
+      },
+      {
+        "chunk_id": "chunk_0fd688859d9f238b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 13,
+        "score": 14.719006
+      }
+    ]
+  },
+  {
+    "id": "Q020",
+    "question": "How many transformer layers are used in ViT-Huge?",
+    "category": "table",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.00663760001771152,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 24.431698
+      },
+      {
+        "chunk_id": "chunk_a9df890d0200db5a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "score": 12.920094
+      },
+      {
+        "chunk_id": "chunk_ee0f80632795134b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 18,
+        "score": 11.07055
+      },
+      {
+        "chunk_id": "chunk_05721c04f14fe7d9",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 10.936938
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 10.486184
+      }
+    ]
+  },
+  {
+    "id": "Q021",
+    "question": "Compare the connectivity of ResNet and DenseNet as described in their original papers.",
+    "category": "cross_document",
+    "configuration": "BM25",
+    "source_recall": 0.5,
+    "source_hit": 1,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.005871500121429563,
+    "expected_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_389fa4c684127b87",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 7,
+        "score": 13.608736
+      },
+      {
+        "chunk_id": "chunk_274710a6910707d4",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 6,
+        "score": 11.680199
+      },
+      {
+        "chunk_id": "chunk_fda7b08ace7c299b",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 11.580291
+      },
+      {
+        "chunk_id": "chunk_e4342950b7bfe8d7",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 11.576841
+      },
+      {
+        "chunk_id": "chunk_db580a03e29fee40",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 11.461722
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "question": "Compare the original MobileNet and MobileNetV2 architectural building blocks.",
+    "category": "cross_document",
+    "configuration": "BM25",
+    "source_recall": 0.5,
+    "source_hit": 1,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0036442000418901443,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.292959
+      },
+      {
+        "chunk_id": "chunk_f39b75c0f1f2a637",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 7,
+        "score": 10.649238
+      },
+      {
+        "chunk_id": "chunk_2f455f4f9177e439",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 9.783415
+      },
+      {
+        "chunk_id": "chunk_364a69ccdef49d08",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 9.314633
+      },
+      {
+        "chunk_id": "chunk_0ccfcd90eeac837e",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 7,
+        "score": 8.821198
+      }
+    ]
+  },
+  {
+    "id": "Q023",
+    "question": "How do VGG and GoogLeNet differ in their convolutional architecture?",
+    "category": "cross_document",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0033070999197661877,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_2b1c1c1fac6f50a3",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 8,
+        "score": 11.32129
+      },
+      {
+        "chunk_id": "chunk_4d47ce719ba29b0b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 1,
+        "score": 10.500064
+      },
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 9.762726
+      },
+      {
+        "chunk_id": "chunk_dca10ff8e233878a",
+        "filename": "VGG_2014.pdf",
+        "page_number": 12,
+        "score": 9.090194
+      },
+      {
+        "chunk_id": "chunk_ba557eac581a21fa",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 8.668434
+      }
+    ]
+  },
+  {
+    "id": "Q024",
+    "question": "Compare the architectural principles of EfficientNet and Vision Transformer.",
+    "category": "cross_document",
+    "configuration": "BM25",
+    "source_recall": 0.5,
+    "source_hit": 1,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.0023984999861568213,
+    "expected_sources": [
+      "EfficientNet_2019.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_8ecf07fda93583a4",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 16.029827
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 9.523508
+      },
+      {
+        "chunk_id": "chunk_8045700771b918fa",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 9.494158
+      },
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 8.461316
+      },
+      {
+        "chunk_id": "chunk_8fda579d54b75a4f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 8.439301
+      }
+    ]
+  },
+  {
+    "id": "Q025",
+    "question": "Compare the original ResNet residual block with the MobileNetV2 inverted residual block.",
+    "category": "cross_document",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.003478199942037463,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 29.972193
+      },
+      {
+        "chunk_id": "chunk_0478e778ba652929",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 22.673159
+      },
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 19.860437
+      },
+      {
+        "chunk_id": "chunk_d7d6563ea32d69cb",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 6,
+        "score": 19.168298
+      },
+      {
+        "chunk_id": "chunk_376b5901aeb9a814",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 18.263226
+      }
+    ]
+  },
+  {
+    "id": "Q026",
+    "question": "What problem does ResNet address, and what mechanism does it introduce?",
+    "category": "multi_part",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.3333333333333333,
+    "latency_seconds": 0.0022574998438358307,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "ResNet_2015.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_8532a5a465721983",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 10.165402
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 9.825212
+      },
+      {
+        "chunk_id": "chunk_69307fec10eee219",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 10,
+        "score": 9.466526
+      },
+      {
+        "chunk_id": "chunk_d57570e21f47dba3",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 9.230532
+      },
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 8.949035
+      }
+    ]
+  },
+  {
+    "id": "Q027",
+    "question": "What three network dimensions does EfficientNet scale, and what is its scaling strategy called?",
+    "category": "multi_part",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004720800090581179,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_41889f56de93eced",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 19.240924
+      },
+      {
+        "chunk_id": "chunk_aae0bf0534fc4d44",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 17.263369
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 17.170268
+      },
+      {
+        "chunk_id": "chunk_4880ec32dbff5137",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 16.225399
+      },
+      {
+        "chunk_id": "chunk_8161301b8ef3bfef",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 15.955876
+      }
+    ]
+  },
+  {
+    "id": "Q028",
+    "question": "What is a linear bottleneck in MobileNetV2, and why are nonlinearities removed from narrow layers?",
+    "category": "multi_part",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.003872800152748823,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_00420ab9aaf1836b",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 23.69608
+      },
+      {
+        "chunk_id": "chunk_3c62bbb3f88bfff3",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 6,
+        "score": 15.86526
+      },
+      {
+        "chunk_id": "chunk_ac4f2d1699543feb",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 14.2525
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 13.582126
+      },
+      {
+        "chunk_id": "chunk_ac0e4cd06347034e",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 12,
+        "score": 12.44973
+      }
+    ]
+  },
+  {
+    "id": "Q029",
+    "question": "How are images divided into tokens in ViT, and how is spatial position represented?",
+    "category": "multi_part",
+    "configuration": "BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.00309520005248487,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_4bf47e4290099086",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 18,
+        "score": 18.188033
+      },
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 16.69615
+      },
+      {
+        "chunk_id": "chunk_c1f05f476fc5eb98",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 15.562262
+      },
+      {
+        "chunk_id": "chunk_6afa4659de9314a4",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 14.75028
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 13.60125
+      }
+    ]
+  },
+  {
+    "id": "Q001",
+    "question": "What is the main architectural contribution of VGG?",
+    "category": "factual",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.012271000072360039,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "MobileNetV2_2018.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_7b7a7cc8c0008ded",
+        "filename": "VGG_2014.pdf",
+        "page_number": 1,
+        "score": 11.33613
+      },
+      {
+        "chunk_id": "chunk_60cbaddeeacefe27",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 1,
+        "score": 9.344131
+      },
+      {
+        "chunk_id": "chunk_932f22fee9f9aaf8",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 8.448383
+      },
+      {
+        "chunk_id": "chunk_cc1504755777cd72",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 7.645481
+      },
+      {
+        "chunk_id": "chunk_364a69ccdef49d08",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 7.419418
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "question": "What problem does residual learning address in ResNet?",
+    "category": "factual",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0021387001033872366,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_d57570e21f47dba3",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 13.246113
+      },
+      {
+        "chunk_id": "chunk_f0a501d5e602d0db",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 11.370895
+      },
+      {
+        "chunk_id": "chunk_86e30ddf2ccd5e69",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 5,
+        "score": 11.124953
+      },
+      {
+        "chunk_id": "chunk_4b04532ab2cae3e2",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 11.047135
+      },
+      {
+        "chunk_id": "chunk_b8c937599ef4237e",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 1,
+        "score": 9.63123
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "question": "How does DenseNet connect its layers?",
+    "category": "factual",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.0015884998720139265,
+    "expected_sources": [
+      "DenseNet_2016.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 14.989085
+      },
+      {
+        "chunk_id": "chunk_db580a03e29fee40",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 12.811985
+      },
+      {
+        "chunk_id": "chunk_4991b017b3dad8fc",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 2,
+        "score": 10.064702
+      },
+      {
+        "chunk_id": "chunk_022bada61a6a6751",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 9.774237
+      },
+      {
+        "chunk_id": "chunk_7dea00aa9c1d59d4",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 8,
+        "score": 9.217801
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "question": "What convolution technique makes MobileNet computationally efficient?",
+    "category": "factual",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.001540499972179532,
+    "expected_sources": [
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNet_2017.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_d0aaecad7a427538",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 10.392093
+      },
+      {
+        "chunk_id": "chunk_8c5ba36aa17ad191",
+        "filename": "VGG_2014.pdf",
+        "page_number": 3,
+        "score": 9.950809
+      },
+      {
+        "chunk_id": "chunk_af431ff94160e55b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 8.562176
+      },
+      {
+        "chunk_id": "chunk_f23d670663f0ddc3",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 7,
+        "score": 8.477106
+      },
+      {
+        "chunk_id": "chunk_be5271a7f55bc8a7",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 7.727104
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "question": "What are inverted residuals in MobileNetV2?",
+    "category": "factual",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0020659000147134066,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 16.882997
+      },
+      {
+        "chunk_id": "chunk_09964adc4a04123d",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 15.964223
+      },
+      {
+        "chunk_id": "chunk_0478e778ba652929",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 13.069995
+      },
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.601404
+      },
+      {
+        "chunk_id": "chunk_2f455f4f9177e439",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.182284
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "question": "What is compound scaling in EfficientNet?",
+    "category": "factual",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.002006900031119585,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_c09dadf9ee23be15",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 15.738736
+      },
+      {
+        "chunk_id": "chunk_7f04cb7b36e25847",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 14.011081
+      },
+      {
+        "chunk_id": "chunk_27359620b4966cac",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 9,
+        "score": 13.717534
+      },
+      {
+        "chunk_id": "chunk_0771886305100201",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 13.67878
+      },
+      {
+        "chunk_id": "chunk_95dc38cd59d018a3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 12.976669
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "question": "How does Vision Transformer represent an input image?",
+    "category": "factual",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004304999951273203,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 15.445253
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 14.040231
+      },
+      {
+        "chunk_id": "chunk_8fda579d54b75a4f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 13.41774
+      },
+      {
+        "chunk_id": "chunk_8045700771b918fa",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 10.73318
+      },
+      {
+        "chunk_id": "chunk_4c9aa0505ac9d1ec",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 10.254636
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "question": "What is the purpose of the Inception module in GoogLeNet?",
+    "category": "factual",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.003131899982690811,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_508de14b4068b54b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 17.835533
+      },
+      {
+        "chunk_id": "chunk_a94440abff5395ab",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 13.608357
+      },
+      {
+        "chunk_id": "chunk_5539a8cdb586edd7",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.807053
+      },
+      {
+        "chunk_id": "chunk_b90ad8e651e90be6",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.136992
+      },
+      {
+        "chunk_id": "chunk_cc1504755777cd72",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 11.686425
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "question": "How many parameters does EfficientNet-B0 have?",
+    "category": "numerical",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.008098699850961566,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_b81af3a3a642b349",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.032018442622950824
+      },
+      {
+        "chunk_id": "chunk_d6eb03e2236ff6a1",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 6,
+        "score": 0.03177805800756621
+      },
+      {
+        "chunk_id": "chunk_da0d0ae0ff6a64c0",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 0.031746031746031744
+      },
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.03128054740957967
+      },
+      {
+        "chunk_id": "chunk_4880ec32dbff5137",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 0.031054405392392875
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "question": "How many layers does VGG-16 contain with learnable weights?",
+    "category": "numerical",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.005864100065082312,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_69307fec10eee219",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 10,
+        "score": 14.247753
+      },
+      {
+        "chunk_id": "chunk_dca10ff8e233878a",
+        "filename": "VGG_2014.pdf",
+        "page_number": 12,
+        "score": 12.14522
+      },
+      {
+        "chunk_id": "chunk_2d6e699e54de6c27",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 12.081398
+      },
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 12.014065
+      },
+      {
+        "chunk_id": "chunk_56713371cdb180e3",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 8,
+        "score": 11.060258
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "question": "How many layers does the deepest ResNet evaluated in the original paper on ImageNet contain?",
+    "category": "numerical",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.05583880003541708,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf",
+      "MobileNet_2017.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 14.890989
+      },
+      {
+        "chunk_id": "chunk_ae6ae93f7e95ddfe",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 12.681756
+      },
+      {
+        "chunk_id": "chunk_103d4b0f988cec2e",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 11.806126
+      },
+      {
+        "chunk_id": "chunk_6d3d4a7820d2e4cd",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 11.62391
+      },
+      {
+        "chunk_id": "chunk_7ba81ee1738de0c6",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 11.615815
+      }
+    ]
+  },
+  {
+    "id": "Q012",
+    "question": "How many layers deep is GoogLeNet when counting layers with parameters?",
+    "category": "numerical",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.00856079999357462,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "GoogLeNet_2014.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_57f1548f4edf580b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 6,
+        "score": 0.03278688524590164
+      },
+      {
+        "chunk_id": "chunk_85e389d9bf7d5273",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 7,
+        "score": 0.03055037313432836
+      },
+      {
+        "chunk_id": "chunk_103d4b0f988cec2e",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 0.02813852813852814
+      },
+      {
+        "chunk_id": "chunk_d7fa990093e37477",
+        "filename": "VGG_2014.pdf",
+        "page_number": 4,
+        "score": 0.027884615384615386
+      },
+      {
+        "chunk_id": "chunk_7f6cfa317651818e",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 0.02668564312399929
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "question": "What convolution kernel size is primarily used in VGG?",
+    "category": "numerical",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 0.0,
+    "source_hit": 0,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 0.0,
+    "latency_seconds": 0.0029494999907910824,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_609d81140255281b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "score": 13.728617
+      },
+      {
+        "chunk_id": "chunk_7ba81ee1738de0c6",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 13.130342
+      },
+      {
+        "chunk_id": "chunk_af431ff94160e55b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 12.149726
+      },
+      {
+        "chunk_id": "chunk_cf259311d8399869",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 11.549933
+      },
+      {
+        "chunk_id": "chunk_e2eabe740d4bf419",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "score": 11.208947
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "question": "What patch size is indicated by ViT-B/16?",
+    "category": "numerical",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.006529100006446242,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17c1536e5814cf53",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "score": 21.414896
+      },
+      {
+        "chunk_id": "chunk_a55424b206997b15",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 19.346953
+      },
+      {
+        "chunk_id": "chunk_0e943d3c3834ca93",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 18.937792
+      },
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 18.929415
+      },
+      {
+        "chunk_id": "chunk_eab7d9b38d83066e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 7,
+        "score": 18.740264
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "question": "What ImageNet top-1 accuracy is reported for EfficientNet-B7?",
+    "category": "table",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.03681199997663498,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.03252247488101534
+      },
+      {
+        "chunk_id": "chunk_7d14eff85650b1c3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 0.03252247488101534
+      },
+      {
+        "chunk_id": "chunk_63b38aa06c1d142d",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 6,
+        "score": 0.03125763125763126
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 0.03125
+      },
+      {
+        "chunk_id": "chunk_8161301b8ef3bfef",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 0.031024531024531024
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "question": "How many parameters does EfficientNet-B7 have in the reported model comparison?",
+    "category": "table",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.00930719985626638,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.03278688524590164
+      },
+      {
+        "chunk_id": "chunk_7d14eff85650b1c3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 0.03225806451612903
+      },
+      {
+        "chunk_id": "chunk_b81af3a3a642b349",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.03149801587301587
+      },
+      {
+        "chunk_id": "chunk_e06a3a7bbe9f7f18",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.030776515151515152
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 0.030309988518943745
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "question": "How many parameters does ViT-Base have according to its model configuration table?",
+    "category": "table",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.016980299958959222,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNet_2017.pdf",
+      "VGG_2014.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 0.03278688524590164
+      },
+      {
+        "chunk_id": "chunk_2d6ea461c3e45d8a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 6,
+        "score": 0.03225806451612903
+      },
+      {
+        "chunk_id": "chunk_efb73547110696fb",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 4,
+        "score": 0.027205882352941177
+      },
+      {
+        "chunk_id": "chunk_746b39d44b357ca6",
+        "filename": "VGG_2014.pdf",
+        "page_number": 3,
+        "score": 0.025978407557354925
+      },
+      {
+        "chunk_id": "chunk_18d726bb1974867b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 13,
+        "score": 0.025478740668614087
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "question": "What is the hidden size of ViT-Large in the model configuration table?",
+    "category": "table",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.006171099841594696,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 26.508952
+      },
+      {
+        "chunk_id": "chunk_2d6ea461c3e45d8a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 6,
+        "score": 15.696915
+      },
+      {
+        "chunk_id": "chunk_eab7d9b38d83066e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 7,
+        "score": 13.082356
+      },
+      {
+        "chunk_id": "chunk_a8958d4821e75b2e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 16,
+        "score": 12.988485
+      },
+      {
+        "chunk_id": "chunk_0dfda641550b2369",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 19,
+        "score": 12.789756
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "question": "What is the number of attention heads in ViT-Base?",
+    "category": "table",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0033082999289035797,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 22.65405
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 18.427684
+      },
+      {
+        "chunk_id": "chunk_05721c04f14fe7d9",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 18.167322
+      },
+      {
+        "chunk_id": "chunk_2e801148ff12fcae",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 17.121188
+      },
+      {
+        "chunk_id": "chunk_0fd688859d9f238b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 13,
+        "score": 14.719006
+      }
+    ]
+  },
+  {
+    "id": "Q020",
+    "question": "How many transformer layers are used in ViT-Huge?",
+    "category": "table",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004922500113025308,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 24.431698
+      },
+      {
+        "chunk_id": "chunk_a9df890d0200db5a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "score": 12.920094
+      },
+      {
+        "chunk_id": "chunk_ee0f80632795134b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 18,
+        "score": 11.07055
+      },
+      {
+        "chunk_id": "chunk_05721c04f14fe7d9",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 10.936938
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 10.486184
+      }
+    ]
+  },
+  {
+    "id": "Q021",
+    "question": "Compare the connectivity of ResNet and DenseNet as described in their original papers.",
+    "category": "cross_document",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 0.5,
+    "source_hit": 1,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004809199832379818,
+    "expected_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_389fa4c684127b87",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 7,
+        "score": 13.608736
+      },
+      {
+        "chunk_id": "chunk_274710a6910707d4",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 6,
+        "score": 11.680199
+      },
+      {
+        "chunk_id": "chunk_fda7b08ace7c299b",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 11.580291
+      },
+      {
+        "chunk_id": "chunk_e4342950b7bfe8d7",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 11.576841
+      },
+      {
+        "chunk_id": "chunk_db580a03e29fee40",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 11.461722
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "question": "Compare the original MobileNet and MobileNetV2 architectural building blocks.",
+    "category": "cross_document",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 0.5,
+    "source_hit": 1,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.006495799869298935,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.292959
+      },
+      {
+        "chunk_id": "chunk_f39b75c0f1f2a637",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 7,
+        "score": 10.649238
+      },
+      {
+        "chunk_id": "chunk_2f455f4f9177e439",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 9.783415
+      },
+      {
+        "chunk_id": "chunk_364a69ccdef49d08",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 9.314633
+      },
+      {
+        "chunk_id": "chunk_0ccfcd90eeac837e",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 7,
+        "score": 8.821198
+      }
+    ]
+  },
+  {
+    "id": "Q023",
+    "question": "How do VGG and GoogLeNet differ in their convolutional architecture?",
+    "category": "cross_document",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004013400059193373,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_2b1c1c1fac6f50a3",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 8,
+        "score": 11.32129
+      },
+      {
+        "chunk_id": "chunk_4d47ce719ba29b0b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 1,
+        "score": 10.500064
+      },
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 9.762726
+      },
+      {
+        "chunk_id": "chunk_dca10ff8e233878a",
+        "filename": "VGG_2014.pdf",
+        "page_number": 12,
+        "score": 9.090194
+      },
+      {
+        "chunk_id": "chunk_ba557eac581a21fa",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 8.668434
+      }
+    ]
+  },
+  {
+    "id": "Q024",
+    "question": "Compare the architectural principles of EfficientNet and Vision Transformer.",
+    "category": "cross_document",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 0.5,
+    "source_hit": 1,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.0034787000622600317,
+    "expected_sources": [
+      "EfficientNet_2019.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_8ecf07fda93583a4",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 16.029827
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 9.523508
+      },
+      {
+        "chunk_id": "chunk_8045700771b918fa",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 9.494158
+      },
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 8.461316
+      },
+      {
+        "chunk_id": "chunk_8fda579d54b75a4f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 8.439301
+      }
+    ]
+  },
+  {
+    "id": "Q025",
+    "question": "Compare the original ResNet residual block with the MobileNetV2 inverted residual block.",
+    "category": "cross_document",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004513500025495887,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 29.972193
+      },
+      {
+        "chunk_id": "chunk_0478e778ba652929",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 22.673159
+      },
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 19.860437
+      },
+      {
+        "chunk_id": "chunk_d7d6563ea32d69cb",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 6,
+        "score": 19.168298
+      },
+      {
+        "chunk_id": "chunk_376b5901aeb9a814",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 18.263226
+      }
+    ]
+  },
+  {
+    "id": "Q026",
+    "question": "What problem does ResNet address, and what mechanism does it introduce?",
+    "category": "multi_part",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.3333333333333333,
+    "latency_seconds": 0.003909900086000562,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "ResNet_2015.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_8532a5a465721983",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 10.165402
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 9.825212
+      },
+      {
+        "chunk_id": "chunk_69307fec10eee219",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 10,
+        "score": 9.466526
+      },
+      {
+        "chunk_id": "chunk_d57570e21f47dba3",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 9.230532
+      },
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 8.949035
+      }
+    ]
+  },
+  {
+    "id": "Q027",
+    "question": "What three network dimensions does EfficientNet scale, and what is its scaling strategy called?",
+    "category": "multi_part",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.005694699939340353,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_41889f56de93eced",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 19.240924
+      },
+      {
+        "chunk_id": "chunk_aae0bf0534fc4d44",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 17.263369
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 17.170268
+      },
+      {
+        "chunk_id": "chunk_4880ec32dbff5137",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 16.225399
+      },
+      {
+        "chunk_id": "chunk_8161301b8ef3bfef",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 15.955876
+      }
+    ]
+  },
+  {
+    "id": "Q028",
+    "question": "What is a linear bottleneck in MobileNetV2, and why are nonlinearities removed from narrow layers?",
+    "category": "multi_part",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0045668999664485455,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_00420ab9aaf1836b",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 23.69608
+      },
+      {
+        "chunk_id": "chunk_3c62bbb3f88bfff3",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 6,
+        "score": 15.86526
+      },
+      {
+        "chunk_id": "chunk_ac4f2d1699543feb",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 14.2525
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 13.582126
+      },
+      {
+        "chunk_id": "chunk_ac0e4cd06347034e",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 12,
+        "score": 12.44973
+      }
+    ]
+  },
+  {
+    "id": "Q029",
+    "question": "How are images divided into tokens in ViT, and how is spatial position represented?",
+    "category": "multi_part",
+    "configuration": "Expanded BM25 + RRF",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.003925599856302142,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_4bf47e4290099086",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 18,
+        "score": 18.188033
+      },
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 16.69615
+      },
+      {
+        "chunk_id": "chunk_c1f05f476fc5eb98",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 15.562262
+      },
+      {
+        "chunk_id": "chunk_6afa4659de9314a4",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 14.75028
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 13.60125
+      }
+    ]
+  },
+  {
+    "id": "Q001",
+    "question": "What is the main architectural contribution of VGG?",
+    "category": "factual",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004639199934899807,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "MobileNetV2_2018.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_7b7a7cc8c0008ded",
+        "filename": "VGG_2014.pdf",
+        "page_number": 1,
+        "score": 11.33613
+      },
+      {
+        "chunk_id": "chunk_60cbaddeeacefe27",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 1,
+        "score": 9.344131
+      },
+      {
+        "chunk_id": "chunk_932f22fee9f9aaf8",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 8.448383
+      },
+      {
+        "chunk_id": "chunk_cc1504755777cd72",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 7.645481
+      },
+      {
+        "chunk_id": "chunk_364a69ccdef49d08",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 7.419418
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "question": "What problem does residual learning address in ResNet?",
+    "category": "factual",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.006448699859902263,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_d57570e21f47dba3",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 13.246113
+      },
+      {
+        "chunk_id": "chunk_f0a501d5e602d0db",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 11.370895
+      },
+      {
+        "chunk_id": "chunk_86e30ddf2ccd5e69",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 5,
+        "score": 11.124953
+      },
+      {
+        "chunk_id": "chunk_4b04532ab2cae3e2",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 11.047135
+      },
+      {
+        "chunk_id": "chunk_b8c937599ef4237e",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 1,
+        "score": 9.63123
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "question": "How does DenseNet connect its layers?",
+    "category": "factual",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.0017866999842226505,
+    "expected_sources": [
+      "DenseNet_2016.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 14.989085
+      },
+      {
+        "chunk_id": "chunk_db580a03e29fee40",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 12.811985
+      },
+      {
+        "chunk_id": "chunk_4991b017b3dad8fc",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 2,
+        "score": 10.064702
+      },
+      {
+        "chunk_id": "chunk_022bada61a6a6751",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 9.774237
+      },
+      {
+        "chunk_id": "chunk_7dea00aa9c1d59d4",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 8,
+        "score": 9.217801
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "question": "What convolution technique makes MobileNet computationally efficient?",
+    "category": "factual",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0024979000445455313,
+    "expected_sources": [
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNet_2017.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_d0aaecad7a427538",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 10.392093
+      },
+      {
+        "chunk_id": "chunk_8c5ba36aa17ad191",
+        "filename": "VGG_2014.pdf",
+        "page_number": 3,
+        "score": 9.950809
+      },
+      {
+        "chunk_id": "chunk_af431ff94160e55b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 8.562176
+      },
+      {
+        "chunk_id": "chunk_f23d670663f0ddc3",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 7,
+        "score": 8.477106
+      },
+      {
+        "chunk_id": "chunk_be5271a7f55bc8a7",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 7.727104
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "question": "What are inverted residuals in MobileNetV2?",
+    "category": "factual",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0028221001848578453,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 16.882997
+      },
+      {
+        "chunk_id": "chunk_09964adc4a04123d",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 15.964223
+      },
+      {
+        "chunk_id": "chunk_0478e778ba652929",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 13.069995
+      },
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.601404
+      },
+      {
+        "chunk_id": "chunk_2f455f4f9177e439",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.182284
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "question": "What is compound scaling in EfficientNet?",
+    "category": "factual",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0028808999340981245,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_c09dadf9ee23be15",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 15.738736
+      },
+      {
+        "chunk_id": "chunk_7f04cb7b36e25847",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 14.011081
+      },
+      {
+        "chunk_id": "chunk_27359620b4966cac",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 9,
+        "score": 13.717534
+      },
+      {
+        "chunk_id": "chunk_0771886305100201",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 13.67878
+      },
+      {
+        "chunk_id": "chunk_95dc38cd59d018a3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 12.976669
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "question": "How does Vision Transformer represent an input image?",
+    "category": "factual",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.003418999956920743,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 15.445253
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 14.040231
+      },
+      {
+        "chunk_id": "chunk_8fda579d54b75a4f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 13.41774
+      },
+      {
+        "chunk_id": "chunk_8045700771b918fa",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 10.73318
+      },
+      {
+        "chunk_id": "chunk_4c9aa0505ac9d1ec",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 10.254636
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "question": "What is the purpose of the Inception module in GoogLeNet?",
+    "category": "factual",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0037173000164330006,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_508de14b4068b54b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 17.835533
+      },
+      {
+        "chunk_id": "chunk_a94440abff5395ab",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 13.608357
+      },
+      {
+        "chunk_id": "chunk_5539a8cdb586edd7",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.807053
+      },
+      {
+        "chunk_id": "chunk_b90ad8e651e90be6",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.136992
+      },
+      {
+        "chunk_id": "chunk_cc1504755777cd72",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 11.686425
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "question": "How many parameters does EfficientNet-B0 have?",
+    "category": "numerical",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0025633000768721104,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_b81af3a3a642b349",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 18.965966
+      },
+      {
+        "chunk_id": "chunk_4880ec32dbff5137",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 18.313248
+      },
+      {
+        "chunk_id": "chunk_da0d0ae0ff6a64c0",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 17.908684
+      },
+      {
+        "chunk_id": "chunk_c09dadf9ee23be15",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 15.982079
+      },
+      {
+        "chunk_id": "chunk_d6eb03e2236ff6a1",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 6,
+        "score": 15.696328
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "question": "How many layers does VGG-16 contain with learnable weights?",
+    "category": "numerical",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.006830799859017134,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_69307fec10eee219",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 10,
+        "score": 14.247753
+      },
+      {
+        "chunk_id": "chunk_dca10ff8e233878a",
+        "filename": "VGG_2014.pdf",
+        "page_number": 12,
+        "score": 12.14522
+      },
+      {
+        "chunk_id": "chunk_2d6e699e54de6c27",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 12.081398
+      },
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 12.014065
+      },
+      {
+        "chunk_id": "chunk_56713371cdb180e3",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 8,
+        "score": 11.060258
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "question": "How many layers does the deepest ResNet evaluated in the original paper on ImageNet contain?",
+    "category": "numerical",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.013698599999770522,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf",
+      "MobileNet_2017.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 14.890989
+      },
+      {
+        "chunk_id": "chunk_ae6ae93f7e95ddfe",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 12.681756
+      },
+      {
+        "chunk_id": "chunk_103d4b0f988cec2e",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 11.806126
+      },
+      {
+        "chunk_id": "chunk_6d3d4a7820d2e4cd",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 11.62391
+      },
+      {
+        "chunk_id": "chunk_7ba81ee1738de0c6",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 11.615815
+      }
+    ]
+  },
+  {
+    "id": "Q012",
+    "question": "How many layers deep is GoogLeNet when counting layers with parameters?",
+    "category": "numerical",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.006631399970501661,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_57f1548f4edf580b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 6,
+        "score": 17.893593
+      },
+      {
+        "chunk_id": "chunk_b90ad8e651e90be6",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.262744
+      },
+      {
+        "chunk_id": "chunk_07b5f7cdd0618d65",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 11.801545
+      },
+      {
+        "chunk_id": "chunk_2dedc0cd111f2cd0",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 11.415348
+      },
+      {
+        "chunk_id": "chunk_d7fa990093e37477",
+        "filename": "VGG_2014.pdf",
+        "page_number": 4,
+        "score": 11.130528
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "question": "What convolution kernel size is primarily used in VGG?",
+    "category": "numerical",
+    "configuration": "Diverse BM25",
+    "source_recall": 0.0,
+    "source_hit": 0,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 0.0,
+    "latency_seconds": 0.005132599966600537,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_609d81140255281b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "score": 13.728617
+      },
+      {
+        "chunk_id": "chunk_7ba81ee1738de0c6",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 13.130342
+      },
+      {
+        "chunk_id": "chunk_af431ff94160e55b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 12.149726
+      },
+      {
+        "chunk_id": "chunk_cf259311d8399869",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 11.549933
+      },
+      {
+        "chunk_id": "chunk_e2eabe740d4bf419",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "score": 11.208947
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "question": "What patch size is indicated by ViT-B/16?",
+    "category": "numerical",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.008551099803298712,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17c1536e5814cf53",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "score": 21.414896
+      },
+      {
+        "chunk_id": "chunk_a55424b206997b15",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 19.346953
+      },
+      {
+        "chunk_id": "chunk_0e943d3c3834ca93",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 18.937792
+      },
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 18.929415
+      },
+      {
+        "chunk_id": "chunk_eab7d9b38d83066e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 7,
+        "score": 18.740264
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "question": "What ImageNet top-1 accuracy is reported for EfficientNet-B7?",
+    "category": "table",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.007531600072979927,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_7d14eff85650b1c3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 27.587839
+      },
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 25.203245
+      },
+      {
+        "chunk_id": "chunk_8161301b8ef3bfef",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 20.088759
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 19.485097
+      },
+      {
+        "chunk_id": "chunk_63b38aa06c1d142d",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 6,
+        "score": 19.370922
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "question": "How many parameters does EfficientNet-B7 have in the reported model comparison?",
+    "category": "table",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.007935799891129136,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 28.433739
+      },
+      {
+        "chunk_id": "chunk_7d14eff85650b1c3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 19.649216
+      },
+      {
+        "chunk_id": "chunk_b81af3a3a642b349",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 17.871775
+      },
+      {
+        "chunk_id": "chunk_e06a3a7bbe9f7f18",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 16.842611
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 14.281429
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "question": "How many parameters does ViT-Base have according to its model configuration table?",
+    "category": "table",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.006263700081035495,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 18.057266
+      },
+      {
+        "chunk_id": "chunk_2d6ea461c3e45d8a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 6,
+        "score": 17.048373
+      },
+      {
+        "chunk_id": "chunk_0dfda641550b2369",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 19,
+        "score": 12.690754
+      },
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 11.19331
+      },
+      {
+        "chunk_id": "chunk_4991b017b3dad8fc",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 2,
+        "score": 10.772373
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "question": "What is the hidden size of ViT-Large in the model configuration table?",
+    "category": "table",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.012860100017860532,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 26.508952
+      },
+      {
+        "chunk_id": "chunk_2d6ea461c3e45d8a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 6,
+        "score": 15.696915
+      },
+      {
+        "chunk_id": "chunk_eab7d9b38d83066e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 7,
+        "score": 13.082356
+      },
+      {
+        "chunk_id": "chunk_a8958d4821e75b2e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 16,
+        "score": 12.988485
+      },
+      {
+        "chunk_id": "chunk_0dfda641550b2369",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 19,
+        "score": 12.789756
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "question": "What is the number of attention heads in ViT-Base?",
+    "category": "table",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.016459000064060092,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 22.65405
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 18.427684
+      },
+      {
+        "chunk_id": "chunk_05721c04f14fe7d9",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 18.167322
+      },
+      {
+        "chunk_id": "chunk_2e801148ff12fcae",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 17.121188
+      },
+      {
+        "chunk_id": "chunk_0fd688859d9f238b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 13,
+        "score": 14.719006
+      }
+    ]
+  },
+  {
+    "id": "Q020",
+    "question": "How many transformer layers are used in ViT-Huge?",
+    "category": "table",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.007693399908021092,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 24.431698
+      },
+      {
+        "chunk_id": "chunk_a9df890d0200db5a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "score": 12.920094
+      },
+      {
+        "chunk_id": "chunk_ee0f80632795134b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 18,
+        "score": 11.07055
+      },
+      {
+        "chunk_id": "chunk_05721c04f14fe7d9",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 10.936938
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 10.486184
+      }
+    ]
+  },
+  {
+    "id": "Q021",
+    "question": "Compare the connectivity of ResNet and DenseNet as described in their original papers.",
+    "category": "cross_document",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.08223699987865984,
+    "expected_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_389fa4c684127b87",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 7,
+        "score": 13.608736
+      },
+      {
+        "chunk_id": "chunk_de062f59e691bd99",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 8,
+        "score": 10.514809
+      },
+      {
+        "chunk_id": "chunk_5e908eca5d139354",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 15,
+        "score": 10.69548
+      },
+      {
+        "chunk_id": "chunk_274710a6910707d4",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 6,
+        "score": 11.680199
+      },
+      {
+        "chunk_id": "chunk_c935ed12591ede1e",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 8,
+        "score": 8.946885
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "question": "Compare the original MobileNet and MobileNetV2 architectural building blocks.",
+    "category": "cross_document",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.023325799964368343,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.292959
+      },
+      {
+        "chunk_id": "chunk_f6f0ddac2673ee0e",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 6,
+        "score": 8.23585
+      },
+      {
+        "chunk_id": "chunk_f39b75c0f1f2a637",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 7,
+        "score": 10.649238
+      },
+      {
+        "chunk_id": "chunk_c245c9df890ddb40",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 5,
+        "score": 7.404528
+      },
+      {
+        "chunk_id": "chunk_2f455f4f9177e439",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 9.783415
+      }
+    ]
+  },
+  {
+    "id": "Q023",
+    "question": "How do VGG and GoogLeNet differ in their convolutional architecture?",
+    "category": "cross_document",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.020353500032797456,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_2b1c1c1fac6f50a3",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 8,
+        "score": 11.32129
+      },
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 9.762726
+      },
+      {
+        "chunk_id": "chunk_4d47ce719ba29b0b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 1,
+        "score": 10.500064
+      },
+      {
+        "chunk_id": "chunk_dca10ff8e233878a",
+        "filename": "VGG_2014.pdf",
+        "page_number": 12,
+        "score": 9.090194
+      },
+      {
+        "chunk_id": "chunk_ba557eac581a21fa",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 8.668434
+      }
+    ]
+  },
+  {
+    "id": "Q024",
+    "question": "Compare the architectural principles of EfficientNet and Vision Transformer.",
+    "category": "cross_document",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.015517399879172444,
+    "expected_sources": [
+      "EfficientNet_2019.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf",
+      "GoogLeNet_2014.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 7.751046
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 9.523508
+      },
+      {
+        "chunk_id": "chunk_6513da330fbd7a48",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 9,
+        "score": 6.422148
+      },
+      {
+        "chunk_id": "chunk_8045700771b918fa",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 9.494158
+      },
+      {
+        "chunk_id": "chunk_8ecf07fda93583a4",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 16.029827
+      }
+    ]
+  },
+  {
+    "id": "Q025",
+    "question": "Compare the original ResNet residual block with the MobileNetV2 inverted residual block.",
+    "category": "cross_document",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.020805800100788474,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 29.972193
+      },
+      {
+        "chunk_id": "chunk_d7d6563ea32d69cb",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 6,
+        "score": 19.168298
+      },
+      {
+        "chunk_id": "chunk_0478e778ba652929",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 22.673159
+      },
+      {
+        "chunk_id": "chunk_376b5901aeb9a814",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 18.263226
+      },
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 19.860437
+      }
+    ]
+  },
+  {
+    "id": "Q026",
+    "question": "What problem does ResNet address, and what mechanism does it introduce?",
+    "category": "multi_part",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.3333333333333333,
+    "latency_seconds": 0.00493369996547699,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "ResNet_2015.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_8532a5a465721983",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 10.165402
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 9.825212
+      },
+      {
+        "chunk_id": "chunk_69307fec10eee219",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 10,
+        "score": 9.466526
+      },
+      {
+        "chunk_id": "chunk_d57570e21f47dba3",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 9.230532
+      },
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 8.949035
+      }
+    ]
+  },
+  {
+    "id": "Q027",
+    "question": "What three network dimensions does EfficientNet scale, and what is its scaling strategy called?",
+    "category": "multi_part",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.01763460016809404,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_41889f56de93eced",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 19.240924
+      },
+      {
+        "chunk_id": "chunk_aae0bf0534fc4d44",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 17.263369
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 17.170268
+      },
+      {
+        "chunk_id": "chunk_4880ec32dbff5137",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 16.225399
+      },
+      {
+        "chunk_id": "chunk_8161301b8ef3bfef",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 15.955876
+      }
+    ]
+  },
+  {
+    "id": "Q028",
+    "question": "What is a linear bottleneck in MobileNetV2, and why are nonlinearities removed from narrow layers?",
+    "category": "multi_part",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.010302099864929914,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_00420ab9aaf1836b",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 23.69608
+      },
+      {
+        "chunk_id": "chunk_3c62bbb3f88bfff3",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 6,
+        "score": 15.86526
+      },
+      {
+        "chunk_id": "chunk_ac4f2d1699543feb",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 14.2525
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 13.582126
+      },
+      {
+        "chunk_id": "chunk_ac0e4cd06347034e",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 12,
+        "score": 12.44973
+      }
+    ]
+  },
+  {
+    "id": "Q029",
+    "question": "How are images divided into tokens in ViT, and how is spatial position represented?",
+    "category": "multi_part",
+    "configuration": "Diverse BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.012294499902054667,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_4bf47e4290099086",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 18,
+        "score": 18.188033
+      },
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 16.69615
+      },
+      {
+        "chunk_id": "chunk_c1f05f476fc5eb98",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 15.562262
+      },
+      {
+        "chunk_id": "chunk_6afa4659de9314a4",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 14.75028
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 13.60125
+      }
+    ]
+  },
+  {
+    "id": "Q001",
+    "question": "What is the main architectural contribution of VGG?",
+    "category": "factual",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.015509300166741014,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "MobileNetV2_2018.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_7b7a7cc8c0008ded",
+        "filename": "VGG_2014.pdf",
+        "page_number": 1,
+        "score": 11.33613
+      },
+      {
+        "chunk_id": "chunk_60cbaddeeacefe27",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 1,
+        "score": 9.344131
+      },
+      {
+        "chunk_id": "chunk_932f22fee9f9aaf8",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 8.448383
+      },
+      {
+        "chunk_id": "chunk_cc1504755777cd72",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 7.645481
+      },
+      {
+        "chunk_id": "chunk_364a69ccdef49d08",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 7.419418
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "question": "What problem does residual learning address in ResNet?",
+    "category": "factual",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.006412200164049864,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_d57570e21f47dba3",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 13.246113
+      },
+      {
+        "chunk_id": "chunk_f0a501d5e602d0db",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 11.370895
+      },
+      {
+        "chunk_id": "chunk_86e30ddf2ccd5e69",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 5,
+        "score": 11.124953
+      },
+      {
+        "chunk_id": "chunk_4b04532ab2cae3e2",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 11.047135
+      },
+      {
+        "chunk_id": "chunk_b8c937599ef4237e",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 1,
+        "score": 9.63123
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "question": "How does DenseNet connect its layers?",
+    "category": "factual",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.003548200009390712,
+    "expected_sources": [
+      "DenseNet_2016.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 14.989085
+      },
+      {
+        "chunk_id": "chunk_db580a03e29fee40",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 12.811985
+      },
+      {
+        "chunk_id": "chunk_4991b017b3dad8fc",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 2,
+        "score": 10.064702
+      },
+      {
+        "chunk_id": "chunk_022bada61a6a6751",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 9.774237
+      },
+      {
+        "chunk_id": "chunk_7dea00aa9c1d59d4",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 8,
+        "score": 9.217801
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "question": "What convolution technique makes MobileNet computationally efficient?",
+    "category": "factual",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0039750998839735985,
+    "expected_sources": [
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNet_2017.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_d0aaecad7a427538",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 10.392093
+      },
+      {
+        "chunk_id": "chunk_8c5ba36aa17ad191",
+        "filename": "VGG_2014.pdf",
+        "page_number": 3,
+        "score": 9.950809
+      },
+      {
+        "chunk_id": "chunk_af431ff94160e55b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 8.562176
+      },
+      {
+        "chunk_id": "chunk_f23d670663f0ddc3",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 7,
+        "score": 8.477106
+      },
+      {
+        "chunk_id": "chunk_be5271a7f55bc8a7",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 7.727104
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "question": "What are inverted residuals in MobileNetV2?",
+    "category": "factual",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.013111099833622575,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 16.882997
+      },
+      {
+        "chunk_id": "chunk_09964adc4a04123d",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 15.964223
+      },
+      {
+        "chunk_id": "chunk_0478e778ba652929",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 13.069995
+      },
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.601404
+      },
+      {
+        "chunk_id": "chunk_2f455f4f9177e439",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.182284
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "question": "What is compound scaling in EfficientNet?",
+    "category": "factual",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004756999900564551,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_c09dadf9ee23be15",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 15.738736
+      },
+      {
+        "chunk_id": "chunk_7f04cb7b36e25847",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 14.011081
+      },
+      {
+        "chunk_id": "chunk_27359620b4966cac",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 9,
+        "score": 13.717534
+      },
+      {
+        "chunk_id": "chunk_0771886305100201",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 13.67878
+      },
+      {
+        "chunk_id": "chunk_95dc38cd59d018a3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 8,
+        "score": 12.976669
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "question": "How does Vision Transformer represent an input image?",
+    "category": "factual",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004921599989756942,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 15.445253
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 14.040231
+      },
+      {
+        "chunk_id": "chunk_8fda579d54b75a4f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 13.41774
+      },
+      {
+        "chunk_id": "chunk_8045700771b918fa",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 10.73318
+      },
+      {
+        "chunk_id": "chunk_4c9aa0505ac9d1ec",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 10.254636
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "question": "What is the purpose of the Inception module in GoogLeNet?",
+    "category": "factual",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.03824480017647147,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_508de14b4068b54b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 17.835533
+      },
+      {
+        "chunk_id": "chunk_a94440abff5395ab",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 2,
+        "score": 13.608357
+      },
+      {
+        "chunk_id": "chunk_5539a8cdb586edd7",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.807053
+      },
+      {
+        "chunk_id": "chunk_b90ad8e651e90be6",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 12.136992
+      },
+      {
+        "chunk_id": "chunk_cc1504755777cd72",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 5,
+        "score": 11.686425
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "question": "How many parameters does EfficientNet-B0 have?",
+    "category": "numerical",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.16462750011123717,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_b81af3a3a642b349",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.032018442622950824
+      },
+      {
+        "chunk_id": "chunk_d6eb03e2236ff6a1",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 6,
+        "score": 0.03177805800756621
+      },
+      {
+        "chunk_id": "chunk_da0d0ae0ff6a64c0",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 0.031746031746031744
+      },
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.03128054740957967
+      },
+      {
+        "chunk_id": "chunk_4880ec32dbff5137",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 0.031054405392392875
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "question": "How many layers does VGG-16 contain with learnable weights?",
+    "category": "numerical",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.04943850007839501,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_69307fec10eee219",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 10,
+        "score": 14.247753
+      },
+      {
+        "chunk_id": "chunk_dca10ff8e233878a",
+        "filename": "VGG_2014.pdf",
+        "page_number": 12,
+        "score": 12.14522
+      },
+      {
+        "chunk_id": "chunk_2d6e699e54de6c27",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 12.081398
+      },
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 12.014065
+      },
+      {
+        "chunk_id": "chunk_56713371cdb180e3",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 8,
+        "score": 11.060258
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "question": "How many layers does the deepest ResNet evaluated in the original paper on ImageNet contain?",
+    "category": "numerical",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.5,
+    "latency_seconds": 0.018950300058349967,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf",
+      "MobileNet_2017.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 14.890989
+      },
+      {
+        "chunk_id": "chunk_ae6ae93f7e95ddfe",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 12.681756
+      },
+      {
+        "chunk_id": "chunk_103d4b0f988cec2e",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 11.806126
+      },
+      {
+        "chunk_id": "chunk_6d3d4a7820d2e4cd",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 11.62391
+      },
+      {
+        "chunk_id": "chunk_7ba81ee1738de0c6",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 11.615815
+      }
+    ]
+  },
+  {
+    "id": "Q012",
+    "question": "How many layers deep is GoogLeNet when counting layers with parameters?",
+    "category": "numerical",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.022375799948349595,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "GoogLeNet_2014.pdf",
+      "ResNet_2015.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_57f1548f4edf580b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 6,
+        "score": 0.03278688524590164
+      },
+      {
+        "chunk_id": "chunk_85e389d9bf7d5273",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 7,
+        "score": 0.03055037313432836
+      },
+      {
+        "chunk_id": "chunk_103d4b0f988cec2e",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 0.02813852813852814
+      },
+      {
+        "chunk_id": "chunk_d7fa990093e37477",
+        "filename": "VGG_2014.pdf",
+        "page_number": 4,
+        "score": 0.027884615384615386
+      },
+      {
+        "chunk_id": "chunk_b90ad8e651e90be6",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 2,
+        "score": 0.0277569392348087
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "question": "What convolution kernel size is primarily used in VGG?",
+    "category": "numerical",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 0.0,
+    "source_hit": 0,
+    "complete_source_hit": 0,
+    "reciprocal_rank": 0.0,
+    "latency_seconds": 0.01584450015798211,
+    "expected_sources": [
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_609d81140255281b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "score": 13.728617
+      },
+      {
+        "chunk_id": "chunk_7ba81ee1738de0c6",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 1,
+        "score": 13.130342
+      },
+      {
+        "chunk_id": "chunk_af431ff94160e55b",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 3,
+        "score": 12.149726
+      },
+      {
+        "chunk_id": "chunk_cf259311d8399869",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 4,
+        "score": 11.549933
+      },
+      {
+        "chunk_id": "chunk_e2eabe740d4bf419",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 2,
+        "score": 11.208947
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "question": "What patch size is indicated by ViT-B/16?",
+    "category": "numerical",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.01115169981494546,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17c1536e5814cf53",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "score": 21.414896
+      },
+      {
+        "chunk_id": "chunk_a55424b206997b15",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 19.346953
+      },
+      {
+        "chunk_id": "chunk_0e943d3c3834ca93",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 18.937792
+      },
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 18.929415
+      },
+      {
+        "chunk_id": "chunk_eab7d9b38d83066e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 7,
+        "score": 18.740264
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "question": "What ImageNet top-1 accuracy is reported for EfficientNet-B7?",
+    "category": "table",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.012976499972864985,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.03252247488101534
+      },
+      {
+        "chunk_id": "chunk_7d14eff85650b1c3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 0.03252247488101534
+      },
+      {
+        "chunk_id": "chunk_63b38aa06c1d142d",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 6,
+        "score": 0.03125763125763126
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 0.03125
+      },
+      {
+        "chunk_id": "chunk_8161301b8ef3bfef",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 0.031024531024531024
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "question": "How many parameters does EfficientNet-B7 have in the reported model comparison?",
+    "category": "table",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.01779969991184771,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.03278688524590164
+      },
+      {
+        "chunk_id": "chunk_7d14eff85650b1c3",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 0.03225806451612903
+      },
+      {
+        "chunk_id": "chunk_b81af3a3a642b349",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.03149801587301587
+      },
+      {
+        "chunk_id": "chunk_e06a3a7bbe9f7f18",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 0.030776515151515152
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 0.030309988518943745
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "question": "How many parameters does ViT-Base have according to its model configuration table?",
+    "category": "table",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.014476200100034475,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNet_2017.pdf",
+      "VGG_2014.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 0.03278688524590164
+      },
+      {
+        "chunk_id": "chunk_2d6ea461c3e45d8a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 6,
+        "score": 0.03225806451612903
+      },
+      {
+        "chunk_id": "chunk_28e5a401255f3073",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 7,
+        "score": 0.02792120864410021
+      },
+      {
+        "chunk_id": "chunk_efb73547110696fb",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 4,
+        "score": 0.027205882352941177
+      },
+      {
+        "chunk_id": "chunk_8c5ba36aa17ad191",
+        "filename": "VGG_2014.pdf",
+        "page_number": 3,
+        "score": 0.026333789329685362
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "question": "What is the hidden size of ViT-Large in the model configuration table?",
+    "category": "table",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.011269500013440847,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 26.508952
+      },
+      {
+        "chunk_id": "chunk_2d6ea461c3e45d8a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 6,
+        "score": 15.696915
+      },
+      {
+        "chunk_id": "chunk_eab7d9b38d83066e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 7,
+        "score": 13.082356
+      },
+      {
+        "chunk_id": "chunk_a8958d4821e75b2e",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 16,
+        "score": 12.988485
+      },
+      {
+        "chunk_id": "chunk_0dfda641550b2369",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 19,
+        "score": 12.789756
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "question": "What is the number of attention heads in ViT-Base?",
+    "category": "table",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004937299992889166,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 22.65405
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 18.427684
+      },
+      {
+        "chunk_id": "chunk_05721c04f14fe7d9",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 18.167322
+      },
+      {
+        "chunk_id": "chunk_2e801148ff12fcae",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 17.121188
+      },
+      {
+        "chunk_id": "chunk_0fd688859d9f238b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 13,
+        "score": 14.719006
+      }
+    ]
+  },
+  {
+    "id": "Q020",
+    "question": "How many transformer layers are used in ViT-Huge?",
+    "category": "table",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.011246899841353297,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 24.431698
+      },
+      {
+        "chunk_id": "chunk_a9df890d0200db5a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 9,
+        "score": 12.920094
+      },
+      {
+        "chunk_id": "chunk_ee0f80632795134b",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 18,
+        "score": 11.07055
+      },
+      {
+        "chunk_id": "chunk_05721c04f14fe7d9",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 20,
+        "score": 10.936938
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 10.486184
+      }
+    ]
+  },
+  {
+    "id": "Q021",
+    "question": "Compare the connectivity of ResNet and DenseNet as described in their original papers.",
+    "category": "cross_document",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0510277000721544,
+    "expected_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "DenseNet_2016.pdf",
+      "ResNet_2015.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_389fa4c684127b87",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 7,
+        "score": 13.608736
+      },
+      {
+        "chunk_id": "chunk_de062f59e691bd99",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 8,
+        "score": 10.514809
+      },
+      {
+        "chunk_id": "chunk_5e908eca5d139354",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 15,
+        "score": 10.69548
+      },
+      {
+        "chunk_id": "chunk_274710a6910707d4",
+        "filename": "DenseNet_2016.pdf",
+        "page_number": 6,
+        "score": 11.680199
+      },
+      {
+        "chunk_id": "chunk_c935ed12591ede1e",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 8,
+        "score": 8.946885
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "question": "Compare the original MobileNet and MobileNetV2 architectural building blocks.",
+    "category": "cross_document",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.041486999951303005,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "MobileNet_2017.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 11.292959
+      },
+      {
+        "chunk_id": "chunk_f6f0ddac2673ee0e",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 6,
+        "score": 8.23585
+      },
+      {
+        "chunk_id": "chunk_f39b75c0f1f2a637",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 7,
+        "score": 10.649238
+      },
+      {
+        "chunk_id": "chunk_c245c9df890ddb40",
+        "filename": "MobileNet_2017.pdf",
+        "page_number": 5,
+        "score": 7.404528
+      },
+      {
+        "chunk_id": "chunk_2f455f4f9177e439",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 9.783415
+      }
+    ]
+  },
+  {
+    "id": "Q023",
+    "question": "How do VGG and GoogLeNet differ in their convolutional architecture?",
+    "category": "cross_document",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.012870099861174822,
+    "expected_sources": [
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_sources": [
+      "GoogLeNet_2014.pdf",
+      "VGG_2014.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_2b1c1c1fac6f50a3",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 8,
+        "score": 11.32129
+      },
+      {
+        "chunk_id": "chunk_f01cb43f115f4d07",
+        "filename": "VGG_2014.pdf",
+        "page_number": 2,
+        "score": 9.762726
+      },
+      {
+        "chunk_id": "chunk_4d47ce719ba29b0b",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 1,
+        "score": 10.500064
+      },
+      {
+        "chunk_id": "chunk_dca10ff8e233878a",
+        "filename": "VGG_2014.pdf",
+        "page_number": 12,
+        "score": 9.090194
+      },
+      {
+        "chunk_id": "chunk_ba557eac581a21fa",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 8.668434
+      }
+    ]
+  },
+  {
+    "id": "Q024",
+    "question": "Compare the architectural principles of EfficientNet and Vision Transformer.",
+    "category": "cross_document",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.013344299979507923,
+    "expected_sources": [
+      "EfficientNet_2019.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf",
+      "GoogLeNet_2014.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_17bcb99f19b667e9",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 7,
+        "score": 7.751046
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 9.523508
+      },
+      {
+        "chunk_id": "chunk_6513da330fbd7a48",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 9,
+        "score": 6.422148
+      },
+      {
+        "chunk_id": "chunk_8045700771b918fa",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 1,
+        "score": 9.494158
+      },
+      {
+        "chunk_id": "chunk_8ecf07fda93583a4",
+        "filename": "GoogLeNet_2014.pdf",
+        "page_number": 4,
+        "score": 16.029827
+      }
+    ]
+  },
+  {
+    "id": "Q025",
+    "question": "Compare the original ResNet residual block with the MobileNetV2 inverted residual block.",
+    "category": "cross_document",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.014849200146272779,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_ef17726ed5073237",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 29.972193
+      },
+      {
+        "chunk_id": "chunk_d7d6563ea32d69cb",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 6,
+        "score": 19.168298
+      },
+      {
+        "chunk_id": "chunk_0478e778ba652929",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 22.673159
+      },
+      {
+        "chunk_id": "chunk_376b5901aeb9a814",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 3,
+        "score": 18.263226
+      },
+      {
+        "chunk_id": "chunk_fa35707c6db3f589",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 4,
+        "score": 19.860437
+      }
+    ]
+  },
+  {
+    "id": "Q026",
+    "question": "What problem does ResNet address, and what mechanism does it introduce?",
+    "category": "multi_part",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 0.3333333333333333,
+    "latency_seconds": 0.0028476000297814608,
+    "expected_sources": [
+      "ResNet_2015.pdf"
+    ],
+    "retrieved_sources": [
+      "ResNet_2015.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_8532a5a465721983",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 10.165402
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 9.825212
+      },
+      {
+        "chunk_id": "chunk_69307fec10eee219",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 10,
+        "score": 9.466526
+      },
+      {
+        "chunk_id": "chunk_d57570e21f47dba3",
+        "filename": "ResNet_2015.pdf",
+        "page_number": 2,
+        "score": 9.230532
+      },
+      {
+        "chunk_id": "chunk_800dc8e6b7d4f64a",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 5,
+        "score": 8.949035
+      }
+    ]
+  },
+  {
+    "id": "Q027",
+    "question": "What three network dimensions does EfficientNet scale, and what is its scaling strategy called?",
+    "category": "multi_part",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.003355700056999922,
+    "expected_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_sources": [
+      "EfficientNet_2019.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_41889f56de93eced",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 19.240924
+      },
+      {
+        "chunk_id": "chunk_aae0bf0534fc4d44",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 3,
+        "score": 17.263369
+      },
+      {
+        "chunk_id": "chunk_356efe52c777f178",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 2,
+        "score": 17.170268
+      },
+      {
+        "chunk_id": "chunk_4880ec32dbff5137",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 5,
+        "score": 16.225399
+      },
+      {
+        "chunk_id": "chunk_8161301b8ef3bfef",
+        "filename": "EfficientNet_2019.pdf",
+        "page_number": 1,
+        "score": 15.955876
+      }
+    ]
+  },
+  {
+    "id": "Q028",
+    "question": "What is a linear bottleneck in MobileNetV2, and why are nonlinearities removed from narrow layers?",
+    "category": "multi_part",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.004919300088658929,
+    "expected_sources": [
+      "MobileNetV2_2018.pdf"
+    ],
+    "retrieved_sources": [
+      "MobileNetV2_2018.pdf",
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_00420ab9aaf1836b",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 3,
+        "score": 23.69608
+      },
+      {
+        "chunk_id": "chunk_3c62bbb3f88bfff3",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 6,
+        "score": 15.86526
+      },
+      {
+        "chunk_id": "chunk_ac4f2d1699543feb",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 1,
+        "score": 14.2525
+      },
+      {
+        "chunk_id": "chunk_ded13279cf1df548",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 13.582126
+      },
+      {
+        "chunk_id": "chunk_ac0e4cd06347034e",
+        "filename": "MobileNetV2_2018.pdf",
+        "page_number": 12,
+        "score": 12.44973
+      }
+    ]
+  },
+  {
+    "id": "Q029",
+    "question": "How are images divided into tokens in ViT, and how is spatial position represented?",
+    "category": "multi_part",
+    "configuration": "Diverse Expanded BM25",
+    "source_recall": 1.0,
+    "source_hit": 1,
+    "complete_source_hit": 1,
+    "reciprocal_rank": 1.0,
+    "latency_seconds": 0.0035093999467790127,
+    "expected_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_sources": [
+      "VisionTransformer_2020.pdf"
+    ],
+    "retrieved_evidence": [
+      {
+        "chunk_id": "chunk_4bf47e4290099086",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 18,
+        "score": 18.188033
+      },
+      {
+        "chunk_id": "chunk_e28cbdd902a13e7f",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 8,
+        "score": 16.69615
+      },
+      {
+        "chunk_id": "chunk_c1f05f476fc5eb98",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 15.562262
+      },
+      {
+        "chunk_id": "chunk_6afa4659de9314a4",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 4,
+        "score": 14.75028
+      },
+      {
+        "chunk_id": "chunk_7f4f851b12cf170c",
+        "filename": "VisionTransformer_2020.pdf",
+        "page_number": 3,
+        "score": 13.60125
+      }
+    ]
+  }
+]

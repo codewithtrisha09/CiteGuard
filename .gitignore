@@ -16,3 +16,37 @@ logs/
 *.bak
 *.zip
 .ipynb_checkpoints/
+# Temporary highlighting demos
+/highlight_*.png
+/test_highlight_demo.py
+
+/test_registry_demo.py
+# Local runtime storage
+storage/*
+!storage/table_evidence.json
+
+# Temporary backups
+src/chunker_backup.txt
+
+# Local table extraction demo images
+table_context_audit.png
+table_geometry_demo.png
+
+# Temporary visual audit outputs
+evaluation/v3_results/table_visual_audit/
+# Local experimental demonstration scripts
+/test_automatic_table.py
+/test_column_detection.py
+/test_expanded_region.py
+/test_geometry_reconstruction.py
+/test_structured_chunks_demo.py
+/test_table_demo.py
+/test_table_geometry.py
+/test_table_quality_demo.py
+/test_table_retrieval_demo.py
+/test_numerical_demo.py
+# Generated synthetic corpus chunks
+/evaluation/conflict_processed/
+# Authentication and private workspaces
+/storage/auth.db*
+/storage/workspaces/

@@ -1,0 +1,4183 @@
+[
+  {
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "strategy": "DEFAULT",
+    "tables": [
+      {
+        "bbox": [
+          206.8427701749998,
+          126.83525672000007,
+          421.0602448900005,
+          413.51752456
+        ],
+        "row_count": 9,
+        "column_count": 2,
+        "rows": [
+          [
+            "Top-1Acc. Top-5Acc.",
+            "#Params Ratio-to-EfficientNet"
+          ],
+          [
+            "77.1% 93.3%\n76.0% 93.0%\n76.2% 93.2%",
+            "5.3M 1x\n26M 4.9x\n14M 2.6x"
+          ],
+          [
+            "79.1% 94.4%\n77.8% 93.8%\n77.9% 93.9%\n78.8% 94.4%\n79.0% 94.5%",
+            "7.8M 1x\n60M 7.6x\n34M 4.3x\n24M 3.0x\n23M 3.0x"
+          ],
+          [
+            "80.1% 94.9%\n80.0% 95.0%\n80.1% 95.1%",
+            "9.2M 1x\n48M 5.2x\n56M 6.1x"
+          ],
+          [
+            "81.6% 95.7%\n80.9% 95.6%\n81.3% 95.8%",
+            "12M 1x\n84M 7.0x\n92M 7.7x"
+          ],
+          [
+            "82.9% 96.4%\n82.7% 96.2%\n82.7% 96.2%\n82.8% 96.1%\n82.9% 96.2%",
+            "19M 1x\n146M 7.7x\n89M 4.7x\n87M 4.6x\n86M 4.5x"
+          ],
+          [
+            "83.6% 96.7%\n83.5% 96.5%",
+            "30M 1x\n155M 5.2x"
+          ],
+          [
+            "84.0% 96.8%",
+            "43M 1x"
+          ],
+          [
+            "84.3% 97.0%\n84.3% 97.0%",
+            "66M 1x\n557M 8.4x"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "strategy": "LINES_STRICT",
+    "tables": [
+      {
+        "bbox": [
+          206.8427701749998,
+          141.5299308,
+          421.0602448900005,
+          389.10580634
+        ],
+        "row_count": 7,
+        "column_count": 2,
+        "rows": [
+          [
+            "77.1% 93.3%\n76.0% 93.0%\n76.2% 93.2%",
+            "5.3M 1x\n26M 4.9x\n14M 2.6x"
+          ],
+          [
+            "79.1% 94.4%\n77.8% 93.8%\n77.9% 93.9%\n78.8% 94.4%\n79.0% 94.5%",
+            "7.8M 1x\n60M 7.6x\n34M 4.3x\n24M 3.0x\n23M 3.0x"
+          ],
+          [
+            "80.1% 94.9%\n80.0% 95.0%\n80.1% 95.1%",
+            "9.2M 1x\n48M 5.2x\n56M 6.1x"
+          ],
+          [
+            "81.6% 95.7%\n80.9% 95.6%\n81.3% 95.8%",
+            "12M 1x\n84M 7.0x\n92M 7.7x"
+          ],
+          [
+            "82.9% 96.4%\n82.7% 96.2%\n82.7% 96.2%\n82.8% 96.1%\n82.9% 96.2%",
+            "19M 1x\n146M 7.7x\n89M 4.7x\n87M 4.6x\n86M 4.5x"
+          ],
+          [
+            "83.6% 96.7%\n83.5% 96.5%",
+            "30M 1x\n155M 5.2x"
+          ],
+          [
+            "84.0% 96.8%",
+            "43M 1x"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "strategy": "TEXT_TEXT",
+    "tables": [
+      {
+        "bbox": [
+          55.44,
+          47.016577600000005,
+          541.4381129279998,
+          717.2129216
+        ],
+        "row_count": 80,
+        "column_count": 11,
+        "rows": [
+          [
+            "",
+            "EfficientNet:R",
+            "ethinking",
+            "M",
+            "odelScaling",
+            "forConvo",
+            "lutionalNeural",
+            "Netw",
+            "orks",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Ta",
+            "ble2. EfficientNetPerformanceResul",
+            "tsonImag",
+            "e",
+            "Net(Russako",
+            "vskyetal.",
+            ",2015). AllEffi",
+            "cient",
+            "Netmodel",
+            "sare",
+            "scaledfromour"
+          ],
+          [
+            "ba",
+            "selineEfficientNet-B0usingdifferentco",
+            "mpoundcoe",
+            "ffi",
+            "cientφinEq",
+            "uation3.C",
+            "onvNetswithsim",
+            "ilart",
+            "op-1/top-5",
+            "accur",
+            "acyaregrouped"
+          ],
+          [
+            "to",
+            "getherforefficiencycomparison.Ourscal",
+            "edEfficien",
+            "tN",
+            "etmodelscon",
+            "sistentlyr",
+            "educeparameters",
+            "andF",
+            "LOPSby",
+            "anord",
+            "erofmagnitude"
+          ],
+          [
+            "(u",
+            "pto8.4xparameterreductionandupto1",
+            "6xFLOPS",
+            "re",
+            "duction)than",
+            "existingC",
+            "onvNets.",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Model",
+            "Top-1Acc.",
+            "",
+            "Top-5Acc.",
+            "#Params",
+            "Ratio-to-EfficientN",
+            "et",
+            "#FLOPs",
+            "Ratio-",
+            "to-EfficientNet"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B0",
+            "77.1%",
+            "",
+            "93.3%",
+            "5.3M",
+            "1x",
+            "",
+            "0.39B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "ResNet-50(Heetal.,2016)",
+            "76.0%",
+            "",
+            "93.0%",
+            "26M",
+            "4.9x",
+            "",
+            "4.1B",
+            "",
+            "11x"
+          ],
+          [
+            "",
+            "DenseNet-169(Huangetal.,2017)",
+            "76.2%",
+            "",
+            "93.2%",
+            "14M",
+            "2.6x",
+            "",
+            "3.5B",
+            "",
+            "8.9x"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B1",
+            "79.1%",
+            "",
+            "94.4%",
+            "7.8M",
+            "1x",
+            "",
+            "0.70B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "ResNet-152(Heetal.,2016)",
+            "77.8%",
+            "",
+            "93.8%",
+            "60M",
+            "7.6x",
+            "",
+            "11B",
+            "",
+            "16x"
+          ],
+          [
+            "",
+            "DenseNet-264(Huangetal.,2017)",
+            "77.9%",
+            "",
+            "93.9%",
+            "34M",
+            "4.3x",
+            "",
+            "6.0B",
+            "",
+            "8.6x"
+          ],
+          [
+            "",
+            "Inception-v3(Szegedyetal.,2016)",
+            "78.8%",
+            "",
+            "94.4%",
+            "24M",
+            "3.0x",
+            "",
+            "5.7B",
+            "",
+            "8.1x"
+          ],
+          [
+            "",
+            "Xception(Chollet,2017)",
+            "79.0%",
+            "",
+            "94.5%",
+            "23M",
+            "3.0x",
+            "",
+            "8.4B",
+            "",
+            "12x"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B2",
+            "80.1%",
+            "",
+            "94.9%",
+            "9.2M",
+            "1x",
+            "",
+            "1.0B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "Inception-v4(Szegedyetal.,2017)",
+            "80.0%",
+            "",
+            "95.0%",
+            "48M",
+            "5.2x",
+            "",
+            "13B",
+            "",
+            "13x"
+          ],
+          [
+            "",
+            "Inception-resnet-v2(Szegedyetal.,2017)",
+            "80.1%",
+            "",
+            "95.1%",
+            "56M",
+            "6.1x",
+            "",
+            "13B",
+            "",
+            "13x"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B3",
+            "81.6%",
+            "",
+            "95.7%",
+            "12M",
+            "1x",
+            "",
+            "1.8B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "ResNeXt-101(Xieetal.,2017)",
+            "80.9%",
+            "",
+            "95.6%",
+            "84M",
+            "7.0x",
+            "",
+            "32B",
+            "",
+            "18x"
+          ],
+          [
+            "",
+            "PolyNet(Zhangetal.,2017)",
+            "81.3%",
+            "",
+            "95.8%",
+            "92M",
+            "7.7x",
+            "",
+            "35B",
+            "",
+            "19x"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B4",
+            "82.9%",
+            "",
+            "96.4%",
+            "19M",
+            "1x",
+            "",
+            "4.2B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "SENet(Huetal.,2018)",
+            "82.7%",
+            "",
+            "96.2%",
+            "146M",
+            "7.7x",
+            "",
+            "42B",
+            "",
+            "10x"
+          ],
+          [
+            "",
+            "NASNet-A(Zophetal.,2018)",
+            "82.7%",
+            "",
+            "96.2%",
+            "89M",
+            "4.7x",
+            "",
+            "24B",
+            "",
+            "5.7x"
+          ],
+          [
+            "",
+            "AmoebaNet-A(Realetal.,2019)",
+            "82.8%",
+            "",
+            "96.1%",
+            "87M",
+            "4.6x",
+            "",
+            "23B",
+            "",
+            "5.5x"
+          ],
+          [
+            "",
+            "PNASNet(Liuetal.,2018)",
+            "82.9%",
+            "",
+            "96.2%",
+            "86M",
+            "4.5x",
+            "",
+            "23B",
+            "",
+            "6.0x"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B5",
+            "83.6%",
+            "",
+            "96.7%",
+            "30M",
+            "1x",
+            "",
+            "9.9B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "AmoebaNet-C(Cubuketal.,2019)",
+            "83.5%",
+            "",
+            "96.5%",
+            "155M",
+            "5.2x",
+            "",
+            "41B",
+            "",
+            "4.1x"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B6",
+            "84.0%",
+            "",
+            "96.8%",
+            "43M",
+            "1x",
+            "",
+            "19B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B7",
+            "84.3%",
+            "",
+            "97.0%",
+            "66M",
+            "1x",
+            "",
+            "37B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "GPipe(Huangetal.,2018)",
+            "84.3%",
+            "",
+            "97.0%",
+            "557M",
+            "8.4x",
+            "",
+            "-",
+            "",
+            "-"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Weomitensembleandmulti-cropmodels(",
+            "Huetal.,20",
+            "18",
+            "),ormodelspr",
+            "etrainedon",
+            "3.5BInstagramim",
+            "ages(",
+            "Mahajanet",
+            "al.,2",
+            "018)."
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Table3. ScalingUpMobileNets",
+            "andResNe",
+            "t.",
+            "",
+            "84",
+            "",
+            "Efficie",
+            "ntNet-B6",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Model",
+            "FLOPS To",
+            "p-",
+            "1Acc.",
+            "",
+            "B5",
+            "",
+            "",
+            "",
+            "AmoebaNet-C"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Ameoba",
+            "Net-A",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "B4",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "BaselineMobileNetV1(Howardetal.,2017)",
+            "0.6B",
+            "70",
+            ".6%",
+            "82",
+            "",
+            "",
+            "NASNet-A",
+            "",
+            "SENet"
+          ],
+          [
+            "",
+            "ScaleMobileNetV1bywidth(w=2)",
+            "2.2B",
+            "74",
+            ".2%",
+            ")%(\nB3",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "ScaleMobileNetV1byresolution(r=2)",
+            "2.2B",
+            "72",
+            ".7%",
+            "y",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "ca",
+            "",
+            "",
+            "",
+            "ResNeX",
+            "t-101"
+          ],
+          [
+            "",
+            "compoundscale(ddd=1.4,www=1.2,rrr=1.3)",
+            "2.3B",
+            "75",
+            ".6%",
+            "80 ru",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "cc",
+            "Inception",
+            "-ResNet",
+            "-v2",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "A",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "BaselineMobileNetV2(Sandleretal.,2018)",
+            "0.3B",
+            "72",
+            ".0%",
+            "1",
+            "Xception",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "-p",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "ScaleMobileNetV2bydepth(d=4)",
+            "1.2B",
+            "76",
+            ".8%",
+            "78 oT",
+            "ResNet-152",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "ScaleMobileNetV2bywidth(w=2)",
+            "1.1B",
+            "76",
+            ".4%",
+            "ten",
+            "DenseNet-201",
+            "ResNet-1",
+            "52(Xieetal.,2017",
+            "T\n)",
+            "op1Acc.FLOPS\n77.8% 11B"
+          ],
+          [
+            "",
+            "ScaleMobileNetV2byresolution(r=2)",
+            "1.2B",
+            "74",
+            ".8%",
+            "eg B0",
+            "",
+            "Efficient",
+            "Net-B1",
+            "",
+            "79.1% 0.7B"
+          ],
+          [
+            "",
+            "MobileNetV2compoundscale",
+            "1.3B",
+            "77",
+            ".4%",
+            "76 am",
+            "",
+            "ResNeXt-",
+            "101(Xieetal.,20",
+            "17)",
+            "80.9% 32B"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "I",
+            "ResNet-50",
+            "Efficient",
+            "Net-B3",
+            "",
+            "81.6% 1.8B"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "SENet(H",
+            "uetal.,2018)",
+            "",
+            "82.7% 42B"
+          ],
+          [
+            "",
+            "BaselineResNet-50(Heetal.,2016)",
+            "4.1B",
+            "76",
+            ".0%",
+            "",
+            "",
+            "NASNet-",
+            "A(Zophetal.,201",
+            "8)",
+            "80.7% 24B"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Ince",
+            "ption-v2",
+            "Efficient",
+            "Net-B4",
+            "",
+            "82.9% 4.2B"
+          ],
+          [
+            "",
+            "ScaleResNet-50bydepth(d=4)",
+            "16.2B",
+            "78",
+            ".1%",
+            "74\nNASN",
+            "et-A",
+            "AmeobaN\nEfficient",
+            "et-C(Cubuketal.\nNet-B5",
+            ",2019)",
+            "83.5% 41B\n83.6% 9.9B"
+          ],
+          [
+            "",
+            "ScaleResNet-50bywidth(w=2)",
+            "14.7B",
+            "77",
+            ".7%",
+            "R",
+            "esNet-34",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "ScaleResNet-50byresolution(r=2)",
+            "16.4B",
+            "77",
+            ".5%",
+            "0",
+            "5 10 15",
+            "20",
+            "25 30",
+            "35",
+            "40 45"
+          ],
+          [
+            "",
+            "ResNet-50compoundscale",
+            "16.7B",
+            "78",
+            ".8%",
+            "",
+            "F",
+            "LOPS(",
+            "Billions)",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Figure5.",
+            "FLOPSvs. Imag",
+            "eNet",
+            "Accuracy",
+            "–Sim",
+            "ilartoFigure1"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "exceptitc",
+            "omparesFLOPS",
+            "rather",
+            "thanmod",
+            "elsize",
+            "."
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Ta",
+            "ble4. InferenceLatencyComparison–",
+            "Latencyis",
+            "",
+            "measured",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "w",
+            "ithbatchsize1onasinglecoreofIntelX",
+            "eonCPUE",
+            "5-",
+            "2690.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "5.2.Ima",
+            "geNetResultsf",
+            "orEf",
+            "ficientNe",
+            "t",
+            ""
+          ],
+          [
+            "",
+            "Acc.@Latency",
+            "Acc.",
+            "@",
+            "Latency",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Wetrain",
+            "ourEfficientNe",
+            "tmod",
+            "elsonIm",
+            "ageN",
+            "etusingsimi-"
+          ],
+          [
+            "",
+            "ResNet-152 77.8%@0.554s GPipe",
+            "84.3%",
+            "",
+            "@19.0s",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "EfficientNet-B1 78.8%@0.098s EfficientNe",
+            "t-B7 84.4",
+            "%",
+            "@3.1s",
+            "larsettin",
+            "gsas(Tanetal.,",
+            "201",
+            "9): RMSP",
+            "rop",
+            "optimizerwith"
+          ],
+          [
+            "",
+            "Speedup 5.7x Speedu",
+            "p",
+            "6.",
+            "1x",
+            "decay0.9",
+            "andmomentum",
+            "0.9;",
+            "batchnor",
+            "mm",
+            "omentum0.99;"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "strategy": "TEXT_LINES",
+    "tables": [
+      {
+        "bbox": [
+          55.44,
+          57.596000000000004,
+          541.4381129279998,
+          717.83240704
+        ],
+        "row_count": 26,
+        "column_count": 11,
+        "rows": [
+          [
+            "Ta\nba\nto\n(u",
+            "ble2. EfficientNetPerformanceResul\nselineEfficientNet-B0usingdifferentco\ngetherforefficiencycomparison.Ourscal\npto8.4xparameterreductionandupto1",
+            "tsonImag\nmpoundcoe\nedEfficien\n6xFLOPS",
+            "e\nffi\ntN\nre",
+            "Net(Russako\ncientφinEq\netmodelscon\nduction)than",
+            "vskyetal.\nuation3.C\nsistentlyr\nexistingC",
+            ",2015). AllEffi\nonvNetswithsim\neduceparameters\nonvNets.",
+            "cient\nilart\nandF",
+            "Netmodel\nop-1/top-5\nLOPSby",
+            "sare\naccur\nanord",
+            "scaledfromour\nacyaregrouped\nerofmagnitude"
+          ],
+          [
+            "",
+            "Model",
+            "Top-1Acc.",
+            "",
+            "Top-5Acc.",
+            "#Params",
+            "Ratio-to-EfficientN",
+            "et",
+            "#FLOPs",
+            "Ratio-",
+            "to-EfficientNet"
+          ],
+          [
+            "",
+            "EfficientNet-B0\nResNet-50(Heetal.,2016)\nDenseNet-169(Huangetal.,2017)",
+            "77.1%\n76.0%\n76.2%",
+            "",
+            "93.3%\n93.0%\n93.2%",
+            "5.3M\n26M\n14M",
+            "1x\n4.9x\n2.6x",
+            "",
+            "0.39B\n4.1B\n3.5B",
+            "",
+            "1x\n11x\n8.9x"
+          ],
+          [
+            "",
+            "EfficientNet-B1\nResNet-152(Heetal.,2016)\nDenseNet-264(Huangetal.,2017)\nInception-v3(Szegedyetal.,2016)\nXception(Chollet,2017)",
+            "79.1%\n77.8%\n77.9%\n78.8%\n79.0%",
+            "",
+            "94.4%\n93.8%\n93.9%\n94.4%\n94.5%",
+            "7.8M\n60M\n34M\n24M\n23M",
+            "1x\n7.6x\n4.3x\n3.0x\n3.0x",
+            "",
+            "0.70B\n11B\n6.0B\n5.7B\n8.4B",
+            "",
+            "1x\n16x\n8.6x\n8.1x\n12x"
+          ],
+          [
+            "",
+            "EfficientNet-B2\nInception-v4(Szegedyetal.,2017)\nInception-resnet-v2(Szegedyetal.,2017)",
+            "80.1%\n80.0%\n80.1%",
+            "",
+            "94.9%\n95.0%\n95.1%",
+            "9.2M\n48M\n56M",
+            "1x\n5.2x\n6.1x",
+            "",
+            "1.0B\n13B\n13B",
+            "",
+            "1x\n13x\n13x"
+          ],
+          [
+            "",
+            "EfficientNet-B3\nResNeXt-101(Xieetal.,2017)\nPolyNet(Zhangetal.,2017)",
+            "81.6%\n80.9%\n81.3%",
+            "",
+            "95.7%\n95.6%\n95.8%",
+            "12M\n84M\n92M",
+            "1x\n7.0x\n7.7x",
+            "",
+            "1.8B\n32B\n35B",
+            "",
+            "1x\n18x\n19x"
+          ],
+          [
+            "",
+            "EfficientNet-B4\nSENet(Huetal.,2018)\nNASNet-A(Zophetal.,2018)\nAmoebaNet-A(Realetal.,2019)\nPNASNet(Liuetal.,2018)",
+            "82.9%\n82.7%\n82.7%\n82.8%\n82.9%",
+            "",
+            "96.4%\n96.2%\n96.2%\n96.1%\n96.2%",
+            "19M\n146M\n89M\n87M\n86M",
+            "1x\n7.7x\n4.7x\n4.6x\n4.5x",
+            "",
+            "4.2B\n42B\n24B\n23B\n23B",
+            "",
+            "1x\n10x\n5.7x\n5.5x\n6.0x"
+          ],
+          [
+            "",
+            "EfficientNet-B5\nAmoebaNet-C(Cubuketal.,2019)",
+            "83.6%\n83.5%",
+            "",
+            "96.7%\n96.5%",
+            "30M\n155M",
+            "1x\n5.2x",
+            "",
+            "9.9B\n41B",
+            "",
+            "1x\n4.1x"
+          ],
+          [
+            "",
+            "EfficientNet-B6",
+            "84.0%",
+            "",
+            "96.8%",
+            "43M",
+            "1x",
+            "",
+            "19B",
+            "",
+            "1x"
+          ],
+          [
+            "",
+            "EfficientNet-B7\nGPipe(Huangetal.,2018)",
+            "84.3%\n84.3%",
+            "",
+            "97.0%\n97.0%",
+            "66M\n557M",
+            "1x\n8.4x",
+            "",
+            "37B\n-",
+            "",
+            "1x\n-"
+          ],
+          [
+            null,
+            "Weomitensembleandmulti-cropmodels(\nTable3. ScalingUpMobileNets",
+            "Huetal.,20\nandResNe",
+            "18\nt.",
+            null,
+            "etrainedon",
+            "3.5BInstagramim",
+            "ages(",
+            "Mahajanet",
+            "al.,2",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "84\n82\n)%(ycaruccA1-poTtenegamI\nB3\n80\n78\nB0\n76\nInce\n74\nNASN\nR\n0",
+            "B5\nB4\nInception\nXception\nResNet-152\nDenseNet-201\nResNet-50\nption-v2\net-A\nesNet-34",
+            "Efficie\nAmeoba\n-ResNet",
+            "ntNet-B6\nNet-A\nNASNet-A\n-v2",
+            "ResNeX\nT",
+            null
+          ],
+          [
+            null,
+            "Model",
+            "FLOPS To",
+            "p-",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "BaselineMobileNetV1(Howardetal.,2017)",
+            "0.6B",
+            "70",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "ScaleMobileNetV1bywidth(w=2)\nScaleMobileNetV1byresolution(r=2)\ncompoundscale(ddd=1.4,www=1.2,rrr=1.3)",
+            "2.2B\n2.2B\n2.3B",
+            "74\n72\n75",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "BaselineMobileNetV2(Sandleretal.,2018)",
+            "0.3B",
+            "72",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "ScaleMobileNetV2bydepth(d=4)\nScaleMobileNetV2bywidth(w=2)\nScaleMobileNetV2byresolution(r=2)\nMobileNetV2compoundscale",
+            "1.2B\n1.1B\n1.2B\n1.3B",
+            "76\n76\n74\n77",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "ResNet-1\nEfficient",
+            "52(Xieetal.,2017\nNet-B1",
+            ")",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "ResNeXt-\nEfficient",
+            "101(Xieetal.,20\nNet-B3",
+            "17)",
+            null
+          ],
+          [
+            null,
+            "BaselineResNet-50(Heetal.,2016)",
+            "4.1B",
+            "76",
+            null,
+            null,
+            null,
+            "SENet(H\nNASNet-\nEfficient",
+            "uetal.,2018)\nA(Zophetal.,201\nNet-B4",
+            "8)",
+            null
+          ],
+          [
+            null,
+            "ScaleResNet-50bydepth(d=4)\nScaleResNet-50bywidth(w=2)\nScaleResNet-50byresolution(r=2)\nResNet-50compoundscale",
+            "16.2B\n14.7B\n16.4B\n16.7B",
+            "78\n77\n77\n78",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "AmeobaN\nEfficient",
+            "et-C(Cubuketal.\nNet-B5",
+            ",2019)",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "5 10 15\nF",
+            "20\nLOPS(",
+            "25 30\nBillions)",
+            "35",
+            null
+          ],
+          [
+            null,
+            "ble4. InferenceLatencyComparison–\nithbatchsize1onasinglecoreofIntelX",
+            "Latencyis\neonCPUE",
+            "5-",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "Acc.@Latency",
+            "Acc.",
+            "@",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "ResNet-152 77.8%@0.554s GPipe\nEfficientNet-B1 78.8%@0.098s EfficientNe\nSpeedup 5.7x Speedu",
+            "84.3%\nt-B7 84.4\np",
+            "%\n6.",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "EfficientNet_2019.pdf",
+    "page_number": 6,
+    "strategy": "PYMUPDF_NATIVE",
+    "tables": [
+      {
+        "bbox": [
+          58.143513997395836,
+          126.52525329589844,
+          539.3741455078125,
+          413.82749938964844
+        ],
+        "row_count": 9,
+        "column_count": 4,
+        "rows": [
+          [
+            "Model Top-1 Acc. Top-5 Acc. #Params Ratio-to-EfficientNet #FLOPs Ratio-to-EfficientNet",
+            null,
+            null,
+            null
+          ],
+          [
+            "EfficientNet-B0\nResNet-50 (He et al., 2016)\nDenseNet-169 (Huang et al., 2017)",
+            "77.1% 93.3%\n76.0% 93.0%\n76.2% 93.2%",
+            "5.3M 1x\n26M 4.9x\n14M 2.6x",
+            "0.39B 1x\n4.1B 11x\n3.5B 8.9x"
+          ],
+          [
+            "EfficientNet-B1\nResNet-152 (He et al., 2016)\nDenseNet-264 (Huang et al., 2017)\nInception-v3 (Szegedy et al., 2016)\nXception (Chollet, 2017)",
+            "79.1% 94.4%\n77.8% 93.8%\n77.9% 93.9%\n78.8% 94.4%\n79.0% 94.5%",
+            "7.8M 1x\n60M 7.6x\n34M 4.3x\n24M 3.0x\n23M 3.0x",
+            "0.70B 1x\n11B 16x\n6.0B 8.6x\n5.7B 8.1x\n8.4B 12x"
+          ],
+          [
+            "EfficientNet-B2\nInception-v4 (Szegedy et al., 2017)\nInception-resnet-v2 (Szegedy et al., 2017)",
+            "80.1% 94.9%\n80.0% 95.0%\n80.1% 95.1%",
+            "9.2M 1x\n48M 5.2x\n56M 6.1x",
+            "1.0B 1x\n13B 13x\n13B 13x"
+          ],
+          [
+            "EfficientNet-B3\nResNeXt-101 (Xie et al., 2017)\nPolyNet (Zhang et al., 2017)",
+            "81.6% 95.7%\n80.9% 95.6%\n81.3% 95.8%",
+            "12M 1x\n84M 7.0x\n92M 7.7x",
+            "1.8B 1x\n32B 18x\n35B 19x"
+          ],
+          [
+            "EfficientNet-B4\nSENet (Hu et al., 2018)\nNASNet-A (Zoph et al., 2018)\nAmoebaNet-A (Real et al., 2019)\nPNASNet (Liu et al., 2018)",
+            "82.9% 96.4%\n82.7% 96.2%\n82.7% 96.2%\n82.8% 96.1%\n82.9% 96.2%",
+            "19M 1x\n146M 7.7x\n89M 4.7x\n87M 4.6x\n86M 4.5x",
+            "4.2B 1x\n42B 10x\n24B 5.7x\n23B 5.5x\n23B 6.0x"
+          ],
+          [
+            "EfficientNet-B5\nAmoebaNet-C (Cubuk et al., 2019)",
+            "83.6% 96.7%\n83.5% 96.5%",
+            "30M 1x\n155M 5.2x",
+            "9.9B 1x\n41B 4.1x"
+          ],
+          [
+            "EfficientNet-B6",
+            "84.0% 96.8%",
+            "43M 1x",
+            "19B 1x"
+          ],
+          [
+            "EfficientNet-B7\nGPipe (Huang et al., 2018)",
+            "84.3% 97.0%\n84.3% 97.0%",
+            "66M 1x\n557M 8.4x",
+            "37B 1x\n- -"
+          ]
+        ]
+      },
+      {
+        "bbox": [
+          58.143513997395836,
+          458.2203565325056,
+          285.1737365722656,
+          626.3557586669922
+        ],
+        "row_count": 7,
+        "column_count": 2,
+        "rows": [
+          [
+            "Model",
+            "FLOPS Top-1 Acc."
+          ],
+          [
+            "Baseline MobileNetV1 (Howard et al., 2017) 0.6B 70.6%",
+            null
+          ],
+          [
+            "Scale MobileNetV1 by width (w=2)\nScale MobileNetV1 by resolution (r=2)\ncompound scale (d=1.4, w=1.2, r=1.3)",
+            "2.2B 74.2%\n2.2B 72.7%\n2.3B 75.6%"
+          ],
+          [
+            "Baseline MobileNetV2 (Sandler et al., 2018)",
+            "0.3B 72.0%"
+          ],
+          [
+            "Scale MobileNetV2 by depth (d=4)\nScale MobileNetV2 by width (w=2)\nScale MobileNetV2 by resolution (r=2)\nMobileNetV2 compound scale",
+            "1.2B 76.8%\n1.1B 76.4%\n1.2B 74.8%\n1.3B 77.4%"
+          ],
+          [
+            "Baseline ResNet-50 (He et al., 2016) 4.1B 76.0%",
+            null
+          ],
+          [
+            "Scale ResNet-50 by depth (d=4)\nScale ResNet-50 by width (w=2)\nScale ResNet-50 by resolution (r=2)\nResNet-50 compound scale",
+            "16.2B 78.1%\n14.7B 77.7%\n16.4B 77.5%\n16.7B 78.8%"
+          ]
+        ]
+      },
+      {
+        "bbox": [
+          58.143513997395836,
+          673.6504669189453,
+          285.1737365722656,
+          718.1088714599609
+        ],
+        "row_count": 2,
+        "column_count": 2,
+        "rows": [
+          [
+            "Acc. @ Latency",
+            "Acc. @ Latency"
+          ],
+          [
+            "ResNet-152 77.8% @ 0.554s\nEfficientNet-B1 78.8% @ 0.098s\nSpeedup 5.7x",
+            "GPipe 84.3% @ 19.0s\nEfficientNet-B7 84.4% @ 3.1s\nSpeedup 6.1x"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "DenseNet_2016.pdf",
+    "page_number": 4,
+    "strategy": "DEFAULT",
+    "tables": [
+      {
+        "bbox": [
+          147.81527585,
+          72.15756666000004,
+          427.24452518,
+          272.96438973
+        ],
+        "row_count": 15,
+        "column_count": 4,
+        "rows": [
+          [
+            "OutputSize",
+            "DenseNet-121",
+            "DenseNet-169",
+            "DenseNet-201"
+          ],
+          [
+            "112×112",
+            null,
+            null,
+            null
+          ],
+          [
+            "56×56",
+            null,
+            null,
+            null
+          ],
+          [
+            "56×56",
+            "(cid:20) 1×1conv (cid:21)\n×6\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×6\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×6\n3×3conv"
+          ],
+          [
+            "56×56",
+            null,
+            null,
+            null
+          ],
+          [
+            "28×28",
+            null,
+            null,
+            null
+          ],
+          [
+            "28×28",
+            "(cid:20) 1×1conv (cid:21)\n×12\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×12\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×12\n3×3conv"
+          ],
+          [
+            "28×28",
+            null,
+            null,
+            null
+          ],
+          [
+            "14×14",
+            null,
+            null,
+            null
+          ],
+          [
+            "14×14",
+            "(cid:20) 1×1conv (cid:21)\n×24\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×32\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×48\n3×3conv"
+          ],
+          [
+            "14×14",
+            null,
+            null,
+            null
+          ],
+          [
+            "7×7",
+            null,
+            null,
+            null
+          ],
+          [
+            "7×7",
+            "(cid:20) 1×1conv (cid:21)\n×16\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×32\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×32\n3×3conv"
+          ],
+          [
+            "1×1",
+            null,
+            null,
+            null
+          ],
+          [
+            "",
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "DenseNet_2016.pdf",
+    "page_number": 4,
+    "strategy": "LINES_STRICT",
+    "tables": [
+      {
+        "bbox": [
+          147.81527585,
+          72.15756666000004,
+          427.24452518,
+          272.96438973
+        ],
+        "row_count": 15,
+        "column_count": 4,
+        "rows": [
+          [
+            "OutputSize",
+            "DenseNet-121",
+            "DenseNet-169",
+            "DenseNet-201"
+          ],
+          [
+            "112×112",
+            null,
+            null,
+            null
+          ],
+          [
+            "56×56",
+            null,
+            null,
+            null
+          ],
+          [
+            "56×56",
+            "(cid:20) 1×1conv (cid:21)\n×6\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×6\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×6\n3×3conv"
+          ],
+          [
+            "56×56",
+            null,
+            null,
+            null
+          ],
+          [
+            "28×28",
+            null,
+            null,
+            null
+          ],
+          [
+            "28×28",
+            "(cid:20) 1×1conv (cid:21)\n×12\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×12\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×12\n3×3conv"
+          ],
+          [
+            "28×28",
+            null,
+            null,
+            null
+          ],
+          [
+            "14×14",
+            null,
+            null,
+            null
+          ],
+          [
+            "14×14",
+            "(cid:20) 1×1conv (cid:21)\n×24\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×32\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×48\n3×3conv"
+          ],
+          [
+            "14×14",
+            null,
+            null,
+            null
+          ],
+          [
+            "7×7",
+            null,
+            null,
+            null
+          ],
+          [
+            "7×7",
+            "(cid:20) 1×1conv (cid:21)\n×16\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×32\n3×3conv",
+            "(cid:20) 1×1conv (cid:21)\n×32\n3×3conv"
+          ],
+          [
+            "1×1",
+            null,
+            null,
+            null
+          ],
+          [
+            "",
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "DenseNet_2016.pdf",
+    "page_number": 4,
+    "strategy": "TEXT_TEXT",
+    "tables": [
+      {
+        "bbox": [
+          50.111999999999966,
+          93.31620771873014,
+          545.1169604000002,
+          720.6789216
+        ],
+        "row_count": 57,
+        "column_count": 20,
+        "rows": [
+          [
+            "Po",
+            "oling",
+            "56×56",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "3×",
+            "3",
+            "maxpo",
+            "ol,",
+            "stride2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Dens",
+            "eBlock",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1c",
+            "onv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            ""
+          ],
+          [
+            "",
+            "(1)",
+            "56×56",
+            "",
+            "3×3conv",
+            "",
+            "×6",
+            "",
+            "3×3c",
+            "onv",
+            "",
+            "×6",
+            "",
+            "3×3conv",
+            "",
+            "×6",
+            "",
+            "3×3conv",
+            "",
+            "×6"
+          ],
+          [
+            "Transit",
+            "ionLayer",
+            "56×56",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1×1c",
+            "on",
+            "v",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "(1)",
+            "28×28",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "2",
+            "×2",
+            "a",
+            "veragep",
+            "oo",
+            "l,stride2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Dens",
+            "eBlock",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1c",
+            "onv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            ""
+          ],
+          [
+            "",
+            "(2)",
+            "28×28",
+            "",
+            "3×3conv",
+            "",
+            "×12",
+            "",
+            "3×3c",
+            "onv",
+            "",
+            "×12",
+            "",
+            "3×3conv",
+            "",
+            "×12",
+            "",
+            "3×3conv",
+            "",
+            "×12"
+          ],
+          [
+            "Transit",
+            "ionLayer",
+            "28×28",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1×1c",
+            "on",
+            "v",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "(2)",
+            "14×14",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "2",
+            "×2",
+            "a",
+            "veragep",
+            "oo",
+            "l,stride2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Dens",
+            "eBlock",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1c",
+            "onv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            ""
+          ],
+          [
+            "",
+            "(3)",
+            "14×14",
+            "",
+            "3×3conv",
+            "",
+            "×24",
+            "",
+            "3×3c",
+            "onv",
+            "",
+            "×32",
+            "",
+            "3×3conv",
+            "",
+            "×48",
+            "",
+            "3×3conv",
+            "",
+            "×64"
+          ],
+          [
+            "Transit",
+            "ionLayer",
+            "14×14",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1×1c",
+            "on",
+            "v",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "(3)",
+            "7×7",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "2",
+            "×2",
+            "a",
+            "veragep",
+            "oo",
+            "l,stride2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Dens",
+            "eBlock",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1c",
+            "onv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            "",
+            "(cid:20)",
+            "1×1conv",
+            "(cid:21)",
+            ""
+          ],
+          [
+            "",
+            "(4)",
+            "7×7",
+            "",
+            "3×3conv",
+            "",
+            "×16",
+            "",
+            "3×3c",
+            "onv",
+            "",
+            "×32",
+            "",
+            "3×3conv",
+            "",
+            "×32",
+            "",
+            "3×3conv",
+            "",
+            "×48"
+          ],
+          [
+            "Class",
+            "ification",
+            "1×1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "7×",
+            "7",
+            "globala",
+            "ver",
+            "agepool",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "L",
+            "ayer",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "100",
+            "0D",
+            "fu",
+            "lly-conn",
+            "ec",
+            "ted,softmax",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Table1: DenseN",
+            "etarchitectu",
+            "resforImag",
+            "e",
+            "Net. Theg",
+            "ro",
+            "wthrat",
+            "ef",
+            "orallt",
+            "hen",
+            "e",
+            "tworks",
+            "is",
+            "k =32. N",
+            "o",
+            "tethat",
+            "ea",
+            "ch“conv”",
+            "la",
+            "yershowninthe"
+          ],
+          [
+            "tablecorresponds",
+            "thesequenc",
+            "eBN-ReLU",
+            "-C",
+            "onv.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "obtainstate-of-",
+            "the-artresul",
+            "tsonthed",
+            "at",
+            "asetsthat",
+            "",
+            "wetest",
+            "ed",
+            "",
+            "Im",
+            "pl",
+            "ement",
+            "at",
+            "ion Deta",
+            "il",
+            "s. O",
+            "n",
+            "all datas",
+            "et",
+            "s except Ima-"
+          ],
+          [
+            "on. One explan",
+            "ation for t",
+            "his is that",
+            "ea",
+            "ch layer",
+            "ha",
+            "s acce",
+            "ss",
+            "",
+            "geN",
+            "e",
+            "t, the",
+            "D",
+            "enseNet",
+            "u",
+            "sed in",
+            "o",
+            "ur experi",
+            "m",
+            "ents has three"
+          ],
+          [
+            "toallthepreced",
+            "ingfeature-",
+            "mapsinit",
+            "sb",
+            "lockand,",
+            "t",
+            "herefo",
+            "re",
+            ",",
+            "den",
+            "s",
+            "eblock",
+            "s",
+            "thateach",
+            "h",
+            "asan",
+            "eq",
+            "ualnumb",
+            "er",
+            "oflayers. Be-"
+          ],
+          [
+            "tothenetwork’",
+            "s“collective",
+            "knowledg",
+            "e",
+            "”. Oneca",
+            "n",
+            "viewt",
+            "he",
+            "",
+            "fore",
+            "",
+            "enterin",
+            "g",
+            "thefirstd",
+            "en",
+            "seblo",
+            "ck",
+            ",aconvol",
+            "u",
+            "tionwith16(or"
+          ],
+          [
+            "feature-mapsas",
+            "theglobal",
+            "stateofth",
+            "e",
+            "network.",
+            "E",
+            "achlay",
+            "er",
+            "",
+            "twi",
+            "ce",
+            "theg",
+            "ro",
+            "wthratef",
+            "or",
+            "Dens",
+            "eN",
+            "et-BC)o",
+            "ut",
+            "putchannelsis"
+          ],
+          [
+            "adds k feature-",
+            "maps of its",
+            "own to th",
+            "is",
+            "state. T",
+            "h",
+            "e grow",
+            "th",
+            "",
+            "perf",
+            "o",
+            "rmed",
+            "on",
+            "the inpu",
+            "t",
+            "image",
+            "s.",
+            "For con",
+            "v",
+            "olutional layers"
+          ],
+          [
+            "rate regulates h",
+            "ow much n",
+            "ew inform",
+            "at",
+            "ion each",
+            "la",
+            "yer co",
+            "n-",
+            "",
+            "wit",
+            "h",
+            "kernel",
+            "si",
+            "ze3×3,e",
+            "a",
+            "chside",
+            "o",
+            "ftheinpu",
+            "ts",
+            "iszero-padded"
+          ],
+          [
+            "tributes to the g",
+            "lobal state.",
+            "The glob",
+            "al",
+            "state, on",
+            "ce",
+            "writte",
+            "n",
+            ",",
+            "by",
+            "on",
+            "epixe",
+            "lt",
+            "okeepthe",
+            "f",
+            "eature",
+            "-m",
+            "apsizefi",
+            "x",
+            "ed.Weuse1×1"
+          ],
+          [
+            "can be accessed",
+            "from ever",
+            "ywhere wi",
+            "th",
+            "in the net",
+            "w",
+            "ork an",
+            "d",
+            ",",
+            "con",
+            "v",
+            "olution",
+            "f",
+            "ollowedb",
+            "y",
+            "2×2",
+            "av",
+            "eragepoo",
+            "li",
+            "ngastransition"
+          ],
+          [
+            "unlikeintraditi",
+            "onalnetwor",
+            "karchitec",
+            "tu",
+            "res,there",
+            "is",
+            "none",
+            "ed",
+            "",
+            "laye",
+            "r",
+            "sbetw",
+            "ee",
+            "ntwocon",
+            "t",
+            "iguous",
+            "d",
+            "ensebloc",
+            "k",
+            "s. Attheendof"
+          ],
+          [
+            "toreplicateitfr",
+            "omlayerto",
+            "layer.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "the",
+            "la",
+            "stden",
+            "se",
+            "block,a",
+            "gl",
+            "obala",
+            "ve",
+            "ragepool",
+            "in",
+            "gisperformed"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "and",
+            "t",
+            "hen a",
+            "so",
+            "ftmax cla",
+            "s",
+            "sifier i",
+            "s a",
+            "ttached.",
+            "T",
+            "he feature-map"
+          ],
+          [
+            "Bottleneck lay",
+            "ers. Altho",
+            "ugh each",
+            "la",
+            "yer only p",
+            "r",
+            "oduces",
+            "k",
+            "",
+            "size",
+            "s",
+            "in the",
+            "t",
+            "hree dens",
+            "e",
+            "block",
+            "s",
+            "are 32×",
+            "3",
+            "2, 16×16, and"
+          ],
+          [
+            "output feature-",
+            "maps, it typ",
+            "ically has",
+            "m",
+            "any more",
+            "i",
+            "nputs.",
+            "I",
+            "t",
+            "8×",
+            "8,",
+            "respe",
+            "cti",
+            "vely. We",
+            "e",
+            "xperim",
+            "en",
+            "twiththe",
+            "",
+            "basicDenseNet"
+          ],
+          [
+            "hasbeennoted",
+            "in[37,11]t",
+            "hata1×1",
+            "co",
+            "nvolution",
+            "c",
+            "anbei",
+            "n-",
+            "",
+            "stru",
+            "c",
+            "ture w",
+            "it",
+            "h configu",
+            "ra",
+            "tions",
+            "{",
+            "L = 40,k",
+            "",
+            "= 12}, {L ="
+          ],
+          [
+            "troduced as bot",
+            "tleneck lay",
+            "er before e",
+            "a",
+            "ch 3×3 c",
+            "on",
+            "voluti",
+            "on",
+            "",
+            "100",
+            ",",
+            "k = 1",
+            "2",
+            "} and {L",
+            "",
+            "= 100",
+            ",k",
+            "= 24}.",
+            "",
+            "For DenseNet-"
+          ],
+          [
+            "to reduce the n",
+            "umber of i",
+            "nput featu",
+            "re",
+            "-maps, a",
+            "nd",
+            "thus",
+            "to",
+            "",
+            "BC",
+            ",",
+            "the net",
+            "w",
+            "orks with",
+            "c",
+            "onfigu",
+            "ra",
+            "tions {L",
+            "=",
+            "100,k =12},"
+          ],
+          [
+            "improve compu",
+            "tational effi",
+            "ciency. W",
+            "e",
+            "find this",
+            "d",
+            "esign",
+            "es-",
+            "",
+            "{L",
+            "=",
+            "250,k",
+            "=",
+            "24}and",
+            "{",
+            "L=19",
+            "0,",
+            "k=40}a",
+            "re",
+            "evaluated."
+          ],
+          [
+            "peciallyeffectiv",
+            "eforDense",
+            "Netandw",
+            "e",
+            "refertoou",
+            "r",
+            "netwo",
+            "rk",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "withsuchabott",
+            "lenecklayer",
+            ",i.e.,toth",
+            "e",
+            "BN-ReLU",
+            "-",
+            "Conv(1",
+            "×",
+            "",
+            "I",
+            "n",
+            "ourex",
+            "p",
+            "erimentso",
+            "n",
+            "Imag",
+            "eN",
+            "et,weuse",
+            "",
+            "aDenseNet-BC"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "stru",
+            "c",
+            "ture w",
+            "it",
+            "h 4 dense",
+            "",
+            "blocks",
+            "o",
+            "n 224×2",
+            "24",
+            "input images."
+          ],
+          [
+            "1)-BN-ReLU-C",
+            "onv(3×3)v",
+            "ersionof",
+            "H\n(cid:96)",
+            ",asDens",
+            "e",
+            "Net-B.",
+            "In",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "our experiment",
+            "s, we let ea",
+            "ch 1×1 co",
+            "nv",
+            "olution p",
+            "ro",
+            "duce",
+            "4k",
+            "",
+            "The",
+            "i",
+            "nitial",
+            "co",
+            "nvolution",
+            "l",
+            "ayerc",
+            "om",
+            "prises2k",
+            "",
+            "convolutionsof"
+          ],
+          [
+            "feature-maps.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "size",
+            "",
+            "7×7 w",
+            "it",
+            "h stride 2",
+            ";",
+            "the nu",
+            "m",
+            "ber of fe",
+            "at",
+            "ure-maps in all"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "oth",
+            "er",
+            "layers",
+            "a",
+            "lsofollow",
+            "",
+            "froms",
+            "et",
+            "tingk. T",
+            "he",
+            "exactnetwork"
+          ],
+          [
+            "Compression.",
+            "To furthe",
+            "r improve",
+            "m",
+            "odel co",
+            "m",
+            "pactne",
+            "ss",
+            ",",
+            "con",
+            "fi",
+            "gurati",
+            "on",
+            "sweused",
+            "o",
+            "nIma",
+            "ge",
+            "Netares",
+            "ho",
+            "wninTable1."
+          ],
+          [
+            "we can reduce",
+            "the numbe",
+            "r of featu",
+            "re",
+            "-maps at",
+            "t",
+            "ransiti",
+            "on",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "layers. If a de",
+            "nse block c",
+            "ontains m",
+            "f",
+            "eature-ma",
+            "p",
+            "s, we",
+            "let",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "thefollowingtr",
+            "ansitionlay",
+            "ergenerate",
+            "(cid:98)",
+            "θm(cid:99)outp",
+            "u",
+            "tfeatu",
+            "re-",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "maps,where0",
+            "<θ ≤1isre",
+            "ferredtoa",
+            "st",
+            "hecompr",
+            "es",
+            "sionfa",
+            "c-",
+            "",
+            "4.",
+            "E",
+            "xperi",
+            "m",
+            "ents",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "tor. Whenθ=1",
+            ",thenumb",
+            "eroffeatu",
+            "re",
+            "-mapsacr",
+            "o",
+            "sstran",
+            "si-",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "tionlayersrema",
+            "insunchan",
+            "ged. Were",
+            "fe",
+            "rtheDens",
+            "e",
+            "Netw",
+            "ith",
+            "",
+            "",
+            "W",
+            "eempi",
+            "ri",
+            "callydem",
+            "o",
+            "nstrate",
+            "D",
+            "enseNet’s",
+            "e",
+            "ffectivenesson"
+          ],
+          [
+            "θ<1asDenseN",
+            "et-C,andw",
+            "esetθ =",
+            "0.",
+            "5inoure",
+            "xp",
+            "erime",
+            "nt",
+            ".",
+            "sev",
+            "er",
+            "alben",
+            "ch",
+            "markdat",
+            "as",
+            "etsan",
+            "d",
+            "compare",
+            "w",
+            "ithstate-of-the-"
+          ],
+          [
+            "When both the",
+            "bottleneck",
+            "and transit",
+            "io",
+            "n layersw",
+            "i",
+            "th θ<",
+            "1",
+            "",
+            "art",
+            "ar",
+            "chitec",
+            "tu",
+            "res,espec",
+            "ia",
+            "llywit",
+            "h",
+            "ResNeta",
+            "nd",
+            "itsvariants."
+          ],
+          [
+            "areused,weref",
+            "ertoourm",
+            "odelasDe",
+            "ns",
+            "eNet-BC.",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "DenseNet_2016.pdf",
+    "page_number": 4,
+    "strategy": "TEXT_LINES",
+    "tables": [
+      {
+        "bbox": [
+          112.31252654,
+          93.55983803999993,
+          484.32330406999995,
+          272.96438973
+        ],
+        "row_count": 13,
+        "column_count": 18,
+        "rows": [
+          [
+            "oling",
+            "56×56",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "3×",
+            "3",
+            "maxpo",
+            "ol,",
+            "stride2",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "eBlock\n(1)",
+            "56×56",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)",
+            "×6",
+            "(cid:20)",
+            "1×1c\n3×3c",
+            "onv\nonv",
+            "(cid:21)",
+            "×6",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)",
+            "×6",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)"
+          ],
+          [
+            "ionLayer\n(1)",
+            "56×56",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1×1c",
+            "on",
+            "v",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            "28×28",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "2",
+            "×2",
+            "a",
+            "veragep",
+            "oo",
+            "l,stride2",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "eBlock\n(2)",
+            "28×28",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)",
+            "×12",
+            "(cid:20)",
+            "1×1c\n3×3c",
+            "onv\nonv",
+            "(cid:21)",
+            "×12",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)",
+            "×12",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)"
+          ],
+          [
+            "ionLayer\n(2)",
+            "28×28",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1×1c",
+            "on",
+            "v",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            "14×14",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "2",
+            "×2",
+            "a",
+            "veragep",
+            "oo",
+            "l,stride2",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "eBlock\n(3)",
+            "14×14",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)",
+            "×24",
+            "(cid:20)",
+            "1×1c\n3×3c",
+            "onv\nonv",
+            "(cid:21)",
+            "×32",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)",
+            "×48",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)"
+          ],
+          [
+            "ionLayer\n(3)",
+            "14×14",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1×1c",
+            "on",
+            "v",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            "7×7",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "2",
+            "×2",
+            "a",
+            "veragep",
+            "oo",
+            "l,stride2",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "eBlock\n(4)",
+            "7×7",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)",
+            "×16",
+            "(cid:20)",
+            "1×1c\n3×3c",
+            "onv\nonv",
+            "(cid:21)",
+            "×32",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)",
+            "×32",
+            "(cid:20)",
+            "1×1conv\n3×3conv",
+            "(cid:21)"
+          ],
+          [
+            "ification\nayer",
+            "1×1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "7×",
+            "7",
+            "globala",
+            "ver",
+            "agepool",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "100",
+            "0D",
+            "fu",
+            "lly-conn",
+            "ec",
+            "ted,softmax",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "DenseNet_2016.pdf",
+    "page_number": 4,
+    "strategy": "PYMUPDF_NATIVE",
+    "tables": [
+      {
+        "bbox": [
+          85.98500061035156,
+          72.15758514404297,
+          504.78173828125,
+          272.9643859863281
+        ],
+        "row_count": 15,
+        "column_count": 6,
+        "rows": [
+          [
+            "Layers",
+            "Output Size",
+            "DenseNet-121",
+            "DenseNet-169",
+            "DenseNet-201",
+            "DenseNet-264"
+          ],
+          [
+            "Convolution",
+            "112 × 112",
+            "7 × 7 conv, stride 2",
+            null,
+            null,
+            null
+          ],
+          [
+            "Pooling",
+            "56 × 56",
+            "3 × 3 max pool, stride 2",
+            null,
+            null,
+            null
+          ],
+          [
+            "Dense Block\n(1)",
+            "56 × 56",
+            "\u0014 \u0015\n1 × 1 conv\n× 6\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 6\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 6\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 6\n3 × 3 conv"
+          ],
+          [
+            "Transition Layer\n(1)",
+            "56 × 56",
+            "1 × 1 conv",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "28 × 28",
+            "2 × 2 average pool, stride 2",
+            null,
+            null,
+            null
+          ],
+          [
+            "Dense Block\n(2)",
+            "28 × 28",
+            "\u0014 \u0015\n1 × 1 conv\n× 12\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 12\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 12\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 12\n3 × 3 conv"
+          ],
+          [
+            "Transition Layer\n(2)",
+            "28 × 28",
+            "1 × 1 conv",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "14 × 14",
+            "2 × 2 average pool, stride 2",
+            null,
+            null,
+            null
+          ],
+          [
+            "Dense Block\n(3)",
+            "14 × 14",
+            "\u0014 \u0015\n1 × 1 conv\n× 24\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 32\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 48\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 64\n3 × 3 conv"
+          ],
+          [
+            "Transition Layer\n(3)",
+            "14 × 14",
+            "1 × 1 conv",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "7 × 7",
+            "2 × 2 average pool, stride 2",
+            null,
+            null,
+            null
+          ],
+          [
+            "Dense Block\n(4)",
+            "7 × 7",
+            "\u0014 \u0015\n1 × 1 conv\n× 16\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 32\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 32\n3 × 3 conv",
+            "\u0014 \u0015\n1 × 1 conv\n× 48\n3 × 3 conv"
+          ],
+          [
+            "Classification\nLayer",
+            "1 × 1",
+            "7 × 7 global average pool",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "",
+            "1000D fully-connected, softmax",
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "ResNet_2015.pdf",
+    "page_number": 7,
+    "strategy": "DEFAULT",
+    "tables": [
+      {
+        "bbox": [
+          387.62033505,
+          121.84706515000005,
+          472.26375534999994,
+          242.62792155
+        ],
+        "row_count": 3,
+        "column_count": 2,
+        "rows": [
+          [
+            "#layers",
+            "#params"
+          ],
+          [
+            "19\n19\n32",
+            "2.5M\n2.3M\n1.25M"
+          ],
+          [
+            "20\n32\n44\n56\n110\n1202",
+            "0.27M\n0.46M\n0.66M\n0.85M\n1.7M\n19.4M"
+          ]
+        ]
+      },
+      {
+        "bbox": [
+          147.123,
+          632.7909999999999,
+          230.001,
+          669.753
+        ],
+        "row_count": 2,
+        "column_count": 2,
+        "rows": [
+          [
+            "32×32",
+            "16×16"
+          ],
+          [
+            "1+2n\n16",
+            "2n\n32"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "ResNet_2015.pdf",
+    "page_number": 7,
+    "strategy": "LINES_STRICT",
+    "tables": [
+      {
+        "bbox": [
+          387.62033505,
+          121.84706515000005,
+          472.26375534999994,
+          242.62792155
+        ],
+        "row_count": 3,
+        "column_count": 2,
+        "rows": [
+          [
+            "#layers",
+            "#params"
+          ],
+          [
+            "19\n19\n32",
+            "2.5M\n2.3M\n1.25M"
+          ],
+          [
+            "20\n32\n44\n56\n110\n1202",
+            "0.27M\n0.46M\n0.66M\n0.85M\n1.7M\n19.4M"
+          ]
+        ]
+      },
+      {
+        "bbox": [
+          147.123,
+          632.7909999999999,
+          230.001,
+          669.753
+        ],
+        "row_count": 2,
+        "column_count": 2,
+        "rows": [
+          [
+            "32×32",
+            "16×16"
+          ],
+          [
+            "1+2n\n16",
+            "2n\n32"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "ResNet_2015.pdf",
+    "page_number": 7,
+    "strategy": "TEXT_TEXT",
+    "tables": [
+      {
+        "bbox": [
+          50.11199999999991,
+          74.15232159999994,
+          545.1150964000004,
+          712.9367316
+        ],
+        "row_count": 63,
+        "column_count": 4,
+        "rows": [
+          [
+            "34-layernetwiththis3-layerbottleneckblock,resultingin",
+            "metho",
+            "d",
+            "error(%)"
+          ],
+          [
+            "a50-layerResNet(Table1).WeuseoptionBforincreasing",
+            "Maxout[",
+            "10]",
+            "9.38"
+          ],
+          [
+            "dimensions. Thismodelhas3.8billionFLOPs.",
+            "NIN[2",
+            "5]",
+            "8.81"
+          ],
+          [
+            "101-layer and 152-layer ResNets: We construct 101-",
+            "DSN[2",
+            "4]",
+            "8.22"
+          ],
+          [
+            "layer and 152-layer ResNets by using more 3-layer blocks",
+            "#l",
+            "ayers #params",
+            ""
+          ],
+          [
+            "(Table 1). Remarkably, although the depth is significantly",
+            "FitNet[35]",
+            "19 2.5M",
+            "8.39"
+          ],
+          [
+            "increased, the 152-layer ResNet (11.3 billion FLOPs) still",
+            "Highway[42,43]",
+            "19 2.3M",
+            "7.54(7.72±0.16)"
+          ],
+          [
+            "has lower complexity than VGG-16/19 nets (15.3/19.6 bil-",
+            "Highway[42,43]",
+            "32 1.25M",
+            "8.80"
+          ],
+          [
+            "lionFLOPs).",
+            "ResNet",
+            "20 0.27M",
+            "8.75"
+          ],
+          [
+            "The 50/101/152-layer ResNets are more accurate than",
+            "ResNet",
+            "32 0.46M",
+            "7.51"
+          ],
+          [
+            "the34-layeronesbyconsiderablemargins(Table3and4).",
+            "ResNet",
+            "44 0.66M",
+            "7.17"
+          ],
+          [
+            "We do not observe the degradation problem and thus en-",
+            "ResNet",
+            "56 0.85M",
+            "6.97"
+          ],
+          [
+            "joysignificantaccuracygainsfromconsiderablyincreased",
+            "ResNet 1",
+            "10 1.7M",
+            "6.43(6.61±0.16)"
+          ],
+          [
+            "depth.Thebenefitsofdeptharewitnessedforallevaluation",
+            "ResNet 1",
+            "202 19.4M",
+            "7.93"
+          ],
+          [
+            "metrics(Table3and4).",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "Table6.Classificationerr",
+            "orontheCIFAR-10",
+            "testset. Allmeth-"
+          ],
+          [
+            "Comparisons with State-of-the-art Methods. In Table 4",
+            "odsarewithdataaugment",
+            "ation.ForResNet-11",
+            "0,werunit5times"
+          ],
+          [
+            "we compare with the previous best single-model results.",
+            "andshow“best(mean±st",
+            "d)”asin[43].",
+            ""
+          ],
+          [
+            "Ourbaseline34-layerResNetshaveachievedverycompet-",
+            "",
+            "",
+            ""
+          ],
+          [
+            "itive accuracy. Our 152-layer ResNet has a single-model",
+            "",
+            "",
+            ""
+          ],
+          [
+            "top-5 validation error of 4.49%. This single-model result",
+            "soourresidualmodels",
+            "haveexactlythesa",
+            "medepth,width,"
+          ],
+          [
+            "outperforms all previous ensemble results (Table 5). We",
+            "andnumberofparamet",
+            "ersastheplaincou",
+            "nterparts."
+          ],
+          [
+            "combinesixmodelsofdifferentdepthtoformanensemble",
+            "Weuseaweightdec",
+            "ayof0.0001andm",
+            "omentumof0.9,"
+          ],
+          [
+            "(only with two 152-layer ones at the time of submitting).",
+            "andadopttheweightin",
+            "itializationin[13]",
+            "andBN[16]but"
+          ],
+          [
+            "This leads to 3.57% top-5 error on the test set (Table 5).",
+            "with no dropout. Thes",
+            "e models are trai",
+            "ned with a mini-"
+          ],
+          [
+            "Thisentrywonthe1stplaceinILSVRC2015.",
+            "batch size of 128 on tw",
+            "o GPUs. We star",
+            "t with a learning"
+          ],
+          [
+            "",
+            "rate of 0.1, divide it by",
+            "10 at 32k and 48",
+            "k iterations, and"
+          ],
+          [
+            "4.2.CIFAR-10andAnalysis",
+            "terminatetrainingat64",
+            "kiterations,which",
+            "isdeterminedon"
+          ],
+          [
+            "",
+            "a45k/5ktrain/valsplit.",
+            "Wefollowthesim",
+            "pledataaugmen-"
+          ],
+          [
+            "We conducted more studies on the CIFAR-10 dataset",
+            "tationin[24]fortrainin",
+            "g: 4pixelsarepad",
+            "dedoneachside,"
+          ],
+          [
+            "[20], which consists of 50k training images and 10k test-",
+            "and a 32 32 crop is r",
+            "andomly sampled",
+            "from the padded"
+          ],
+          [
+            "ing images in 10 classes. We present experiments trained",
+            "×\nimage or its horizontal",
+            "flip. For testing,",
+            "we only evaluate"
+          ],
+          [
+            "onthetrainingsetandevaluatedonthetestset. Ourfocus",
+            "thesingleviewoftheo",
+            "riginal32 32ima",
+            "ge."
+          ],
+          [
+            "isonthebehaviorsofextremelydeepnetworks,butnoton",
+            "Wecomparen = 3",
+            "×\n,5,7,9 ,leadingt",
+            "o20,32,44,and"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "pushingthestate-of-the-artresults, soweintentionallyuse",
+            "{\n56-layernetworks. Fig.",
+            "}\n6(left)showsthe",
+            "behaviorsofthe"
+          ],
+          [
+            "simplearchitecturesasfollows.",
+            "plainnets. Thedeeppla",
+            "innetssufferfrom",
+            "increaseddepth,"
+          ],
+          [
+            "Theplain/residualarchitecturesfollowtheforminFig.3",
+            "and exhibit higher train",
+            "ing error when go",
+            "ing deeper. This"
+          ],
+          [
+            "(middle/right). Thenetworkinputsare32 32images,with\n×\ntheper-pixelmeansubtracted. Thefirstlayeris3 3convo-\n×\nlutions. Thenweuseastackof6nlayerswith3 3convo-",
+            "phenomenonissimilart\nonMNIST(see[42]),s",
+            "othatonImageNe\nuggestingthatsuch",
+            "t(Fig.4,left)and\nanoptimization"
+          ],
+          [
+            "×\nlutionsonthefeaturemapsofsizes 32,16,8 respectively,\n{ }\nwith 2n layers for each feature map size. The numbers of",
+            "difficultyisafundamen\nFig. 6 (middle) sho\nsimilar to the ImageNe",
+            "talproblem.\nws the behaviors o\nt cases (Fig. 4, rig",
+            "f ResNets. Also\nht), our ResNets"
+          ],
+          [
+            "filtersare 16,32,64 respectively.Thesubsamplingisper-\n{ }",
+            "managetoovercomethe",
+            "optimizationdiffi",
+            "cultyanddemon-"
+          ],
+          [
+            "formedbyconvolutionswithastrideof2.Thenetworkends",
+            "strateaccuracygainsw",
+            "henthedepthincre",
+            "ases."
+          ],
+          [
+            "with a global average pooling, a 10-way fully-connected",
+            "We further explore",
+            "n = 18 that lead",
+            "s to a 110-layer"
+          ],
+          [
+            "layer,andsoftmax.Therearetotally6n+2stackedweighted",
+            "ResNet. In this case,",
+            "we find that the ini",
+            "tial learning rate"
+          ],
+          [
+            "layers. Thefollowingtablesummarizesthearchitecture:",
+            "of 0.1 is slightly too la",
+            "rge to start converg",
+            "ing5. So we use"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "0.01towarmupthetrai",
+            "ninguntilthetraini",
+            "ngerrorisbelow"
+          ],
+          [
+            "outputmapsize 32×32 16×16 8×8",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "80%(about400iteratio",
+            "ns),andthengobac",
+            "kto0.1andcon-"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#layers 1+2n 2n 2n",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "tinuetraining. Therest",
+            "ofthelearningsc",
+            "heduleisasdone"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#filters 16 32 64",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "previously. This110-la",
+            "yernetworkconve",
+            "rgeswell(Fig.6,"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "When shortcut connections are used, they are connected",
+            "middle). It has fewer p",
+            "arameters than oth",
+            "er deep and thin"
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "to the pairs of 3 3 layers (totally 3n shortcuts). On this",
+            "5Withaninitiallearningr",
+            "ateof0.1,itstartsconv",
+            "erging(<90%error)"
+          ],
+          [
+            "×\ndatasetweuseidentityshortcutsinallcases(i.e.,optionA),",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "afterseveralepochs,butstill",
+            "reachessimilaraccurac",
+            "y."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "ResNet_2015.pdf",
+    "page_number": 7,
+    "strategy": "TEXT_LINES",
+    "tables": [
+      {
+        "bbox": [
+          308.862,
+          73.2029139,
+          545.1150964000004,
+          691.857
+        ],
+        "row_count": 6,
+        "column_count": 3,
+        "rows": [
+          [
+            "metho",
+            "d",
+            "error(%)"
+          ],
+          [
+            "Maxout[\nNIN[2\nDSN[2",
+            "10]\n5]\n4]",
+            "9.38\n8.81\n8.22"
+          ],
+          [
+            "#l",
+            "ayers #params",
+            ""
+          ],
+          [
+            "FitNet[35]\nHighway[42,43]\nHighway[42,43]",
+            "19 2.5M\n19 2.3M\n32 1.25M",
+            "8.39\n7.54(7.72±0.16)\n8.80"
+          ],
+          [
+            "ResNet\nResNet\nResNet\nResNet\nResNet 1\nResNet 1",
+            "20 0.27M\n32 0.46M\n44 0.66M\n56 0.85M\n10 1.7M\n202 19.4M",
+            "8.75\n7.51\n7.17\n6.97\n6.43(6.61±0.16)\n7.93"
+          ],
+          [
+            "Table6.Classificationerr\nodsarewithdataaugment\nandshow“best(mean±st\nsoourresidualmodels\nandnumberofparamet\nWeuseaweightdec\nandadopttheweightin\nwith no dropout. Thes\nbatch size of 128 on tw\nrate of 0.1, divide it by\nterminatetrainingat64\na45k/5ktrain/valsplit.\ntationin[24]fortrainin\nand a 32 32 crop is r\n×\nimage or its horizontal\nthesingleviewoftheo\nWecomparen = 3\n{\n56-layernetworks. Fig.\nplainnets. Thedeeppla\nand exhibit higher train\nphenomenonissimilart\nonMNIST(see[42]),s\ndifficultyisafundamen\nFig. 6 (middle) sho\nsimilar to the ImageNe\nmanagetoovercomethe\nstrateaccuracygainsw\nWe further explore\nResNet. In this case,\nof 0.1 is slightly too la\n0.01towarmupthetrai\n80%(about400iteratio\ntinuetraining. Therest\npreviously. This110-la\nmiddle). It has fewer p",
+            null,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "filename": "ResNet_2015.pdf",
+    "page_number": 7,
+    "strategy": "PYMUPDF_NATIVE",
+    "tables": [
+      {
+        "bbox": [
+          311.19110107421875,
+          73.20293426513672,
+          542.7860717773438,
+          242.6279296875
+        ],
+        "row_count": 5,
+        "column_count": 4,
+        "rows": [
+          [
+            "method",
+            null,
+            null,
+            "error (%)"
+          ],
+          [
+            "Maxout [10]\nNIN [25]\nDSN [24]",
+            null,
+            null,
+            "9.38\n8.81\n8.22"
+          ],
+          [
+            "",
+            "# layers",
+            "# params",
+            ""
+          ],
+          [
+            "FitNet [35]\nHighway [42, 43]\nHighway [42, 43]",
+            "19\n19\n32",
+            "2.5M\n2.3M\n1.25M",
+            "8.39\n7.54 (7.72±0.16)\n8.80"
+          ],
+          [
+            "ResNet\nResNet\nResNet\nResNet\nResNet\nResNet",
+            "20\n32\n44\n56\n110\n1202",
+            "0.27M\n0.46M\n0.66M\n0.85M\n1.7M\n19.4M",
+            "8.75\n7.51\n7.17\n6.97\n6.43 (6.61±0.16)\n7.93"
+          ]
+        ]
+      },
+      {
+        "bbox": [
+          74.19999694824219,
+          632.791015625,
+          262.27398681640625,
+          669.7529907226562
+        ],
+        "row_count": 2,
+        "column_count": 4,
+        "rows": [
+          [
+            "output map size",
+            "32×32",
+            "16×16",
+            "8×8"
+          ],
+          [
+            "# layers\n# filters",
+            "1+2n\n16",
+            "2n\n32",
+            "2n\n64"
+          ]
+        ]
+      }
+    ]
+  }
+]

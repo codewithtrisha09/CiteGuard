@@ -1,4 +1,3 @@
-
 # 🛡️ CiteGuard
 
 ### Evidence-Grounded Scientific Document Intelligence Platform
@@ -9,8 +8,11 @@
 ![Gemini](https://img.shields.io/badge/Gemini-LLM-4285F4?logo=google)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
-![Tests](https://img.shields.io/badge/Development_Tests-48_Passed-brightgreen)
-![Version](https://img.shields.io/badge/Version-2.0-blueviolet)
+![Tests](https://img.shields.io/badge/V3_Regression_Tests-147_Passed-brightgreen)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Docker CI](https://github.com/codewithtrisha09/CiteGuard/actions/workflows/docker-ci.yml/badge.svg?branch=development/v3)
+![Version](https://img.shields.io/badge/Version-3.0--release--candidate-blueviolet)
+![V3 Progress](https://img.shields.io/badge/V3_Progress-10%2F11-brightgreen)
 
 **Retrieve. Verify. Cite.**
 
@@ -40,8 +42,11 @@ The system combines scientific PDF processing, resource-aware information retrie
 - [Failure Analysis](#failure-analysis)
 - [Testing](#testing)
 - [Project Structure](#project-structure)
+- [V3 Development](#v3--advanced-research-intelligence-platform)
+- [Version History](#version-history)
 - [Limitations](#limitations)
 - [Future Roadmap](#future-roadmap)
+- [Security and Privacy](#security-and-privacy)
 
 ---
 
@@ -60,7 +65,7 @@ Traditional LLM-based document assistants may:
 
 CiteGuard addresses these challenges through a multi-stage retrieval and verification architecture.
 
-Every accepted factual claim must be associated with retrieved evidence and supporting quotations. When evidence is insufficient or cannot be verified, the system explicitly abstains rather than presenting an unsupported answer.
+Accepted RAG claims must be associated with retrieved evidence and supporting quotations. Supported local table lookups instead use audited numerical cells and source coordinates. When evidence is insufficient or cannot be verified, the system explicitly abstains rather than presenting an unsupported answer.
 
 ---
 
@@ -91,6 +96,46 @@ The original V1 pipeline was evaluated on eight computer vision research papers 
 
 ---
 
+### V3 numerical highlights
+
+| Metric | Result |
+|---|---:|
+| Numerical benchmark agreement | 12/12 |
+| Mean local engine latency | 6.224 ms |
+| Table and numerical regression tests | 109/109 (separate runs) |
+| External LLM calls for benchmark | 0 |
+
+These results apply only to the verified EfficientNet scope.
+
+### V3 conflict evaluation highlights
+
+| Metric | Result |
+|---|---:|
+| Synthetic PDF fixtures | 8 |
+| Strict benchmark passes | 5/6 (83.33%) |
+| Genuine conflicts detected | 1/1 |
+| False conflicts | 0 |
+| Original PDF quotation audit | 10/10 |
+
+These results describe a small controlled synthetic benchmark, not corpus-wide conflict accuracy.
+
+### V3 release-candidate highlights
+
+| Metric | Recorded result |
+|---|---:|
+| Selected combined regression suite | **147/147 in 12.54s** |
+| Authentication and isolation tests | 6/6 |
+| Scientific expansion and Lite retrieval tests | 29/29 |
+| Diverse expanded retrieval Source Recall@5 | 96.55% |
+| Source-recall regressions on development corpus | 0/29 |
+| Query expansion retrieval experiments | 116 |
+| Unseen Transformer paper, first attempt | 7/8 (87.5%) |
+| Previously missed parameter query after upgrade | SUPPORTED, 213M |
+| Latest Docker CI (run #5) | Passed in 1m 43s |
+| Live request tracing | X-Request-ID returned |
+
+These results come from different scoped experiments, not a single end-to-end accuracy benchmark.
+
 ## Key Features
 
 ### Document Intelligence
@@ -115,6 +160,7 @@ The original V1 pipeline was evaluated on eight computer vision research papers 
 - Multi-part query decomposition.
 - Document-diverse evidence selection.
 - Resource-aware execution profiles.
+- Scientific terminology expansion and sparse rank fusion in the authenticated Lite web API.
 
 ### Reliable Generation
 
@@ -129,6 +175,12 @@ The original V1 pipeline was evaluated on eight computer vision research papers 
 - Ambiguity detection.
 - Cross-document conflict detection.
 
+### Verified Numerical Intelligence
+
+- Local calculations and model ranking using audited scientific table evidence.
+- Calculation traces, source citations and explicit constraint handling.
+- Zero external LLM calls for supported numerical templates.
+
 ### Full-Stack Application
 
 - Interactive Streamlit research workspace.
@@ -140,10 +192,14 @@ The original V1 pipeline was evaluated on eight computer vision research papers 
 - Corpus statistics.
 - Response status and latency analytics.
 - Lightweight local execution without PyTorch or FAISS.
+- Account registration, expiring bearer sessions and isolated research workspaces.
+- Operator-side structured request, provider and answer-outcome logging.
 
 ---
 
 ## System Architecture
+
+The following diagram describes the V2 core; V3 extensions are shown in the dedicated development section below.
 
 ```mermaid
 flowchart TD
@@ -193,7 +249,7 @@ flowchart TD
     class G generation
 ```
 
-The web application currently uses Lite retrieval with document-diverse evidence selection. Standard and Full retrieval profiles are available through the CLI.
+The web application currently uses expanded Lite retrieval with document-diverse evidence selection in authenticated workspaces. Standard and Full retrieval profiles are available through the CLI.
 
 ---
 
@@ -243,7 +299,7 @@ Ambiguous questions can return a clarification request, while external API failu
 
 | Status | Meaning |
 |---|---|
-| `SUPPORTED` | Claims passed citation and semantic validation. |
+| `SUPPORTED` | RAG claims passed citation and semantic validation, or a supported lookup matched audited table evidence. |
 | `PARTIAL` | Some requested information could not be supported. |
 | `ABSTAINED` | Evidence is insufficient or validation failed. |
 | `AMBIGUOUS` | The question requires additional clarification. |
@@ -328,6 +384,8 @@ All profiles retain the same core citation and evidence verification mechanisms.
 | Testing | pytest |
 | CLI | argparse, Rich |
 | Development | Google Colab, VS Code |
+| Containerization | Docker, Docker Compose |
+| CI | GitHub Actions |
 
 ---
 
@@ -365,6 +423,16 @@ The original research papers remain the intellectual property of their respectiv
 ---
 
 ## Installation
+### Document Registry Initialization
+
+The document registry initializes automatically when
+the FastAPI backend starts.
+
+Existing processed corpora can be registered automatically. In authenticated V3, new accounts start with empty private libraries; upload PDFs through the UI. The original shared development corpus is not automatically exposed to new accounts.
+
+Registry and corpus integrity diagnostics are available at:
+
+http://127.0.0.1:8000/registry/status
 
 ### Prerequisites
 
@@ -378,7 +446,7 @@ A dedicated GPU is not required for Lite mode.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/codewithtrisha09/CiteGuard.git
+git clone -b development/v3 https://github.com/codewithtrisha09/CiteGuard.git
 cd CiteGuard
 ```
 
@@ -439,53 +507,6 @@ Model availability depends on the Gemini API account and current service availab
 
 Never commit API keys or `.env` files.
 
-### 5. Initialize the document registry
-
-The local SQLite database is excluded from version control.
-
-For a fresh clone containing the original PDF corpus and processed chunks, run the following Python code from the project root:
-
-```python
-import json
-from pathlib import Path
-
-import pymupdf
-
-from src.document_registry import DocumentRegistry
-
-registry = DocumentRegistry()
-
-chunks = json.loads(
-    Path("data/processed/chunks.json").read_text(
-        encoding="utf-8"
-    )
-)
-
-represented = {
-    chunk["filename"]
-    for chunk in chunks
-}
-
-for path in Path("data/pdfs").glob("*.pdf"):
-
-    with pymupdf.open(path) as pdf:
-
-        document = registry.register(
-            path,
-            page_count=len(pdf)
-        )
-
-    if path.name in represented:
-
-        registry.update_status(
-            document["id"],
-            "READY"
-        )
-
-print("Registered documents:", len(registry.list_documents()))
-```
-
-This restores the registry without repeating PDF ingestion or rebuilding embeddings.
 
 ---
 
@@ -515,7 +536,27 @@ Open:
 | FastAPI documentation | http://127.0.0.1:8000/docs |
 | Backend health | http://127.0.0.1:8000/health |
 
-Keep both terminals running while using the application.
+Keep both terminals running while using the application. Register a new account (username 3–40 characters, password 12–128 characters), log in and upload PDFs to your private workspace. The CLI continues to use the development corpus and is not an authenticated multi-user interface.
+
+### Docker Compose Deployment
+
+With Docker Engine and Compose installed, configure `.env` as described above and run:
+
+```bash
+docker compose up -d --build --wait
+docker compose ps
+```
+
+The frontend is available at http://127.0.0.1:8501 and the backend at http://127.0.0.1:8000. Stop any existing local servers using these ports first.
+
+```bash
+docker compose logs -f
+docker compose down
+```
+
+Named volumes preserve PDFs, processed chunks and SQLite storage, including private workspaces under the storage volume. Do not use `docker compose down -v` unless you intend to delete these volumes. Existing volumes do not automatically receive updated seed evidence from rebuilt images.
+
+A Gemini key is required for ordinary RAG, but the validated offline numerical smoke test requires no external LLM calls. Docker is not required for the existing Conda workflow.
 
 ### Command-Line Interface
 
@@ -657,11 +698,15 @@ CiteGuard returned `CONFLICT`, preserved both reported values, and avoided selec
 
 ## API Reference
 
-The FastAPI backend exposes the following REST endpoints.
+The FastAPI backend exposes the following REST endpoints. Workspace endpoints require an `Authorization: Bearer <token>` header. Health and registration/login are public; logout and identity require authentication.
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/health` | Backend health and version |
+| POST | `/auth/register` | Create account (201 on success) |
+| POST | `/auth/login` | Obtain bearer session token |
+| GET | `/auth/me` | Current authenticated identity |
+| POST | `/auth/logout` | Revoke current session |
 | GET | `/documents` | List registered documents |
 | POST | `/documents/upload` | Upload and process a PDF |
 | DELETE | `/documents/{id}` | Remove a document |
@@ -671,6 +716,10 @@ The FastAPI backend exposes the following REST endpoints.
 | GET | `/stats` | Corpus statistics |
 | GET | `/history` | Persistent query history |
 | DELETE | `/history` | Clear query history |
+
+### Authentication example
+
+Register and log in through the Streamlit UI or Swagger at `/docs`. Login accepts JSON with `username` and `password`, and returns `access_token`, `token_type` and `expires_in` (28,800 seconds). Use the returned token in the Authorization header for subsequent workspace requests. Never publish tokens or passwords.
 
 ### Example API Request
 
@@ -764,6 +813,8 @@ Source-level recall measures retrieval of the expected research papers, not exac
 
 ### Category-Wise Status Accuracy
 
+> Historical breakdown retained for review: the category counts below sum to 31 correct, not the reported baseline total of 33. Reconcile against saved evaluation artifacts before citing these category metrics.
+
 | Category | Correct | Total | Accuracy |
 |---|---:|---:|---:|
 | Factual | 6 | 8 | 75.00% |
@@ -828,7 +879,7 @@ The system:
 - Verified both individual claims.
 - Avoided choosing an unsupported definitive result.
 
-This experiment tested generation and verification using synthetic evidence rather than full end-to-end conflict retrieval from actual PDFs.
+This V1 experiment tested generation and verification using synthetic evidence rather than full end-to-end conflict retrieval from actual PDFs. V3 extends this evaluation to eight synthetic PDF fixtures (see milestone 7).
 
 ### V2 Lightweight Smoke Test
 
@@ -927,6 +978,50 @@ The development test suites cover ingestion, retrieval, citation normalization, 
 | Execution profile integration | 6 |
 | **Total** | **48** |
 
+### V3 regression tests
+
+```bash
+python -m pytest tests/test_pdf_highlighter.py tests/test_answer_cache.py tests/test_registry_initializer.py tests/test_corpus_integrity.py tests/test_conversation_manager.py tests/test_query_rewriter.py -v
+```
+
+Confirmed separately: 17 cache tests, 14 registry and
+integrity tests, and 28 conversation regression tests.
+All 59 tests passed across these V3 development suites.
+The highlighting suite total remains to be confirmed.
+
+### Scientific table regression tests
+
+| Suite | Passed |
+|---|---:|
+| Numerical normalization | 25 |
+| Geometry reconstruction | 10 |
+| Native table detection | 10 |
+| Structural quality validation | 12 |
+| Table retrieval | 16 |
+| **Total** | **73** |
+
+```bash
+python -m pytest tests/test_table_retriever.py tests/test_table_quality.py tests/test_native_table_detector.py tests/test_table_geometry.py tests/test_numeric_normalizer.py -v
+```
+
+The 73 tests passed in 11.56 seconds in the recorded run. This is a development regression result, not exhaustive API integration coverage.
+
+### Numerical reasoning regression tests
+
+```bash
+python -m pytest tests/test_numerical_query_parser.py tests/test_numerical_safety.py -v
+```
+
+The parser suite passed 20/20 in 0.97 seconds and the safety suite passed 16/16 in 1.19 seconds. A combined parser and table regression run passed 93/93 in 9.71 seconds. Together with the separately executed safety suite, 109 distinct tests passed; this is not a single full-repository test run.
+
+### Final V3 selected regression suite
+
+```bash
+python -m pytest tests/test_auth_store.py tests/test_user_isolation.py tests/test_numerical_query_parser.py tests/test_numerical_safety.py tests/test_table_retriever.py tests/test_table_quality.py tests/test_native_table_detector.py tests/test_table_geometry.py tests/test_numeric_normalizer.py tests/test_scientific_query_expander.py tests/test_lite_retriever.py tests/test_monitoring.py -q
+```
+
+Recorded result: **147 passed in 12.54s**. This includes the final retrieval and monitoring integration; it is not the entire repository test suite or a code coverage measurement.
+
 ### Run the Complete Test Suite
 
 Requires full retrieval dependencies:
@@ -1002,6 +1097,32 @@ CiteGuard/
 |   |-- llm_client.py
 |   |-- citation_validator.py
 |   |-- evidence_validator.py
+|   |-- pdf_highlighter.py
+|   |-- answer_cache.py
+|   |-- registry_initializer.py
+|   |-- corpus_integrity.py
+|   |-- conversation_manager.py
+|   |-- query_rewriter.py
+|   |-- numeric_normalizer.py
+|   |-- table_reconstructor.py
+|   |-- table_geometry.py
+|   |-- column_detector.py
+|   |-- header_detector.py
+|   |-- automatic_table_reconstructor.py
+|   |-- native_table_detector.py
+|   |-- table_quality.py
+|   |-- hybrid_table_extractor.py
+|   |-- table_evidence_store.py
+|   |-- table_retriever.py
+|   |-- structured_table_chunks.py
+|   |-- structured_answer.py
+|   |-- numerical_reasoner.py
+|   |-- numerical_query_parser.py
+|   |-- numerical_answer.py
+|   |-- auth.py
+|   |-- scientific_query_expander.py
+|   |-- expanded_lite_retriever.py
+|   |-- monitoring.py
 |   `-- pipeline.py
 |
 |-- tests/
@@ -1009,7 +1130,24 @@ CiteGuard/
 |   |-- test_retrieval.py
 |   |-- test_citation_normalization.py
 |   |-- test_lite_retriever.py
-|   `-- test_execution_profiles.py
+|   |-- test_execution_profiles.py
+|   |-- test_pdf_highlighter.py
+|   |-- test_answer_cache.py
+|   |-- test_registry_initializer.py
+|   |-- test_corpus_integrity.py
+|   |-- test_conversation_manager.py
+|   |-- test_query_rewriter.py
+|   |-- test_numeric_normalizer.py
+|   |-- test_table_geometry.py
+|   |-- test_native_table_detector.py
+|   |-- test_table_quality.py
+|   |-- test_table_retriever.py
+|   |-- test_numerical_query_parser.py
+|   |-- test_numerical_safety.py
+|   |-- test_auth_store.py
+|   |-- test_user_isolation.py
+|   |-- test_scientific_query_expander.py
+|   `-- test_monitoring.py
 |
 |-- evaluation/
 |   |-- build_dataset.py
@@ -1018,9 +1156,30 @@ CiteGuard/
 |   |-- qa_benchmark.py
 |   |-- FAILURE_ANALYSIS.md
 |   |-- results/
-|   `-- v2_results/
+|   |-- v2_results/
+|   |-- table_benchmark.py
+|   |-- hybrid_table_benchmark.py
+|   |-- table_gold_benchmark.py
+|   |-- table_region_experiment.py
+|   |-- table_visual_audit.py
+|   |-- numerical_benchmark.py
+|   |-- build_conflict_corpus.py
+|   |-- ingest_conflict_corpus.py
+|   |-- conflict_benchmark.py
+|   |-- query_expansion_benchmark.py
+|   |-- comparative_benchmark.py # Local, incomplete benchmark
+|   |-- conflict_corpus/       # Synthetic PDF fixtures
+|   |-- conflict_processed/    # Generated locally
+|   `-- v3_results/
 |
-|-- storage/                 # Generated locally
+|-- storage/
+|   |-- table_evidence.json   # Approved public evidence
+|   |-- auth.db               # Local, ignored
+|   `-- workspaces/           # Private, ignored
+|-- build_table_evidence.py
+|-- approve_table_evidence.py
+|-- verify_table_evidence.py
+|-- verify_table_context.py
 |-- config.py
 |-- inspect_pdfs.py
 |-- ingest.py
@@ -1029,10 +1188,626 @@ CiteGuard/
 |-- main.py
 |-- requirements.txt
 |-- requirements-lite.txt
+|-- Dockerfile.backend
+|-- Dockerfile.frontend
+|-- docker-compose.yml
+|-- .dockerignore
+|-- .github/workflows/docker-ci.yml
 |-- .env.example
 |-- .gitignore
 `-- README.md
 ```
+
+---
+
+## V3 — Advanced Research Intelligence Platform
+
+> V3 release candidate on `development/v3`. The running API reports `3.0.0-dev`. The final release tag and merge are not yet confirmed. V2 remains available at tag `v2.0.0`.
+
+V3 focuses on interactive evidence verification, computational
+efficiency, conversational intelligence, scientific reasoning,
+and production-oriented engineering.
+
+### 1. Interactive PDF Evidence Highlighting
+
+CiteGuard now automatically locates supporting quotations
+on the original PDF page and highlights the corresponding
+text regions.
+
+#### Implementation
+
+- Native PyMuPDF text search.
+- Unicode normalization for scientific ligatures.
+- Consecutive word matching.
+- Geometric evidence localization.
+- In-memory PDF annotation.
+- Downloadable highlighted evidence images.
+- Persistent evidence visualization across Streamlit reruns.
+- Explicit warnings when visual matching fails.
+
+The original PDF files remain unchanged.
+
+```mermaid
+flowchart LR
+    A[Cited Quotation] --> B[Native PDF Search]
+    B --> C{Match Found?}
+    C -->|Yes| F[Highlight Evidence]
+    C -->|No| D[Normalized Word Matching]
+    D --> E{Match Found?}
+    E -->|Yes| F
+    E -->|No| G[Display Unmodified Page]
+    F --> H[Render Evidence Image]
+    G --> H
+    H --> I[Streamlit Evidence Viewer]
+```
+
+#### Validation Results
+
+| Metric | Result |
+|---|---|
+| Scientific table evidence localization | Passed |
+| EfficientNet-B0 source page | Page 6 |
+| Matching method | NORMALIZED |
+| Highlighted regions | 7 |
+| Frontend-backend integration | Verified |
+| Original PDF modification | None |
+
+The highlighting engine deliberately avoids approximate
+fuzzy matches to reduce misleading evidence visualization.
+
+### 2. Corpus-Aware Answer Caching
+
+CiteGuard now stores previously verified answers in a
+persistent SQLite cache to reduce redundant LLM requests,
+response latency, and API token consumption.
+
+
+#### Cache Architecture
+
+```mermaid
+flowchart TD
+    Q[User Question] --> K[Generate Cache Key]
+
+    C[Corpus SHA-256 Fingerprint] --> K
+    M[Model Configuration] --> K
+    P[Pipeline Fingerprint] --> K
+
+    K --> L{Cache Lookup}
+
+    L -->|HIT| A[Return Previously Verified Answer]
+    L -->|MISS| R[Execute RAG Pipeline]
+
+    R --> V[Citation and Semantic Verification]
+    V --> S{Supported Answer?}
+
+    S -->|Yes| DB[(SQLite Answer Cache)]
+    S -->|No| N[Return Without Caching]
+
+    DB --> O[Display Cited Response]
+    A --> O
+    N --> O
+```
+
+#### Cache Safety Mechanisms
+
+- SHA-256 corpus fingerprinting.
+- Model-aware cache keys.
+- Pipeline configuration fingerprinting.
+- Automatic cache-key changes after corpus updates.
+- 24-hour cache expiration.
+- Persistent SQLite storage.
+- Cache statistics and manual clearing.
+- Preservation of original supporting citations.
+
+Only SUPPORTED responses containing citations and no
+reported validation errors are eligible for caching.
+
+Errors, partial answers, abstentions, ambiguous responses,
+and conflicting responses are not cached.
+
+#### Measured Results
+
+| Metric | Result |
+|---|---|
+| Cache regression tests | 17/17 passed |
+| Original response latency | 7.583 seconds |
+| Live cache HIT | Verified |
+| New Gemini API calls on cache HIT | 0 |
+| Original citations preserved | Yes |
+| Cache lifetime | 24 hours |
+
+Cached response latency and end-to-end corpus-change
+invalidation will be evaluated in the final V3 benchmark.
+
+### 3. Automated Document Registry Initialization
+
+CiteGuard automatically initializes its SQLite document
+registry when the FastAPI backend starts, eliminating
+manual registration of the existing research corpus.
+
+#### Implementation
+
+- Automatic PDF discovery at startup.
+- Idempotent document registration.
+- SHA-256 document fingerprinting.
+- PDF page-count validation.
+- Detection of missing and modified documents.
+- Indexed versus unprocessed document classification.
+- Corpus integrity checks before retrieval and cache lookup.
+- Explicit error responses when indexed evidence is unavailable.
+
+#### Initialization Workflow
+
+```mermaid
+flowchart TD
+    A[Backend Startup] --> B[Discover PDF Documents]
+    B --> C[Validate PDFs and Compute SHA-256]
+    C --> D[Initialize SQLite Registry]
+    D --> E[Check Processed Evidence]
+    E --> F{Document State}
+    F -->|Indexed| G[READY]
+    F -->|Unprocessed| H[REGISTERED]
+    F -->|Missing or Modified| I[FAILED]
+
+    Q[User Question] --> J[Corpus Integrity Check]
+    J --> K{Corpus Valid?}
+    K -->|Yes| L[Cache Lookup and RAG Pipeline]
+    K -->|No| M[Block Answer and Report Error]
+```
+
+#### Validation Results
+
+| Metric | Result |
+|---|---|
+| Registry initialization tests | 8/8 passed |
+| Corpus integrity tests | 6/6 passed |
+| Total regression tests | 14/14 passed |
+| Registered research documents | 8 |
+| Ready documents | 8 |
+| Corpus integrity | Valid |
+| Initialization errors | 0 |
+
+#### Diagnostic API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/registry/status` | Startup registration report and corpus integrity status |
+
+#### Limitations
+
+Corpus integrity checking currently hashes indexed PDFs
+before answering questions, introducing additional disk I/O.
+
+Fresh registry initialization trusts the filename association
+between existing PDFs and processed chunks. Stronger
+ingestion-time provenance tracking remains future work.
+
+Unprocessed PDFs still require ingestion before retrieval.
+
+Live API rejection of modified or missing documents remains
+to be validated through integration testing.
+
+### 4. Context-Aware Conversational Retrieval
+
+The web application supports bounded, browser-session conversation memory and deterministic query rewriting. Previous generated answers are not used as scientific evidence.
+
+- Up to five eligible turns retained.
+- Model variant substitution and pronoun resolution.
+- Missing-context and ambiguous-reference clarification.
+- Context-aware cache keys and visible standalone queries.
+- Conversation reset and memory clearing after corpus changes.
+- No additional LLM calls for deterministic rewriting.
+
+```mermaid
+flowchart TD
+    Q[User Question] --> R[Query Rewriter]
+    M[Session Memory] --> R
+    R --> A{Clarification Needed?}
+    A -->|Yes| C[Request Clarification]
+    A -->|No| S[Resolved Question]
+    S --> K{Context-Aware Cache}
+    K -->|Hit| O[Previously Verified Answer]
+    K -->|Miss| E[PDF Retrieval and Verification]
+    E --> O
+    O --> U[Display Response]
+    O --> T{Eligible Turn?}
+    T -->|Yes| M
+```
+
+#### Live validation
+
+| Question | Resolved question | Status | Latency |
+|---|---|---|---:|
+| How many parameters does EfficientNet-B0 have? | Unchanged | SUPPORTED | 7.260s |
+| What about B7? | How many parameters does EfficientNet-B7 have? | SUPPORTED | 6.472s |
+| What is its accuracy? | What is EfficientNet-B7's accuracy? | SUPPORTED | 23.481s |
+| What about B0? | What is EfficientNet-B0's accuracy? | ABSTAINED | 12.036s |
+
+| Metric | Result |
+|---|---|
+| Original conversation regression suite | 25/25 passed |
+| Expanded regression suite | 28/28 passed |
+| Conversation manager tests | 14/14 passed |
+| Query rewriter tests | 14/14 passed |
+| Regression execution time | 0.33 seconds |
+| Correct follow-up resolutions | 3/3 |
+| Supported answers | 3/4 |
+| Mean response latency | 12.31s |
+| Missing-context clarification after reset | Verified in live UI |
+| Additional LLM rewriting calls | 0 |
+
+The final turn failed citation validation despite correct query resolution. After clearing the conversation, asking "What about B7?" correctly returned a clarification request. These are functional smoke tests, not a comprehensive conversational benchmark.
+
+#### Limitations
+
+Rule-based resolution covers recognized architectures and common follow-up patterns only. Complex comparisons and general reference resolution remain incomplete. Context-aware cache keys may reduce reuse. The current UI may display a cache miss label even for clarification responses that do not require generation.
+
+### 5. Scientific Table Reconstruction and Verified Local Retrieval
+
+V3 combines native PyMuPDF table detection with word geometry, automatic column and header detection, numerical normalization, structural quality checks and conservative extraction fallbacks.
+
+Verified local lookup is implemented for EfficientNet B0–B7, using four metrics from ImageNet Table 2 (PDF page 6): top-1 accuracy, top-5 accuracy, parameters and FLOPS. The 32 approved cells retain model identity, source coordinates, dataset context and SHA-256 document fingerprints.
+
+```mermaid
+flowchart TD
+    A[Scientific PDF] --> B[Native Region Detection]
+    B --> C[Geometry Reconstruction]
+    C --> D{Structural Quality Gate}
+    D -->|Pass| E[Reference and PDF Audit]
+    D -->|Fail| F[Preserve Original or Native Evidence]
+    E --> G[Verified Evidence Store]
+    Q[Resolved User Question] --> H[Corpus Integrity Check]
+    H --> I{Supported Verified Lookup?}
+    G --> I
+    I -->|Yes| J[Local Answer with PDF Citations]
+    I -->|No| K[Answer Cache and RAG]
+    F --> K
+```
+
+#### Experimental results
+
+| Metric | Result |
+|---|---:|
+| Original table candidates evaluated | 41 |
+| Native regions matched | 16 |
+| Geometry reconstruction completion | 8/41 (19.51%) |
+| Structurally accepted candidates | 1/41 (2.44%) |
+| Native fallback candidates | 15 |
+| Original fallback candidates | 25 |
+| Recovered EfficientNet table | 24 rows × 7 columns |
+| Reference agreement | 32/32 |
+| PDF coordinate audit | 32/32 |
+| Audited and approved numerical cells | 32 |
+| Approved cell bounding-box coverage | 100% |
+| Model-level structured chunks generated | 8 |
+| Table regression tests | 73/73 |
+| Offline retrieval smoke tests | 7/7 |
+| Geometry baseline runtime | 1.0093s |
+| Hybrid benchmark runtime | 40.5035s |
+
+The hybrid approach recovered missing model identities and metric columns in the EfficientNet performance table, but did not improve overall geometry completion. Structural acceptance and cell counts are not corpus-wide extraction accuracy.
+
+#### Live lookup performance
+
+| Query | Execution path | Observed latency |
+|---|---|---:|
+| EfficientNet-B3 accuracy (original run) | RAG | 10.130s |
+| EfficientNet-B3 accuracy (verified lookup) | Local | 0.249s |
+| EfficientNet-B4 FLOPS | Local | 0.429s |
+| B0 versus B7 parameter comparison | RAG fallback | 11.635s |
+
+The B3 lookup showed an observed 40.68× speedup and 97.54% latency reduction, with zero external LLM calls. These are individual executions, not a controlled aggregate benchmark. The comparison punctuation fix remains to be confirmed.
+
+#### Reproducibility
+
+```bash
+python evaluation/table_benchmark.py
+python evaluation/hybrid_table_benchmark.py
+python evaluation/table_gold_benchmark.py
+python build_table_evidence.py
+python verify_table_evidence.py
+python verify_table_context.py
+```
+
+The approval script (`approve_table_evidence.py`) is specific to the audited EfficientNet PDF and reference values. Review the source and context before running it. Rebuilding the evidence store resets approval; do not approve arbitrary PDFs automatically.
+
+The approved public research evidence is stored in `storage/table_evidence.json`. Local SQLite databases and query history must not be committed.
+
+#### Limitations
+
+- Only the audited EfficientNet table cells are approved for local lookup.
+- Unsupported question formats and contexts use ordinary RAG.
+- The local lookup path is integrated into the web API; CLI parity is not established.
+- Structured citations display the original PDF page; exact coordinate-based highlighting is pending.
+- Supported arithmetic and ranking are implemented in milestone 6; general cross-table reasoning remains future work.
+- Local lookup avoids external generation, but ordinary RAG still depends on Gemini.
+
+### 6. Deterministic Numerical Reasoning
+
+The web API now supports local arithmetic and constrained model selection using the 32 audited EfficientNet B0–B7 numerical cells from ImageNet Table 2. Supported questions bypass Gemini and the ordinary answer cache.
+
+#### Architecture
+
+```mermaid
+flowchart TD
+    A[User Question] --> B[Corpus Integrity Check]
+    B --> C[Conversational Query Resolution]
+    C --> D{Supported Numerical Template?}
+    D -->|Yes| E[Verified Evidence Store]
+    E --> F[Source and Operand Validation]
+    F --> G[Decimal Arithmetic or Ranking]
+    G --> H[Calculation Trace and PDF Citations]
+    D -->|No| I[Verified Table Lookup or Existing RAG]
+```
+
+#### Capabilities and safeguards
+
+- Decimal subtraction, ratios and relative percentage changes.
+- Explicit distinction between percentage points and relative percentages.
+- Constrained ranking with strict and inclusive parameter budgets.
+- Complete eight-model evidence required for ranking.
+- Source fingerprint checks and rejection of missing, duplicate or unapproved evidence.
+- Pairwise metric, unit, dataset and source compatibility checks.
+- Rejection of invalid numerical values and zero denominators.
+- Operand-level PDF citations and evaluated-model tables.
+- Abstention when no model satisfies a supported constraint.
+- Strict query templates; unsupported contexts do not trigger local calculations.
+
+#### Example results
+
+| Operation | Result |
+|---|---:|
+| B7 minus B0 parameters | 60.7M |
+| B7 / B0 parameter ratio | Approximately 12.45× |
+| B0 to B7 top-1 accuracy improvement | 7.2 percentage points |
+| Relative top-1 accuracy improvement | Approximately 9.34% |
+| B7 minus B0 FLOPS | 36.61B |
+| Highest top-1 accuracy under 20M parameters | B4 — 82.9% |
+| Lowest FLOPS | B0 — 390M |
+| Highest accuracy under 1M parameters | ABSTAINED — no eligible model |
+
+#### Numerical benchmark
+
+| Metric | Measured result |
+|---|---:|
+| Expected outcome agreement | 12/12 (100%) |
+| Incorrect outcomes | 0 |
+| Mean engine latency | 6.224 ms |
+| Median engine latency | 6.693 ms |
+| Minimum engine latency | 0.101 ms |
+| Maximum engine latency | 12.838 ms |
+| External LLM calls | 0 |
+| Numerical parser tests | 20/20 |
+| Numerical safety tests | 16/16 |
+| Previous table regression tests | 73/73 |
+| Combined recorded regression results | 109/109 |
+| Distinct live acceptance queries | 8/8 |
+
+The benchmark includes five arithmetic queries, five ranking queries, one unsatisfiable constraint and one unsupported private-dataset query. The unsupported case measures parser rejection, not end-to-end RAG abstention. Engine latency excludes HTTP and Streamlit overhead and includes the fast unsupported-query rejection.
+
+Recorded web API latencies for seven distinct queries and one repeated ranking query ranged from 0.125 to 0.264 seconds (mean 0.184 seconds). The lowest-FLOPS live query also returned the expected result, but its latency was not recorded in the supplied output.
+
+#### Reproduce the benchmark
+
+```bash
+python evaluation/numerical_benchmark.py
+```
+
+Artifacts:
+
+- [Numerical benchmark CSV](evaluation/v3_results/numerical_benchmark.csv)
+- [Numerical benchmark summary](evaluation/v3_results/numerical_benchmark_summary.json)
+
+#### Limitations
+
+This is a development benchmark of supported templates, not independent evidence of general-purpose numerical reasoning accuracy. Calculations are restricted to the approved EfficientNet table; cross-table reasoning, unrestricted natural language, exhaustive ranking compatibility checks and exact cell highlighting remain incomplete. Results inherit the precision of the published source values. Ordinary RAG still depends on Gemini.
+
+### 7. End-to-End Conflicting PDF Evaluation
+
+V3 extends the earlier synthetic-evidence experiment to actual PDF ingestion, chunking, document-diverse Lite retrieval, Gemini generation, citation validation and semantic verification. Eight explicitly labelled synthetic PDFs are processed in an isolated evaluation corpus, without using the production answer cache or approved numerical evidence store.
+
+```mermaid
+flowchart TD
+    A[Eight Synthetic PDFs] --> B[PDF Parsing and Chunking]
+    B --> C[Document-Diverse Lite Retrieval]
+    C --> D[RAG Generation and Verification]
+    D --> E[Response Status and Cited Claims]
+    E --> F[Original PDF Quotation Audit]
+    F --> G[Checkpointed Benchmark Results]
+```
+
+#### Recorded results
+
+| Case | Expected status | Actual status | Outcome | Latency |
+|---|---|---|---|---:|
+| C01: Identical conditions, 85% vs 91% | CONFLICT | CONFLICT | PASS | 6.263s |
+| C02: Different datasets, 82% vs 94% | SUPPORTED | SUPPORTED | PASS | 4.433s |
+| C03: Different metrics, 79% top-1 vs 96% top-5 | SUPPORTED | SUPPORTED | PASS | 21.730s |
+| C04: Agreement on 12M parameters | SUPPORTED | SUPPORTED | PASS | 4.576s |
+| C05: Missing parameter evidence | ABSTAINED | ABSTAINED | PASS | 1.016s |
+| C06: Unspecified dataset | AMBIGUOUS or SUPPORTED | PARTIAL | FAIL | 5.723s |
+
+| Metric | Result |
+|---|---:|
+| Strict benchmark passes | 5/6 (83.33%) |
+| Expected status agreement | 5/6 (83.33%) |
+| Genuine conflicts detected | 1/1 |
+| False conflicts | 0 |
+| Original PDF quotation audit | 10/10 (100%) |
+| Required source coverage | 5/5 applicable cases |
+| Expected values preserved | 5/5 applicable cases |
+| Mean latency | 7.290082s |
+| Terminal service errors | 0 |
+
+C06 preserved both dataset-specific values and citations and explicitly identified the missing dataset and metric context. Its PARTIAL status did not match the predefined acceptance criteria. The original failure is retained rather than changing the scoring after evaluation.
+
+C03 encountered a Gemini 504 timeout during query planning but completed successfully. Its latency includes that interruption.
+
+#### Reproducibility
+
+```bash
+python evaluation/build_conflict_corpus.py
+python evaluation/ingest_conflict_corpus.py
+python evaluation/conflict_benchmark.py
+```
+
+The benchmark requires Gemini access and saves completed cases after each question. Rerunning resumes completed cases and retries terminal service errors. Archive the existing details file before starting a fresh run.
+
+- [Detailed conflict results](evaluation/v3_results/conflict_benchmark_details.json)
+- [Conflict benchmark summary](evaluation/v3_results/conflict_benchmark_summary.json)
+
+The generated PDFs are synthetic test fixtures, not real scientific findings. The evaluation covers PDF-to-RAG-pipeline execution, not HTTP or Streamlit integration. The small controlled sample does not establish general conflict detection accuracy; quotation presence and expected-value matching do not independently prove full semantic correctness. Raw retrieval recall was not measured separately.
+
+### 8. Full Comparative Benchmark (In Progress)
+
+The historical V1 benchmark completed 40 questions with 82.50% status accuracy. A checkpointed HTTP benchmark now evaluates the frozen V2 release (`v2.0.0`, commit `68d1150`) and V3 in Lite mode using identical PDF fingerprints and the same 40-question dataset.
+
+At the last confirmed checkpoint, V2 completed 21/40 questions and V3 completed 5/40. Both runs were interrupted by Gemini service failures. These unequal subsets are not a valid final head-to-head comparison. Historical V1 results are retrospective, not a controlled rerun. Final comparative and cache performance results remain pending.
+
+| Metric | V1 historical | V2 partial | V3 pre-auth partial |
+|---|---:|---:|---:|
+| Completed questions | 40/40 | 21/40 | 5/40 |
+| Correct statuses | 33 | 18 | 5 |
+| Status agreement | 82.50% | 85.71% | 100% |
+| Mean server latency | 12.832s | 5.208s | 4.111s |
+| Mean HTTP latency | Not measured | 5.329s | 4.158s |
+
+Do not interpret these unequal subsets as an overall improvement. The benchmark checkpoints must be resumed against the original pre-authentication implementation (local tag `v3-pre-auth-benchmark`, if created) and frozen V2 worktree. The later authenticated and expanded retrieval release is a different configuration. Retry replacement may omit earlier failed attempts from usage totals. Preserve the original checkpoints; do not clear production user caches for benchmarking.
+
+### 9. Docker Deployment and Automated CI
+
+CiteGuard provides separate Python 3.11 Slim containers for FastAPI and Streamlit, orchestrated by Docker Compose. The frontend connects to the backend through the internal Compose network. Host ports are bound to loopback, and named volumes preserve application data.
+
+```mermaid
+flowchart TD
+    U[Local Browser] --> F[Streamlit - 8501]
+    F --> B[FastAPI - 8000]
+    B --> P[(PDF Volume)]
+    B --> C[(Processed Evidence Volume)]
+    B --> S[(SQLite and Table Evidence Volume)]
+    B --> G[Gemini for Ordinary RAG]
+```
+
+#### Cloud CI validation
+
+| Metric | Recorded result |
+|---|---|
+| Workflow | CiteGuard Docker CI |
+| Job | docker-smoke-test |
+| Run | 1 |
+| Result | Passed |
+| Duration | 1 minute 53 seconds |
+| Local Docker installation | Not required for CI |
+
+The successful GitHub Actions job validates image builds, Compose startup, backend and frontend health, the eight-document corpus (103 pages and 473 chunks), registry integrity and an offline numerical reasoning request yielding 60.7 million parameters with zero external LLM calls. The workflow also performs container cleanup.
+
+[View GitHub Actions](https://github.com/codewithtrisha09/CiteGuard/actions/workflows/docker-ci.yml).
+
+#### Limitations
+
+Cloud smoke testing is not public production deployment or exhaustive integration testing. Dependency versions are unpinned. Persistent-volume migration and restart persistence testing remain outstanding. Authentication and lightweight monitoring were subsequently added and selected checks passed in later CI runs. The application should not be publicly exposed.
+
+### 10. Authentication and Multi-User Isolation
+
+The authenticated API creates independent workspaces under `storage/workspaces/<user_id>/`, each with its own PDFs, processed evidence, registry, query history and answer cache. New accounts start empty. The original development corpus is retained separately. The public approved numerical evidence store is only usable when matching source PDFs are present in the current workspace and pass source validation.
+
+```mermaid
+flowchart TD
+    U[Streamlit user] --> A[Bearer session authentication]
+    A --> W[Authenticated workspace]
+    W --> P[Private PDFs and chunks]
+    W --> D[Private SQLite history and cache]
+    P --> R[Expanded Lite retrieval]
+    R --> V[Generation and verification]
+    A --> S[(Account and session database)]
+```
+
+Passwords use salted PBKDF2-SHA256 (600,000 iterations); session tokens are stored as digests, expire after eight hours and can be revoked. Conversation context is browser-session scoped and cleared on account switching. Local tests: 6/6 authentication and isolation tests, 8/8 reported live acceptance checks. The selected combined suite subsequently passed 147/147. This is not an independent security audit. HTTPS, rate limiting, account recovery and comprehensive concurrency/security testing remain outstanding.
+
+### 11. Lightweight Operational Monitoring
+
+Backend operator logs emit JSON events `http_request`, `provider_attempt` and `answer_outcome`. Request identifiers correlate events and are returned as `X-Request-ID` on normal responses. HTTP status and scientific answer status are tracked separately. Provider attempts record failure category, duration and fallback recovery. New telemetry excludes raw request bodies, credentials, account IDs and question text; existing logs still require restricted access.
+
+```mermaid
+flowchart LR
+    Q[API request] --> I[Request ID]
+    I --> H[HTTP event]
+    I --> P[Provider attempt events]
+    I --> A[Answer outcome event]
+    H --> L[Operator logs]
+    P --> L
+    A --> L
+```
+
+| Validation | Result |
+|---|---|
+| Monitoring unit tests | 3/3 |
+| Combined regression suite | 147/147 in 12.54s |
+| Live health request | OK, version 3.0.0-dev, Lite |
+| X-Request-ID | Returned |
+| Latest Docker CI, run #5 | Passed, 1m 43s |
+
+Inspect logs with `docker compose logs backend` or the Uvicorn terminal. No global operational metrics endpoint is exposed to ordinary users. Persistent metrics, alerting, external uptime monitoring and independent security auditing are not included. Unhandled exceptions may not carry the request ID header.
+
+### Additional evaluation: unseen scientific PDF and query expansion
+
+An unseen copy of *Attention Is All You Need* was uploaded into a workspace also containing EfficientNet. The original eight-question development evaluation yielded six supported correct answers, one correct abstention and one false abstention (7/8 expected outcomes). The parameter count was recovered by explicitly mentioning Table 3, but the original wording still failed until retrieval was upgraded.
+
+| Question | Initial outcome |
+|---|---|
+| Transformer contribution | Supported |
+| Base attention heads | Supported: 8 |
+| Attention mechanism comparison | Supported |
+| Dot-product scaling | Supported |
+| WMT14 English–German BLEU | Supported: 28.4 |
+| Big model parameters | False abstention |
+| Optimizer | Supported: Adam |
+| ImageNet accuracy | Correct abstention |
+
+The relevant page 9 chunk was flattened into paragraph text, using `params` and `big`. Baseline BM25 missed it in the top ten; scientific keyword expansion recovered it at rank 2. The implemented expansion plus reciprocal rank fusion recovered it at rank 5 in the offline experiment. After integration, the original natural-language question returned 213 million parameters with a page 9 citation. No paper-specific production rule was added. The original 7/8 score is retained; a complete post-upgrade rerun and independent citation audit have not been performed. A repeated unsupported question also encountered a Gemini service error.
+
+| Retrieval configuration | Source Recall@5 | Complete coverage | Source MRR | Mean latency |
+|---|---:|---:|---:|---:|
+| BM25 | 91.38% | 86.21% | 0.8736 | 3.91ms |
+| Expanded BM25 + RRF | 91.38% | 86.21% | 0.8736 | 8.13ms |
+| Diverse BM25 | 96.55% | 96.55% | 0.8908 | 11.65ms |
+| Diverse Expanded BM25 | 96.55% | 96.55% | 0.8908 | 20.48ms |
+
+Across 29 answerable development questions and 116 retrieval experiments, both expansion comparisons had zero source-recall regressions and zero aggregate improvements. Cross-document recall remained 100% with diversity. The additional mean latency was 8.83ms for the diverse configuration. Expansion uses no additional LLM calls; ordinary RAG still requires Gemini. Source-level recall does not measure exact passage relevance or answer correctness.
+
+```bash
+python evaluation/query_expansion_benchmark.py
+python -m pytest tests/test_scientific_query_expander.py tests/test_lite_retriever.py -v
+```
+
+[Benchmark summary](evaluation/v3_results/query_expansion/summary.json) · [Detailed results](evaluation/v3_results/query_expansion/details.json). Generalization beyond this one additional scientific paper remains unestablished.
+
+### New API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/documents/{id}/pages/{page}/highlight` | Render highlighted supporting evidence |
+| GET | `/cache/stats` | Retrieve answer cache statistics |
+| DELETE | `/cache` | Clear cached answers |
+| GET | `/registry/status` | Registry and corpus integrity diagnostics |
+
+### V3 Development Progress
+
+**10 of 11 milestones completed (90.91%).**
+
+- [x] Interactive PDF evidence highlighting
+- [x] Corpus-aware answer caching
+- [x] Automated document registry initialization
+- [x] Context-aware conversational retrieval
+- [x] Improved scientific table reconstruction (verified EfficientNet scope)
+- [x] Deterministic numerical reasoning (verified EfficientNet scope)
+- [ ] Full comparative benchmark
+- [x] End-to-end conflicting PDF evaluation (controlled synthetic corpus)
+- [x] Docker-based deployment and cloud CI smoke testing
+- [x] Authentication and multi-user isolation (development validation)
+- [x] Lightweight operational monitoring
+
+V3 is feature-frozen at release-candidate stage. Selected local regression tests and Docker CI have passed. Full comparative benchmarking, comprehensive security validation and public deployment remain pending.
 
 ---
 
@@ -1055,6 +1830,7 @@ CiteGuard/
 ### V2 — End-to-End Research Intelligence Platform
 
 - Resource-aware execution profiles.
+- Scientific terminology expansion and sparse rank fusion in the authenticated Lite web API.
 - Standard-library BM25 retrieval.
 - Dynamic PDF document management.
 - SQLite document registry.
@@ -1067,24 +1843,43 @@ CiteGuard/
 - Lightweight local execution.
 - Expanded automated testing.
 
+### V3 — Advanced Research Intelligence (Release Candidate)
+
+- Interactive evidence highlighting.
+- Corpus-aware answer caching.
+- Automated registry initialization and corpus integrity checks.
+- Bounded conversational query rewriting.
+- Hybrid scientific table reconstruction and audited local lookups.
+- Deterministic numerical calculations and constrained ranking with operand citations.
+- End-to-end synthetic PDF conflict evaluation with checkpointed results and original-page citation audits.
+- Docker Compose containerization and successful GitHub Actions cloud smoke testing.
+- Authenticated private research workspaces.
+- Scientific query expansion and unseen-document evaluation.
+- Structured operational monitoring and provider fallback tracking.
+
 ---
 
 ## Limitations
 
 - Scientific PDF parsing remains heuristic.
+- Verified local table lookup is limited to 32 audited EfficientNet cells; corpus-wide extraction and general numerical reasoning remain incomplete.
 - Scanned PDFs without extractable text require OCR, which is not currently implemented.
 - Exact quotation validation may cause false abstentions.
 - Semantic verification relies on an LLM and is not infallible.
 - Cross-document evidence coverage remains imperfect.
-- Conflict detection is limited to retrieved evidence.
+- Conflict detection is limited to retrieved evidence. The six-case synthetic benchmark passed five cases; ambiguity status classification remains imperfect.
 - Full gold-passage annotation is incomplete.
 - The complete V2 pipeline has not undergone a full comparative benchmark.
 - External Gemini API availability affects latency and reliability.
-- Questions are currently evaluated independently rather than using full conversational context.
+- Web conversation resolution is rule-based and session-scoped; general-purpose conversational retrieval remains incomplete.
 - The web application currently uses Lite retrieval.
 - Dynamic corpus changes require rebuilding neural indexes for Standard and Full profiles.
-- The application is intended for local, single-user execution.
-- Production authentication and multi-user isolation are not implemented.
+- The application supports authenticated local multi-user workspaces; production security is not established.
+- HTTPS, rate limiting, account recovery and comprehensive security auditing remain outstanding.
+- Unseen-document evaluation covers one additional paper; generalization across domains is not established.
+- Monitoring is log-based, without persistent metrics or automated alerts.
+- Docker CI validates startup and selected smoke tests, not public deployment or production security.
+- Comparative evaluation remains incomplete due to external Gemini failures.
 
 ---
 
@@ -1105,17 +1900,26 @@ CiteGuard/
 - [x] Streamlit frontend
 - [x] Original PDF page viewer
 - [x] Persistent query history
-- [ ] Evidence highlighting on PDF pages
-- [ ] Context-aware conversational retrieval
-- [ ] Improved scientific table reconstruction
-- [ ] Corpus-aware answer caching
-- [ ] Deterministic numerical reasoning
-- [ ] Full V1 versus V2 comparative benchmark
-- [ ] End-to-end conflicting PDF evaluation
-- [ ] Automated document registry initialization
-- [ ] Docker-based deployment
-- [ ] Authentication and multi-user isolation
-- [ ] Production monitoring
+- [x] Evidence highlighting on PDF pages
+- [x] Context-aware conversational retrieval
+- [x] Improved scientific table reconstruction (verified EfficientNet scope)
+- [x] Corpus-aware answer caching
+- [x] Deterministic numerical reasoning (verified EfficientNet scope)
+- [ ] Full V1 versus V2 versus V3 comparative benchmark
+- [x] End-to-end conflicting PDF evaluation (controlled synthetic corpus)
+- [x] Automated document registry initialization
+- [x] Docker-based deployment and cloud CI smoke testing
+- [x] Authentication and multi-user isolation (development validation)
+- [x] Lightweight operational monitoring
+
+---
+
+### Post-release priorities
+
+- [ ] Resume the pinned comparative benchmark and evaluate the final authenticated release separately.
+- [ ] Broader unseen-document and gold-passage evaluation.
+- [ ] General scientific table reasoning and OCR.
+- [ ] Production security hardening, persistent monitoring and deployment validation.
 
 ---
 
@@ -1123,13 +1927,13 @@ CiteGuard/
 
 CiteGuard is designed for local research workflows.
 
-API credentials and local query history are excluded from version control.
+API credentials, local query history, `storage/auth.db*` and `storage/workspaces/` are excluded from version control. Do not commit private PDFs, session tokens or operational logs.
 
-Retrieved evidence passages and user questions are sent to the configured external LLM provider for generation and verification.
+For ordinary RAG, retrieved evidence passages and user questions are sent to the configured external LLM provider for generation and verification. Supported verified table lookups and numerical calculations execute locally without external LLM requests.
 
 Users should only upload documents that they are authorized to process and transmit.
 
-The application should not be exposed publicly without appropriate authentication, access control, and deployment security.
+The application includes development authentication and workspace isolation, but should not be exposed publicly without HTTPS, rate limiting, hardened deployment configuration and independent security review.
 
 ---
 

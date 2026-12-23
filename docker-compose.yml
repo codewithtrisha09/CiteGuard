@@ -1,0 +1,47 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+
+    image: citeguard-backend:v3
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-2.5-flash}
+
+    volumes:
+      - citeguard_storage:/app/storage
+      - citeguard_pdfs:/app/data/pdfs
+      - citeguard_processed:/app/data/processed
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    image: citeguard-frontend:v3
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      CITEGUARD_API_URL: http://backend:8000
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  citeguard_storage:
+  citeguard_pdfs:
+  citeguard_processed:
