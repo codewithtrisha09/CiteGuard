@@ -10,7 +10,7 @@
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
 ![Tests](https://img.shields.io/badge/V2_Development_Tests-48_Passed-brightgreen)
 ![Version](https://img.shields.io/badge/Version-3.0--dev-blueviolet)
-![V3 Progress](https://img.shields.io/badge/V3_Progress-6%2F11-orange)
+![V3 Progress](https://img.shields.io/badge/V3_Progress-7%2F11-orange)
 
 **Retrieve. Verify. Cite.**
 
@@ -103,6 +103,18 @@ The original V1 pipeline was evaluated on eight computer vision research papers 
 | External LLM calls for benchmark | 0 |
 
 These results apply only to the verified EfficientNet scope.
+
+### V3 conflict evaluation highlights
+
+| Metric | Result |
+|---|---:|
+| Synthetic PDF fixtures | 8 |
+| Strict benchmark passes | 5/6 (83.33%) |
+| Genuine conflicts detected | 1/1 |
+| False conflicts | 0 |
+| Original PDF quotation audit | 10/10 |
+
+These results describe a small controlled synthetic benchmark, not corpus-wide conflict accuracy.
 
 ## Key Features
 
@@ -815,7 +827,7 @@ The system:
 - Verified both individual claims.
 - Avoided choosing an unsupported definitive result.
 
-This experiment tested generation and verification using synthetic evidence rather than full end-to-end conflict retrieval from actual PDFs.
+This V1 experiment tested generation and verification using synthetic evidence rather than full end-to-end conflict retrieval from actual PDFs. V3 extends this evaluation to eight synthetic PDF fixtures (see milestone 7).
 
 ### V2 Lightweight Smoke Test
 
@@ -1083,6 +1095,11 @@ CiteGuard/
 |   |-- table_region_experiment.py
 |   |-- table_visual_audit.py
 |   |-- numerical_benchmark.py
+|   |-- build_conflict_corpus.py
+|   |-- ingest_conflict_corpus.py
+|   |-- conflict_benchmark.py
+|   |-- conflict_corpus/       # Synthetic PDF fixtures
+|   |-- conflict_processed/    # Generated locally
 |   `-- v3_results/
 |
 |-- storage/
@@ -1509,6 +1526,62 @@ Artifacts:
 
 This is a development benchmark of supported templates, not independent evidence of general-purpose numerical reasoning accuracy. Calculations are restricted to the approved EfficientNet table; cross-table reasoning, unrestricted natural language, exhaustive ranking compatibility checks and exact cell highlighting remain incomplete. Results inherit the precision of the published source values. Ordinary RAG still depends on Gemini.
 
+### 7. End-to-End Conflicting PDF Evaluation
+
+V3 extends the earlier synthetic-evidence experiment to actual PDF ingestion, chunking, document-diverse Lite retrieval, Gemini generation, citation validation and semantic verification. Eight explicitly labelled synthetic PDFs are processed in an isolated evaluation corpus, without using the production answer cache or approved numerical evidence store.
+
+```mermaid
+flowchart TD
+    A[Eight Synthetic PDFs] --> B[PDF Parsing and Chunking]
+    B --> C[Document-Diverse Lite Retrieval]
+    C --> D[RAG Generation and Verification]
+    D --> E[Response Status and Cited Claims]
+    E --> F[Original PDF Quotation Audit]
+    F --> G[Checkpointed Benchmark Results]
+```
+
+#### Recorded results
+
+| Case | Expected status | Actual status | Outcome | Latency |
+|---|---|---|---|---:|
+| C01: Identical conditions, 85% vs 91% | CONFLICT | CONFLICT | PASS | 6.263s |
+| C02: Different datasets, 82% vs 94% | SUPPORTED | SUPPORTED | PASS | 4.433s |
+| C03: Different metrics, 79% top-1 vs 96% top-5 | SUPPORTED | SUPPORTED | PASS | 21.730s |
+| C04: Agreement on 12M parameters | SUPPORTED | SUPPORTED | PASS | 4.576s |
+| C05: Missing parameter evidence | ABSTAINED | ABSTAINED | PASS | 1.016s |
+| C06: Unspecified dataset | AMBIGUOUS or SUPPORTED | PARTIAL | FAIL | 5.723s |
+
+| Metric | Result |
+|---|---:|
+| Strict benchmark passes | 5/6 (83.33%) |
+| Expected status agreement | 5/6 (83.33%) |
+| Genuine conflicts detected | 1/1 |
+| False conflicts | 0 |
+| Original PDF quotation audit | 10/10 (100%) |
+| Required source coverage | 5/5 applicable cases |
+| Expected values preserved | 5/5 applicable cases |
+| Mean latency | 7.290082s |
+| Terminal service errors | 0 |
+
+C06 preserved both dataset-specific values and citations and explicitly identified the missing dataset and metric context. Its PARTIAL status did not match the predefined acceptance criteria. The original failure is retained rather than changing the scoring after evaluation.
+
+C03 encountered a Gemini 504 timeout during query planning but completed successfully. Its latency includes that interruption.
+
+#### Reproducibility
+
+```bash
+python evaluation/build_conflict_corpus.py
+python evaluation/ingest_conflict_corpus.py
+python evaluation/conflict_benchmark.py
+```
+
+The benchmark requires Gemini access and saves completed cases after each question. Rerunning resumes completed cases and retries terminal service errors. Archive the existing details file before starting a fresh run.
+
+- [Detailed conflict results](evaluation/v3_results/conflict_benchmark_details.json)
+- [Conflict benchmark summary](evaluation/v3_results/conflict_benchmark_summary.json)
+
+The generated PDFs are synthetic test fixtures, not real scientific findings. The evaluation covers PDF-to-RAG-pipeline execution, not HTTP or Streamlit integration. The small controlled sample does not establish general conflict detection accuracy; quotation presence and expected-value matching do not independently prove full semantic correctness. Raw retrieval recall was not measured separately.
+
 ### New API Endpoints
 
 | Method | Endpoint | Description |
@@ -1520,7 +1593,7 @@ This is a development benchmark of supported templates, not independent evidence
 
 ### V3 Development Progress
 
-**6 of 11 milestones implemented (54.55%).**
+**7 of 11 milestones implemented (63.64%).**
 
 - [x] Interactive PDF evidence highlighting
 - [x] Corpus-aware answer caching
@@ -1529,7 +1602,7 @@ This is a development benchmark of supported templates, not independent evidence
 - [x] Improved scientific table reconstruction (verified EfficientNet scope)
 - [x] Deterministic numerical reasoning (verified EfficientNet scope)
 - [ ] Full comparative benchmark
-- [ ] End-to-end conflicting PDF evaluation
+- [x] End-to-end conflicting PDF evaluation (controlled synthetic corpus)
 - [ ] Docker-based deployment
 - [ ] Authentication and multi-user isolation
 - [ ] Production monitoring
@@ -1579,6 +1652,7 @@ deployment validation are pending.
 - Bounded conversational query rewriting.
 - Hybrid scientific table reconstruction and audited local lookups.
 - Deterministic numerical calculations and constrained ranking with operand citations.
+- End-to-end synthetic PDF conflict evaluation with checkpointed results and original-page citation audits.
 
 ---
 
@@ -1590,7 +1664,7 @@ deployment validation are pending.
 - Exact quotation validation may cause false abstentions.
 - Semantic verification relies on an LLM and is not infallible.
 - Cross-document evidence coverage remains imperfect.
-- Conflict detection is limited to retrieved evidence.
+- Conflict detection is limited to retrieved evidence. The six-case synthetic benchmark passed five cases; ambiguity status classification remains imperfect.
 - Full gold-passage annotation is incomplete.
 - The complete V2 pipeline has not undergone a full comparative benchmark.
 - External Gemini API availability affects latency and reliability.
@@ -1624,8 +1698,8 @@ deployment validation are pending.
 - [x] Improved scientific table reconstruction (verified EfficientNet scope)
 - [x] Corpus-aware answer caching
 - [x] Deterministic numerical reasoning (verified EfficientNet scope)
-- [ ] Full V1 versus V2 comparative benchmark
-- [ ] End-to-end conflicting PDF evaluation
+- [ ] Full V1 versus V2 versus V3 comparative benchmark
+- [x] End-to-end conflicting PDF evaluation (controlled synthetic corpus)
 - [x] Automated document registry initialization
 - [ ] Docker-based deployment
 - [ ] Authentication and multi-user isolation

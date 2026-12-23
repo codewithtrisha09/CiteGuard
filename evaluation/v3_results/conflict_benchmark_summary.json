@@ -1,0 +1,20 @@
+{
+  "planned_cases": 6,
+  "evaluated_cases": 6,
+  "passed_cases": 5,
+  "correct_statuses": 5,
+  "service_errors": 0,
+  "status_distribution": {
+    "CONFLICT": 1,
+    "SUPPORTED": 3,
+    "ABSTAINED": 1,
+    "PARTIAL": 1
+  },
+  "true_conflicts_detected": 1,
+  "false_conflicts": 0,
+  "citations_audited": 10,
+  "valid_citations": 10,
+  "mean_latency_seconds": 7.290082,
+  "scope": "Eight isolated synthetic research PDFs",
+  "limitation": "Small controlled development benchmark. Quotation presence and expected-value matching do not establish complete semantic correctness."
+}
