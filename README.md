@@ -10,7 +10,7 @@
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
 ![Tests](https://img.shields.io/badge/V2_Development_Tests-48_Passed-brightgreen)
 ![Version](https://img.shields.io/badge/Version-3.0--dev-blueviolet)
-![V3 Progress](https://img.shields.io/badge/V3_Progress-5%2F11-orange)
+![V3 Progress](https://img.shields.io/badge/V3_Progress-6%2F11-orange)
 
 **Retrieve. Verify. Cite.**
 
@@ -93,6 +93,17 @@ The original V1 pipeline was evaluated on eight computer vision research papers 
 
 ---
 
+### V3 numerical highlights
+
+| Metric | Result |
+|---|---:|
+| Numerical benchmark agreement | 12/12 |
+| Mean local engine latency | 6.224 ms |
+| Table and numerical regression tests | 109/109 (separate runs) |
+| External LLM calls for benchmark | 0 |
+
+These results apply only to the verified EfficientNet scope.
+
 ## Key Features
 
 ### Document Intelligence
@@ -130,6 +141,12 @@ The original V1 pipeline was evaluated on eight computer vision research papers 
 - Explicit abstention.
 - Ambiguity detection.
 - Cross-document conflict detection.
+
+### Verified Numerical Intelligence
+
+- Local calculations and model ranking using audited scientific table evidence.
+- Calculation traces, source citations and explicit constraint handling.
+- Zero external LLM calls for supported numerical templates.
 
 ### Full-Stack Application
 
@@ -925,6 +942,14 @@ python -m pytest tests/test_table_retriever.py tests/test_table_quality.py tests
 
 The 73 tests passed in 11.56 seconds in the recorded run. This is a development regression result, not exhaustive API integration coverage.
 
+### Numerical reasoning regression tests
+
+```bash
+python -m pytest tests/test_numerical_query_parser.py tests/test_numerical_safety.py -v
+```
+
+The parser suite passed 20/20 in 0.97 seconds and the safety suite passed 16/16 in 1.19 seconds. A combined parser and table regression run passed 93/93 in 9.71 seconds. Together with the separately executed safety suite, 109 distinct tests passed; this is not a single full-repository test run.
+
 ### Run the Complete Test Suite
 
 Requires full retrieval dependencies:
@@ -1019,6 +1044,9 @@ CiteGuard/
 |   |-- table_retriever.py
 |   |-- structured_table_chunks.py
 |   |-- structured_answer.py
+|   |-- numerical_reasoner.py
+|   |-- numerical_query_parser.py
+|   |-- numerical_answer.py
 |   `-- pipeline.py
 |
 |-- tests/
@@ -1037,7 +1065,9 @@ CiteGuard/
 |   |-- test_table_geometry.py
 |   |-- test_native_table_detector.py
 |   |-- test_table_quality.py
-|   `-- test_table_retriever.py
+|   |-- test_table_retriever.py
+|   |-- test_numerical_query_parser.py
+|   `-- test_numerical_safety.py
 |
 |-- evaluation/
 |   |-- build_dataset.py
@@ -1052,6 +1082,7 @@ CiteGuard/
 |   |-- table_gold_benchmark.py
 |   |-- table_region_experiment.py
 |   |-- table_visual_audit.py
+|   |-- numerical_benchmark.py
 |   `-- v3_results/
 |
 |-- storage/
@@ -1395,8 +1426,88 @@ The approved public research evidence is stored in `storage/table_evidence.json`
 - Unsupported question formats and contexts use ordinary RAG.
 - The local lookup path is integrated into the web API; CLI parity is not established.
 - Structured citations display the original PDF page; exact coordinate-based highlighting is pending.
-- General arithmetic, ranking and cross-table numerical reasoning are separate future work.
+- Supported arithmetic and ranking are implemented in milestone 6; general cross-table reasoning remains future work.
 - Local lookup avoids external generation, but ordinary RAG still depends on Gemini.
+
+### 6. Deterministic Numerical Reasoning
+
+The web API now supports local arithmetic and constrained model selection using the 32 audited EfficientNet B0–B7 numerical cells from ImageNet Table 2. Supported questions bypass Gemini and the ordinary answer cache.
+
+#### Architecture
+
+```mermaid
+flowchart TD
+    A[User Question] --> B[Corpus Integrity Check]
+    B --> C[Conversational Query Resolution]
+    C --> D{Supported Numerical Template?}
+    D -->|Yes| E[Verified Evidence Store]
+    E --> F[Source and Operand Validation]
+    F --> G[Decimal Arithmetic or Ranking]
+    G --> H[Calculation Trace and PDF Citations]
+    D -->|No| I[Verified Table Lookup or Existing RAG]
+```
+
+#### Capabilities and safeguards
+
+- Decimal subtraction, ratios and relative percentage changes.
+- Explicit distinction between percentage points and relative percentages.
+- Constrained ranking with strict and inclusive parameter budgets.
+- Complete eight-model evidence required for ranking.
+- Source fingerprint checks and rejection of missing, duplicate or unapproved evidence.
+- Pairwise metric, unit, dataset and source compatibility checks.
+- Rejection of invalid numerical values and zero denominators.
+- Operand-level PDF citations and evaluated-model tables.
+- Abstention when no model satisfies a supported constraint.
+- Strict query templates; unsupported contexts do not trigger local calculations.
+
+#### Example results
+
+| Operation | Result |
+|---|---:|
+| B7 minus B0 parameters | 60.7M |
+| B7 / B0 parameter ratio | Approximately 12.45× |
+| B0 to B7 top-1 accuracy improvement | 7.2 percentage points |
+| Relative top-1 accuracy improvement | Approximately 9.34% |
+| B7 minus B0 FLOPS | 36.61B |
+| Highest top-1 accuracy under 20M parameters | B4 — 82.9% |
+| Lowest FLOPS | B0 — 390M |
+| Highest accuracy under 1M parameters | ABSTAINED — no eligible model |
+
+#### Numerical benchmark
+
+| Metric | Measured result |
+|---|---:|
+| Expected outcome agreement | 12/12 (100%) |
+| Incorrect outcomes | 0 |
+| Mean engine latency | 6.224 ms |
+| Median engine latency | 6.693 ms |
+| Minimum engine latency | 0.101 ms |
+| Maximum engine latency | 12.838 ms |
+| External LLM calls | 0 |
+| Numerical parser tests | 20/20 |
+| Numerical safety tests | 16/16 |
+| Previous table regression tests | 73/73 |
+| Combined recorded regression results | 109/109 |
+| Distinct live acceptance queries | 8/8 |
+
+The benchmark includes five arithmetic queries, five ranking queries, one unsatisfiable constraint and one unsupported private-dataset query. The unsupported case measures parser rejection, not end-to-end RAG abstention. Engine latency excludes HTTP and Streamlit overhead and includes the fast unsupported-query rejection.
+
+Recorded web API latencies for seven distinct queries and one repeated ranking query ranged from 0.125 to 0.264 seconds (mean 0.184 seconds). The lowest-FLOPS live query also returned the expected result, but its latency was not recorded in the supplied output.
+
+#### Reproduce the benchmark
+
+```bash
+python evaluation/numerical_benchmark.py
+```
+
+Artifacts:
+
+- [Numerical benchmark CSV](evaluation/v3_results/numerical_benchmark.csv)
+- [Numerical benchmark summary](evaluation/v3_results/numerical_benchmark_summary.json)
+
+#### Limitations
+
+This is a development benchmark of supported templates, not independent evidence of general-purpose numerical reasoning accuracy. Calculations are restricted to the approved EfficientNet table; cross-table reasoning, unrestricted natural language, exhaustive ranking compatibility checks and exact cell highlighting remain incomplete. Results inherit the precision of the published source values. Ordinary RAG still depends on Gemini.
 
 ### New API Endpoints
 
@@ -1409,14 +1520,14 @@ The approved public research evidence is stored in `storage/table_evidence.json`
 
 ### V3 Development Progress
 
-**5 of 11 milestones implemented (45.45%).**
+**6 of 11 milestones implemented (54.55%).**
 
 - [x] Interactive PDF evidence highlighting
 - [x] Corpus-aware answer caching
 - [x] Automated document registry initialization
 - [x] Context-aware conversational retrieval
 - [x] Improved scientific table reconstruction (verified EfficientNet scope)
-- [ ] Deterministic numerical reasoning
+- [x] Deterministic numerical reasoning (verified EfficientNet scope)
 - [ ] Full comparative benchmark
 - [ ] End-to-end conflicting PDF evaluation
 - [ ] Docker-based deployment
@@ -1467,6 +1578,7 @@ deployment validation are pending.
 - Automated registry initialization and corpus integrity checks.
 - Bounded conversational query rewriting.
 - Hybrid scientific table reconstruction and audited local lookups.
+- Deterministic numerical calculations and constrained ranking with operand citations.
 
 ---
 
@@ -1511,7 +1623,7 @@ deployment validation are pending.
 - [x] Context-aware conversational retrieval
 - [x] Improved scientific table reconstruction (verified EfficientNet scope)
 - [x] Corpus-aware answer caching
-- [ ] Deterministic numerical reasoning
+- [x] Deterministic numerical reasoning (verified EfficientNet scope)
 - [ ] Full V1 versus V2 comparative benchmark
 - [ ] End-to-end conflicting PDF evaluation
 - [x] Automated document registry initialization
@@ -1527,7 +1639,7 @@ CiteGuard is designed for local research workflows.
 
 API credentials and local query history are excluded from version control.
 
-For ordinary RAG, retrieved evidence passages and user questions are sent to the configured external LLM provider for generation and verification. Supported verified table lookups execute locally without external LLM requests.
+For ordinary RAG, retrieved evidence passages and user questions are sent to the configured external LLM provider for generation and verification. Supported verified table lookups and numerical calculations execute locally without external LLM requests.
 
 Users should only upload documents that they are authorized to process and transmit.
 
