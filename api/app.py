@@ -1,4 +1,4 @@
-import pymupdf
+﻿import pymupdf
 import time
 import os
 import hashlib
@@ -37,7 +37,7 @@ from fastapi import (
 from pydantic import BaseModel, Field
 
 from src.document_service import DocumentService
-from src.lite_retriever import LiteRetriever
+from src.expanded_lite_retriever import ExpandedLiteRetriever
 from src.diverse_retriever import DiverseRetriever
 
 
@@ -141,7 +141,7 @@ class QuestionRequest(BaseModel):
 
 def get_pipeline(service):
     from src.pipeline import CiteGuardPipeline
-    retriever = DiverseRetriever(LiteRetriever(chunks_path=service.chunks_path))
+    retriever = DiverseRetriever(ExpandedLiteRetriever(chunks_path=service.chunks_path))
     pipeline = CiteGuardPipeline(retriever=retriever, profile="lite")
     try:
         pipeline.table_retriever = TableRetriever(
@@ -646,3 +646,4 @@ def registry_status(ws: Workspace = Depends(workspace)):
                 service
             )
         }
+

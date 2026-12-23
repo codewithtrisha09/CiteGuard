@@ -1,0 +1,97 @@
+{
+  "questions": 29,
+  "configurations": 4,
+  "total_retrieval_experiments": 116,
+  "external_llm_calls": 0,
+  "summaries": [
+    {
+      "configuration": "BM25",
+      "questions": 29,
+      "top_k": 5,
+      "source_recall_at_5": 0.9137931034482759,
+      "source_hit_rate_at_5": 0.9655172413793104,
+      "complete_source_coverage": 0.8620689655172413,
+      "source_mrr": 0.8735632183908046,
+      "mean_latency_ms": 3.913589672924116,
+      "category_recall": {
+        "factual": 1.0,
+        "numerical": 0.8333333333333334,
+        "table": 1.0,
+        "cross_document": 0.7,
+        "multi_part": 1.0
+      }
+    },
+    {
+      "configuration": "Expanded BM25 + RRF",
+      "questions": 29,
+      "top_k": 5,
+      "source_recall_at_5": 0.9137931034482759,
+      "source_hit_rate_at_5": 0.9655172413793104,
+      "complete_source_coverage": 0.8620689655172413,
+      "source_mrr": 0.8735632183908046,
+      "mean_latency_ms": 8.130982734969464,
+      "category_recall": {
+        "factual": 1.0,
+        "numerical": 0.8333333333333334,
+        "table": 1.0,
+        "cross_document": 0.7,
+        "multi_part": 1.0
+      }
+    },
+    {
+      "configuration": "Diverse BM25",
+      "questions": 29,
+      "top_k": 5,
+      "source_recall_at_5": 0.9655172413793104,
+      "source_hit_rate_at_5": 0.9655172413793104,
+      "complete_source_coverage": 0.9655172413793104,
+      "source_mrr": 0.8908045977011494,
+      "mean_latency_ms": 11.64715859942652,
+      "category_recall": {
+        "factual": 1.0,
+        "numerical": 0.8333333333333334,
+        "table": 1.0,
+        "cross_document": 1.0,
+        "multi_part": 1.0
+      }
+    },
+    {
+      "configuration": "Diverse Expanded BM25",
+      "questions": 29,
+      "top_k": 5,
+      "source_recall_at_5": 0.9655172413793104,
+      "source_hit_rate_at_5": 0.9655172413793104,
+      "complete_source_coverage": 0.9655172413793104,
+      "source_mrr": 0.8908045977011494,
+      "mean_latency_ms": 20.475310353754924,
+      "category_recall": {
+        "factual": 1.0,
+        "numerical": 0.8333333333333334,
+        "table": 1.0,
+        "cross_document": 1.0,
+        "multi_part": 1.0
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline": "BM25",
+      "candidate": "Expanded BM25 + RRF",
+      "improved_questions": 0,
+      "regressed_questions": 0,
+      "unchanged_questions": 29,
+      "improvements": [],
+      "regressions": []
+    },
+    {
+      "baseline": "Diverse BM25",
+      "candidate": "Diverse Expanded BM25",
+      "improved_questions": 0,
+      "regressed_questions": 0,
+      "unchanged_questions": 29,
+      "improvements": [],
+      "regressions": []
+    }
+  ],
+  "limitation": "Source-level retrieval metrics do not establish exact passage relevance or answer correctness. This is a development-corpus regression benchmark."
+}
