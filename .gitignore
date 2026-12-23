@@ -44,3 +44,4 @@ evaluation/v3_results/table_visual_audit/
 /test_table_geometry.py
 /test_table_quality_demo.py
 /test_table_retrieval_demo.py
+/test_numerical_demo.py

@@ -4,6 +4,9 @@ import os
 import hashlib
 import logging
 from src.structured_answer import try_structured_answer
+from src.numerical_reasoner import NumericalReasoner
+from src.numerical_answer import try_numerical_answer
+from src.numerical_query_parser import parse_numerical_query
 from src.table_retriever import TableRetriever
 from src.registry_initializer import initialize_registry
 from src.corpus_integrity import check_corpus_integrity
@@ -300,6 +303,33 @@ def ask(request: QuestionRequest):
             }
             history.add(request.question, result)
             return result
+
+        # V3: deterministic reasoning before lookup, cache and LLM.
+        numerical = None
+        if parse_numerical_query(resolved_question) is not None:
+            try:
+                numerical = try_numerical_answer(
+                    resolved_question,
+                    NumericalReasoner(
+                        evidence_path=ROOT / "storage/table_evidence.json",
+                        pdf_directory=service.pdf_dir
+                    )
+                )
+            except Exception:
+                logging.getLogger(__name__).exception("Numerical evidence unavailable")
+                numerical = {
+                    "status": "ABSTAINED",
+                    "answer": "Verified numerical evidence is unavailable.",
+                    "answer_method": "DETERMINISTIC_NUMERICAL_REASONING",
+                    "citations": [],
+                    "usage": {"api_calls": 0, "input_tokens": 0, "output_tokens": 0}
+                }
+        if numerical is not None:
+            numerical["query_rewrite"] = rewrite
+            numerical["cache_hit"] = False
+            numerical["latency_seconds"] = round(time.perf_counter() - started, 6)
+            history.add(request.question, numerical)
+            return numerical
 
         # V3: Verified scientific table lookup before LLM and cache.
         try:

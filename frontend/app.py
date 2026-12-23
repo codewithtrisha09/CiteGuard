@@ -267,7 +267,7 @@ def show_answer(result, key):
 
     if (
         result.get("cache_hit") is True
-        and result.get("answer_method") != "VERIFIED_TABLE_LOOKUP"
+        and result.get("answer_method") not in {"VERIFIED_TABLE_LOOKUP", "DETERMINISTIC_NUMERICAL_REASONING"}
     ):
         st.success(
             "Cache HIT — previously verified answer. "
@@ -278,20 +278,35 @@ def show_answer(result, key):
             st.caption(f"Original processing time: {original_latency:.3f}s")
     elif (
         result.get("cache_hit") is False
-        and result.get("answer_method") != "VERIFIED_TABLE_LOOKUP"
+        and result.get("answer_method") not in {"VERIFIED_TABLE_LOOKUP", "DETERMINISTIC_NUMERICAL_REASONING"}
     ):
         st.caption("Cache MISS — freshly processed response.")
 
     table_info = result.get("table_retrieval", {})
     if (
         table_info.get("matched_records", 0)
-        and result.get("answer_method") != "VERIFIED_TABLE_LOOKUP"
+        and result.get("answer_method") not in {"VERIFIED_TABLE_LOOKUP", "DETERMINISTIC_NUMERICAL_REASONING"}
     ):
         st.caption(
             f"Experimental table retrieval: {table_info['matched_records']} candidate cells; "
             f"{table_info.get('promoted_chunks', 0)} matching source chunks prioritized. "
             "Candidates are not independently verified answers."
         )
+
+    if result.get("answer_method") == "DETERMINISTIC_NUMERICAL_REASONING":
+        st.caption("Deterministic numerical reasoning — no Gemini API calls required.")
+        numerical = result.get("numerical_reasoning", {})
+        if numerical.get("formula"):
+            st.markdown("**Calculation trace**")
+            st.code(numerical["formula"], language=None)
+        if numerical.get("evaluated_models"):
+            with st.expander("Evaluated models", expanded=True):
+                st.dataframe([
+                    {"Model": row["model"], "Value": row["value"],
+                     "Unit": row["unit"], "Eligible": row["eligible"],
+                     "Constraint value": row["evidence"][1]["raw_value"] if len(row["evidence"]) > 1 else ""}
+                    for row in numerical["evaluated_models"]
+                ])
 
     st.write(result.get("answer", ""))
 
