@@ -39,7 +39,6 @@ from pydantic import BaseModel, Field
 from src.document_service import DocumentService
 from src.lite_retriever import LiteRetriever
 from src.diverse_retriever import DiverseRetriever
-from src.pipeline import CiteGuardPipeline
 
 
 load_dotenv()
@@ -49,24 +48,68 @@ ROOT = Path(__file__).resolve().parent.parent
 app = FastAPI(
     title="CiteGuard API",
     description="Evidence-grounded scientific document intelligence",
-    version="2.0.0"
+    version="3.0.0-dev"
 )
 
-service = DocumentService(ROOT)
-registry_report = initialize_registry(ROOT)
+from fastapi import Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from src.auth import AuthStore
 
-logging.getLogger("uvicorn.error").info(
-    "Registry initialization: %s",
-    registry_report
-)
-history = QueryHistory(ROOT / "storage/citeguard.db")
-answer_cache = AnswerCache(
-    db_path=ROOT / "storage/citeguard.db",
-    ttl_seconds=86400
-)
-pipeline = None
-
+AUTH = AuthStore(ROOT / "storage/auth.db")
+bearer = HTTPBearer(auto_error=False)
 application_lock = threading.RLock()
+
+class Credentials(BaseModel):
+    username: str = Field(min_length=3, max_length=40)
+    password: str = Field(min_length=1, max_length=128)
+
+
+def authenticated(credentials: HTTPAuthorizationCredentials = Depends(bearer)):
+    uid = AUTH.resolve(credentials.credentials) if credentials else None
+    if uid is None:
+        raise HTTPException(401, "Authentication required", headers={"WWW-Authenticate": "Bearer"})
+    return uid
+
+
+class Workspace:
+    def __init__(self, uid):
+        self.root = ROOT / "storage/workspaces" / uid
+        self.service = DocumentService(self.root)
+        db = self.root / "storage/citeguard.db"
+        self.history = QueryHistory(db)
+        self.answer_cache = AnswerCache(db_path=db, ttl_seconds=86400)
+
+
+def workspace(uid: str = Depends(authenticated)):
+    return Workspace(uid)
+
+
+@app.post("/auth/register", status_code=201)
+def register(request: Credentials):
+    try:
+        AUTH.register(request.username, request.password)
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from None
+    return {"status": "REGISTERED"}
+
+
+@app.post("/auth/login")
+def login(request: Credentials):
+    token = AUTH.login(request.username, request.password)
+    if token is None:
+        raise HTTPException(401, "Invalid credentials")
+    return {"access_token": token, "token_type": "bearer", "expires_in": 28800}
+
+
+@app.get("/auth/me")
+def me(uid: str = Depends(authenticated)):
+    return {"user_id": uid}
+
+
+@app.post("/auth/logout")
+def logout(credentials: HTTPAuthorizationCredentials = Depends(bearer), uid: str = Depends(authenticated)):
+    AUTH.revoke(credentials.credentials)
+    return {"status": "LOGGED_OUT"}
 
 
 class ConversationTurn(BaseModel):
@@ -96,33 +139,15 @@ class QuestionRequest(BaseModel):
         max_length=5
     )
 
-def get_pipeline():
-
-    global pipeline
-
-    if pipeline is None:
-
-        retriever = LiteRetriever(
-            chunks_path=service.chunks_path
-        )
-
-        retriever = DiverseRetriever(retriever)
-
-        pipeline = CiteGuardPipeline(
-            retriever=retriever,
-            profile="lite"
-        )
-
+def get_pipeline(service):
+    from src.pipeline import CiteGuardPipeline
+    retriever = DiverseRetriever(LiteRetriever(chunks_path=service.chunks_path))
+    pipeline = CiteGuardPipeline(retriever=retriever, profile="lite")
     try:
-        from src.table_retriever import TableRetriever
         pipeline.table_retriever = TableRetriever(
-            evidence_path=ROOT / "storage/table_evidence.json",
-            pdf_directory=service.pdf_dir
-        )
+            evidence_path=ROOT / "storage/table_evidence.json", pdf_directory=service.pdf_dir)
     except Exception:
-        logging.getLogger(__name__).exception("Table evidence unavailable")
         pipeline.table_retriever = None
-
     return pipeline
 
 
@@ -131,23 +156,23 @@ def health():
 
     return {
         "status": "ok",
-        "version": "2.0.0",
+        "version": "3.0.0-dev",
         "profile": "lite"
     }
 
 
 @app.get("/documents")
-def documents():
+def documents(ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     return service.list_documents()
 
 
 @app.post("/documents/upload")
 def upload_document(
-    file: UploadFile = File(...)
-):
+    file: UploadFile = File(...), ws: Workspace = Depends(workspace)):
 
-    global pipeline
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
 
     with application_lock:
 
@@ -162,9 +187,6 @@ def upload_document(
                 content
             )
 
-            if result["status"] == "READY":
-                pipeline = None
-
             return result
 
         except ValueError as error:
@@ -176,9 +198,9 @@ def upload_document(
 
 
 @app.delete("/documents/{document_id}")
-def delete_document(document_id: str):
+def delete_document(document_id: str, ws: Workspace = Depends(workspace)):
 
-    global pipeline
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
 
     with application_lock:
 
@@ -191,14 +213,14 @@ def delete_document(document_id: str):
 
         result = service.delete(document_id)
 
-        pipeline = None
 
         return result
 
 
 @app.get("/documents/{document_id}/pdf")
-def download_pdf(document_id: str):
+def download_pdf(document_id: str, ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     document = service.registry.get_document(
         document_id
     )
@@ -219,12 +241,7 @@ def download_pdf(document_id: str):
             detail="PDF file missing."
         )
 
-    return FileResponse(
-        path,
-        media_type="application/pdf",
-        filename=document["filename"],
-        content_disposition_type="inline"
-    )
+    return Response(content=path.read_bytes(), media_type="application/pdf", headers={"Cache-Control": "no-store"})
 def pipeline_fingerprint():
 
     files = [
@@ -248,8 +265,9 @@ def pipeline_fingerprint():
 
 
 @app.post("/ask")
-def ask(request: QuestionRequest):
+def ask(request: QuestionRequest, ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     started = time.perf_counter()
 
     with application_lock:
@@ -356,7 +374,7 @@ def ask(request: QuestionRequest):
             history.add(request.question, structured)
             return structured
 
-        active_pipeline = get_pipeline()
+        active_pipeline = get_pipeline(service)
 
         model = getattr(
             active_pipeline.llm,
@@ -446,8 +464,9 @@ def ask(request: QuestionRequest):
 
 
 @app.get("/stats")
-def stats():
+def stats(ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     with application_lock:
 
         documents = service.list_documents()
@@ -468,13 +487,15 @@ def stats():
 
 
 @app.get("/history")
-def get_history(limit: int = 50):
+def get_history(limit: int = 50, ws: Workspace = Depends(workspace)):
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     return history.list(limit)
 
 
 @app.delete("/history")
-def clear_history():
+def clear_history(ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     with application_lock:
 
         history.clear()
@@ -484,8 +505,9 @@ def clear_history():
 
 
 @app.get("/documents/{document_id}/pages/{page_number}")
-def render_page(document_id: str, page_number: int):
+def render_page(document_id: str, page_number: int, ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     with application_lock:
 
         document = service.registry.get_document(document_id)
@@ -539,9 +561,9 @@ class HighlightRequest(BaseModel):
 def highlight_page(
     document_id: str,
     page_number: int,
-    request: HighlightRequest
-):
+    request: HighlightRequest, ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     with application_lock:
 
         document = service.registry.get_document(
@@ -593,16 +615,18 @@ def highlight_page(
             }
         )
 @app.get("/cache/stats")
-def cache_stats():
+def cache_stats(ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     with application_lock:
 
         return answer_cache.stats()
 
 
 @app.delete("/cache")
-def clear_answer_cache():
+def clear_answer_cache(ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     with application_lock:
 
         answer_cache.clear()
@@ -611,12 +635,13 @@ def clear_answer_cache():
             "status": "CACHE_CLEARED"
         }
 @app.get("/registry/status")
-def registry_status():
+def registry_status(ws: Workspace = Depends(workspace)):
 
+    service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     with application_lock:
 
         return {
-            "startup_report": registry_report,
+            "startup_report": None,
             "integrity": check_corpus_integrity(
                 service
             )

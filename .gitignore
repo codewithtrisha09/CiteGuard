@@ -47,3 +47,6 @@ evaluation/v3_results/table_visual_audit/
 /test_numerical_demo.py
 # Generated synthetic corpus chunks
 /evaluation/conflict_processed/
+# Authentication and private workspaces
+/storage/auth.db*
+/storage/workspaces/

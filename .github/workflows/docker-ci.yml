@@ -1,125 +1,65 @@
 name: CiteGuard Docker CI
-
 on:
   push:
-    branches:
-      - development/v3
-      - main
+    branches: [development/v3, main]
   pull_request:
-    branches:
-      - development/v3
-      - main
+    branches: [development/v3, main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   docker-smoke-test:
-
     runs-on: ubuntu-latest
-
     timeout-minutes: 20
-
     steps:
-
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Verify Docker configuration
-        run: |
-          docker --version
-          docker compose version
-          docker compose config --quiet
-
-      - name: Build container images
-        run: docker compose build
-
-      - name: Start application
-        run: docker compose up -d --wait --wait-timeout 180
-
-      - name: Check backend health
-        run: |
-          curl --fail --silent --show-error \
-            http://127.0.0.1:8000/health
-
-      - name: Check frontend health
-        run: |
-          curl --fail --silent --show-error \
-            http://127.0.0.1:8501/_stcore/health
-
-      - name: Validate corpus integrity
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose build
+      - run: docker compose up -d --wait --wait-timeout 180
+      - run: curl --fail http://127.0.0.1:8000/health
+      - run: curl --fail http://127.0.0.1:8501/_stcore/health
+      - name: Authenticated isolation and offline reasoning
         run: |
           python - <<'PY'
-          import json
-          import urllib.request
-
-          def get(path):
-              with urllib.request.urlopen(
-                  "http://127.0.0.1:8000" + path
-              ) as response:
-                  return json.load(response)
-
-          health = get("/health")
-          stats = get("/stats")
-          registry = get("/registry/status")
-
-          assert health["status"] == "ok"
-          assert health["profile"] == "lite"
-          assert stats["documents"] == 8
-          assert stats["pages"] == 103
-          assert stats["chunks"] == 473
-          assert registry["integrity"]["valid"] is True
-
-          print("Backend health: PASS")
-          print("Corpus statistics: PASS")
-          print("Registry integrity: PASS")
+          import json, urllib.request, urllib.error, uuid
+          from pathlib import Path
+          base = 'http://127.0.0.1:8000'
+          def call(path, method='GET', body=None, token=None, content_type='application/json'):
+              headers = {'Content-Type': content_type}
+              if token: headers['Authorization'] = 'Bearer ' + token
+              if isinstance(body, dict): body = json.dumps(body).encode()
+              with urllib.request.urlopen(urllib.request.Request(base+path, data=body, headers=headers, method=method), timeout=180) as r:
+                  return json.load(r)
+          def account():
+              body = {'username': 'ci-'+uuid.uuid4().hex, 'password': uuid.uuid4().hex}
+              call('/auth/register', 'POST', body)
+              return call('/auth/login', 'POST', body)['access_token']
+          try:
+              call('/documents')
+              raise AssertionError('Unauthenticated access')
+          except urllib.error.HTTPError as e:
+              assert e.code == 401
+          a, b = account(), account()
+          assert call('/stats', token=a)['documents'] == 0
+          boundary = uuid.uuid4().hex
+          pdf = Path('data/pdfs/EfficientNet_2019.pdf').read_bytes()
+          body = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="EfficientNet_2019.pdf"\r\nContent-Type: application/pdf\r\n\r\n'.encode() + pdf + f'\r\n--{boundary}--\r\n'.encode())
+          doc = call('/documents/upload', 'POST', body, a, 'multipart/form-data; boundary='+boundary)['document']['id']
+          assert call('/registry/status', token=a)['integrity']['valid']
+          assert call('/documents', token=b) == []
+          try:
+              call('/documents/'+doc, 'DELETE', token=b)
+              raise AssertionError('Cross-user deletion')
+          except urllib.error.HTTPError as e:
+              assert e.code == 404
+          result = call('/ask', 'POST', {'question':'How many more parameters does EfficientNet-B7 have than EfficientNet-B0?'}, a)
+          assert result['status'] == 'SUPPORTED', result
+          assert result['usage']['api_calls'] == 0
+          assert '60,700,000' in result['answer']
+          assert len(result['citations']) >= 2
+          assert call('/history', token=b) == []
           PY
-
-      - name: Test offline numerical reasoning
-        run: |
-          python - <<'PY'
-          import json
-          import urllib.request
-          from uuid import uuid4
-
-          question = {
-              "question": (
-                  "How many more parameters does "
-                  "EfficientNet-B7 have than EfficientNet-B0?"
-              ),
-              "conversation_id": str(uuid4()),
-              "debug": True
-          }
-
-          request = urllib.request.Request(
-              "http://127.0.0.1:8000/ask",
-              data=json.dumps(question).encode("utf-8"),
-              headers={"Content-Type": "application/json"}
-          )
-
-          with urllib.request.urlopen(
-              request, timeout=30
-          ) as response:
-              result = json.load(response)
-
-          assert result["status"] == "SUPPORTED"
-          assert result["usage"]["api_calls"] == 0
-          assert "60,700,000" in result["answer"]
-          assert len(result["citations"]) >= 2
-
-          print("Offline numerical reasoning: PASS")
-          print("External LLM calls: 0")
-          PY
-
-      - name: Display container status
-        if: always()
-        run: docker compose ps
-
-      - name: Display container logs
-        if: always()
+      - if: always()
         run: docker compose logs --no-color
-
-      - name: Stop containers
-        if: always()
+      - if: always()
         run: docker compose down -v

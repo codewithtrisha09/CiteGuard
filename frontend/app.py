@@ -40,11 +40,14 @@ if "conversation_manager" not in st.session_state:
 def api_request(method, endpoint, **kwargs):
 
     try:
-
+        headers = dict(kwargs.pop("headers", {}))
+        if st.session_state.get("access_token"):
+            headers["Authorization"] = "Bearer " + st.session_state.access_token
         response = requests.request(
             method,
             API_URL + endpoint,
             timeout=180,
+            headers=headers,
             **kwargs
         )
 
@@ -67,6 +70,42 @@ def get_json(endpoint, default=None):
         return default
 
     return response.json()
+
+
+# Authenticate before rendering any private workspace content.
+def reset_session():
+    for key in list(st.session_state.keys()):
+        del st.session_state[key]
+
+if not st.session_state.get("access_token"):
+    st.title("CiteGuard | Sign in")
+    mode = st.radio("Account", ["Login", "Register"])
+    with st.form("auth_form", clear_on_submit=True):
+        username = st.text_input("Username", max_chars=40)
+        password = st.text_input("Password", type="password", max_chars=128)
+        submitted = st.form_submit_button(mode)
+    if submitted:
+        endpoint = "/auth/login" if mode == "Login" else "/auth/register"
+        response = api_request("POST", endpoint, json={"username": username, "password": password})
+        if response is not None:
+            if mode == "Login":
+                token = response.json()["access_token"]
+                reset_session()
+                st.session_state.access_token = token
+                st.rerun()
+            else:
+                st.success("Account created. Select Login to sign in.")
+    st.stop()
+
+if api_request("GET", "/auth/me") is None:
+    reset_session()
+    st.rerun()
+
+if st.sidebar.button("Log out"):
+    if api_request("POST", "/auth/logout") is not None:
+        reset_session()
+        st.rerun()
+    st.stop()
 
 
 # ==========================================
