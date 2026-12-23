@@ -34,3 +34,13 @@ table_geometry_demo.png
 
 # Temporary visual audit outputs
 evaluation/v3_results/table_visual_audit/
+# Local experimental demonstration scripts
+/test_automatic_table.py
+/test_column_detection.py
+/test_expanded_region.py
+/test_geometry_reconstruction.py
+/test_structured_chunks_demo.py
+/test_table_demo.py
+/test_table_geometry.py
+/test_table_quality_demo.py
+/test_table_retrieval_demo.py
