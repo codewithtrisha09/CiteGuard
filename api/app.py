@@ -49,7 +49,7 @@ ROOT = Path(__file__).resolve().parent.parent
 app = FastAPI(
     title="CiteGuard API",
     description="Evidence-grounded scientific document intelligence",
-    version="3.0.0-dev"
+    version="3.0.0"
 )
 
 app.add_middleware(MonitoringMiddleware)
@@ -159,7 +159,7 @@ def health():
 
     return {
         "status": "ok",
-        "version": "3.0.0-dev",
+        "version": "3.0.0",
         "profile": "lite"
     }
 
