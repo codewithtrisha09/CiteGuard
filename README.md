@@ -9,8 +9,10 @@
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
 ![Tests](https://img.shields.io/badge/V2_Development_Tests-48_Passed-brightgreen)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Docker CI](https://github.com/codewithtrisha09/CiteGuard/actions/workflows/docker-ci.yml/badge.svg?branch=development/v3)
 ![Version](https://img.shields.io/badge/Version-3.0--dev-blueviolet)
-![V3 Progress](https://img.shields.io/badge/V3_Progress-7%2F11-orange)
+![V3 Progress](https://img.shields.io/badge/V3_Progress-8%2F11-orange)
 
 **Retrieve. Verify. Cite.**
 
@@ -361,6 +363,8 @@ All profiles retain the same core citation and evidence verification mechanisms.
 | Testing | pytest |
 | CLI | argparse, Rich |
 | Development | Google Colab, VS Code |
+| Containerization | Docker, Docker Compose |
+| CI | GitHub Actions |
 
 ---
 
@@ -513,6 +517,26 @@ Open:
 | Backend health | http://127.0.0.1:8000/health |
 
 Keep both terminals running while using the application.
+
+### Docker Compose Deployment
+
+With Docker Engine and Compose installed, configure `.env` as described above and run:
+
+```bash
+docker compose up -d --build --wait
+docker compose ps
+```
+
+The frontend is available at http://127.0.0.1:8501 and the backend at http://127.0.0.1:8000. Stop any existing local servers using these ports first.
+
+```bash
+docker compose logs -f
+docker compose down
+```
+
+Named volumes preserve PDFs, processed chunks and SQLite storage. Do not use `docker compose down -v` unless you intend to delete these volumes. Existing volumes do not automatically receive updated seed evidence from rebuilt images.
+
+A Gemini key is required for ordinary RAG, but the validated offline numerical smoke test requires no external LLM calls. Docker is not required for the existing Conda workflow.
 
 ### Command-Line Interface
 
@@ -1116,6 +1140,11 @@ CiteGuard/
 |-- main.py
 |-- requirements.txt
 |-- requirements-lite.txt
+|-- Dockerfile.backend
+|-- Dockerfile.frontend
+|-- docker-compose.yml
+|-- .dockerignore
+|-- .github/workflows/docker-ci.yml
 |-- .env.example
 |-- .gitignore
 `-- README.md
@@ -1582,6 +1611,45 @@ The benchmark requires Gemini access and saves completed cases after each questi
 
 The generated PDFs are synthetic test fixtures, not real scientific findings. The evaluation covers PDF-to-RAG-pipeline execution, not HTTP or Streamlit integration. The small controlled sample does not establish general conflict detection accuracy; quotation presence and expected-value matching do not independently prove full semantic correctness. Raw retrieval recall was not measured separately.
 
+### 8. Full Comparative Benchmark (In Progress)
+
+The historical V1 benchmark completed 40 questions with 82.50% status accuracy. A checkpointed HTTP benchmark now evaluates the frozen V2 release (`v2.0.0`, commit `68d1150`) and V3 in Lite mode using identical PDF fingerprints and the same 40-question dataset.
+
+At the last confirmed checkpoint, V2 completed 21/40 questions and V3 completed 5/40. Both runs were interrupted by Gemini service failures. These unequal subsets are not a valid final head-to-head comparison. Historical V1 results are retrospective, not a controlled rerun. Final comparative and cache performance results remain pending.
+
+### 9. Docker Deployment and Automated CI
+
+CiteGuard provides separate Python 3.11 Slim containers for FastAPI and Streamlit, orchestrated by Docker Compose. The frontend connects to the backend through the internal Compose network. Host ports are bound to loopback, and named volumes preserve application data.
+
+```mermaid
+flowchart TD
+    U[Local Browser] --> F[Streamlit - 8501]
+    F --> B[FastAPI - 8000]
+    B --> P[(PDF Volume)]
+    B --> C[(Processed Evidence Volume)]
+    B --> S[(SQLite and Table Evidence Volume)]
+    B --> G[Gemini for Ordinary RAG]
+```
+
+#### Cloud CI validation
+
+| Metric | Recorded result |
+|---|---|
+| Workflow | CiteGuard Docker CI |
+| Job | docker-smoke-test |
+| Run | 1 |
+| Result | Passed |
+| Duration | 1 minute 53 seconds |
+| Local Docker installation | Not required for CI |
+
+The successful GitHub Actions job validates image builds, Compose startup, backend and frontend health, the eight-document corpus (103 pages and 473 chunks), registry integrity and an offline numerical reasoning request yielding 60.7 million parameters with zero external LLM calls. The workflow also performs container cleanup.
+
+[View GitHub Actions](https://github.com/codewithtrisha09/CiteGuard/actions/workflows/docker-ci.yml).
+
+#### Limitations
+
+Cloud smoke testing is not public production deployment or exhaustive integration testing. Dependency versions are unpinned. Persistent-volume migration, restart persistence testing, authentication, multi-user isolation and production monitoring remain to be validated or implemented. The application should not be publicly exposed.
+
 ### New API Endpoints
 
 | Method | Endpoint | Description |
@@ -1593,7 +1661,7 @@ The generated PDFs are synthetic test fixtures, not real scientific findings. Th
 
 ### V3 Development Progress
 
-**7 of 11 milestones implemented (63.64%).**
+**8 of 11 milestones completed (72.73%).**
 
 - [x] Interactive PDF evidence highlighting
 - [x] Corpus-aware answer caching
@@ -1603,13 +1671,11 @@ The generated PDFs are synthetic test fixtures, not real scientific findings. Th
 - [x] Deterministic numerical reasoning (verified EfficientNet scope)
 - [ ] Full comparative benchmark
 - [x] End-to-end conflicting PDF evaluation (controlled synthetic corpus)
-- [ ] Docker-based deployment
+- [x] Docker-based deployment and cloud CI smoke testing
 - [ ] Authentication and multi-user isolation
 - [ ] Production monitoring
 
-V3 remains a development release. Full comparative
-benchmarking, multi-user security, and production
-deployment validation are pending.
+V3 remains a development release. Docker cloud smoke testing has passed. Full comparative benchmarking, multi-user security, production monitoring and public deployment validation remain pending.
 
 ---
 
@@ -1653,6 +1719,7 @@ deployment validation are pending.
 - Hybrid scientific table reconstruction and audited local lookups.
 - Deterministic numerical calculations and constrained ranking with operand citations.
 - End-to-end synthetic PDF conflict evaluation with checkpointed results and original-page citation audits.
+- Docker Compose containerization and successful GitHub Actions cloud smoke testing.
 
 ---
 
@@ -1673,6 +1740,8 @@ deployment validation are pending.
 - Dynamic corpus changes require rebuilding neural indexes for Standard and Full profiles.
 - The application is intended for local, single-user execution.
 - Production authentication and multi-user isolation are not implemented.
+- Docker CI validates startup and selected smoke tests, not public deployment or production security.
+- Comparative evaluation remains incomplete due to external Gemini failures.
 
 ---
 
@@ -1701,7 +1770,7 @@ deployment validation are pending.
 - [ ] Full V1 versus V2 versus V3 comparative benchmark
 - [x] End-to-end conflicting PDF evaluation (controlled synthetic corpus)
 - [x] Automated document registry initialization
-- [ ] Docker-based deployment
+- [x] Docker-based deployment and cloud CI smoke testing
 - [ ] Authentication and multi-user isolation
 - [ ] Production monitoring
 
