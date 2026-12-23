@@ -8,11 +8,11 @@
 ![Gemini](https://img.shields.io/badge/Gemini-LLM-4285F4?logo=google)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
-![Tests](https://img.shields.io/badge/V2_Development_Tests-48_Passed-brightgreen)
+![Tests](https://img.shields.io/badge/V3_Regression_Tests-147_Passed-brightgreen)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Docker CI](https://github.com/codewithtrisha09/CiteGuard/actions/workflows/docker-ci.yml/badge.svg?branch=development/v3)
-![Version](https://img.shields.io/badge/Version-3.0--dev-blueviolet)
-![V3 Progress](https://img.shields.io/badge/V3_Progress-8%2F11-orange)
+![Version](https://img.shields.io/badge/Version-3.0--release--candidate-blueviolet)
+![V3 Progress](https://img.shields.io/badge/V3_Progress-10%2F11-brightgreen)
 
 **Retrieve. Verify. Cite.**
 
@@ -46,6 +46,7 @@ The system combines scientific PDF processing, resource-aware information retrie
 - [Version History](#version-history)
 - [Limitations](#limitations)
 - [Future Roadmap](#future-roadmap)
+- [Security and Privacy](#security-and-privacy)
 
 ---
 
@@ -118,6 +119,23 @@ These results apply only to the verified EfficientNet scope.
 
 These results describe a small controlled synthetic benchmark, not corpus-wide conflict accuracy.
 
+### V3 release-candidate highlights
+
+| Metric | Recorded result |
+|---|---:|
+| Selected combined regression suite | **147/147 in 12.54s** |
+| Authentication and isolation tests | 6/6 |
+| Scientific expansion and Lite retrieval tests | 29/29 |
+| Diverse expanded retrieval Source Recall@5 | 96.55% |
+| Source-recall regressions on development corpus | 0/29 |
+| Query expansion retrieval experiments | 116 |
+| Unseen Transformer paper, first attempt | 7/8 (87.5%) |
+| Previously missed parameter query after upgrade | SUPPORTED, 213M |
+| Latest Docker CI (run #5) | Passed in 1m 43s |
+| Live request tracing | X-Request-ID returned |
+
+These results come from different scoped experiments, not a single end-to-end accuracy benchmark.
+
 ## Key Features
 
 ### Document Intelligence
@@ -142,6 +160,7 @@ These results describe a small controlled synthetic benchmark, not corpus-wide c
 - Multi-part query decomposition.
 - Document-diverse evidence selection.
 - Resource-aware execution profiles.
+- Scientific terminology expansion and sparse rank fusion in the authenticated Lite web API.
 
 ### Reliable Generation
 
@@ -173,6 +192,8 @@ These results describe a small controlled synthetic benchmark, not corpus-wide c
 - Corpus statistics.
 - Response status and latency analytics.
 - Lightweight local execution without PyTorch or FAISS.
+- Account registration, expiring bearer sessions and isolated research workspaces.
+- Operator-side structured request, provider and answer-outcome logging.
 
 ---
 
@@ -228,7 +249,7 @@ flowchart TD
     class G generation
 ```
 
-The web application currently uses Lite retrieval with document-diverse evidence selection. Standard and Full retrieval profiles are available through the CLI.
+The web application currently uses expanded Lite retrieval with document-diverse evidence selection in authenticated workspaces. Standard and Full retrieval profiles are available through the CLI.
 
 ---
 
@@ -407,8 +428,7 @@ The original research papers remain the intellectual property of their respectiv
 The document registry initializes automatically when
 the FastAPI backend starts.
 
-For an existing processed corpus, no manual registration
-is required.
+Existing processed corpora can be registered automatically. In authenticated V3, new accounts start with empty private libraries; upload PDFs through the UI. The original shared development corpus is not automatically exposed to new accounts.
 
 Registry and corpus integrity diagnostics are available at:
 
@@ -516,7 +536,7 @@ Open:
 | FastAPI documentation | http://127.0.0.1:8000/docs |
 | Backend health | http://127.0.0.1:8000/health |
 
-Keep both terminals running while using the application.
+Keep both terminals running while using the application. Register a new account (username 3–40 characters, password 12–128 characters), log in and upload PDFs to your private workspace. The CLI continues to use the development corpus and is not an authenticated multi-user interface.
 
 ### Docker Compose Deployment
 
@@ -534,7 +554,7 @@ docker compose logs -f
 docker compose down
 ```
 
-Named volumes preserve PDFs, processed chunks and SQLite storage. Do not use `docker compose down -v` unless you intend to delete these volumes. Existing volumes do not automatically receive updated seed evidence from rebuilt images.
+Named volumes preserve PDFs, processed chunks and SQLite storage, including private workspaces under the storage volume. Do not use `docker compose down -v` unless you intend to delete these volumes. Existing volumes do not automatically receive updated seed evidence from rebuilt images.
 
 A Gemini key is required for ordinary RAG, but the validated offline numerical smoke test requires no external LLM calls. Docker is not required for the existing Conda workflow.
 
@@ -678,11 +698,15 @@ CiteGuard returned `CONFLICT`, preserved both reported values, and avoided selec
 
 ## API Reference
 
-The FastAPI backend exposes the following REST endpoints.
+The FastAPI backend exposes the following REST endpoints. Workspace endpoints require an `Authorization: Bearer <token>` header. Health and registration/login are public; logout and identity require authentication.
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/health` | Backend health and version |
+| POST | `/auth/register` | Create account (201 on success) |
+| POST | `/auth/login` | Obtain bearer session token |
+| GET | `/auth/me` | Current authenticated identity |
+| POST | `/auth/logout` | Revoke current session |
 | GET | `/documents` | List registered documents |
 | POST | `/documents/upload` | Upload and process a PDF |
 | DELETE | `/documents/{id}` | Remove a document |
@@ -692,6 +716,10 @@ The FastAPI backend exposes the following REST endpoints.
 | GET | `/stats` | Corpus statistics |
 | GET | `/history` | Persistent query history |
 | DELETE | `/history` | Clear query history |
+
+### Authentication example
+
+Register and log in through the Streamlit UI or Swagger at `/docs`. Login accepts JSON with `username` and `password`, and returns `access_token`, `token_type` and `expires_in` (28,800 seconds). Use the returned token in the Authorization header for subsequent workspace requests. Never publish tokens or passwords.
 
 ### Example API Request
 
@@ -986,6 +1014,14 @@ python -m pytest tests/test_numerical_query_parser.py tests/test_numerical_safet
 
 The parser suite passed 20/20 in 0.97 seconds and the safety suite passed 16/16 in 1.19 seconds. A combined parser and table regression run passed 93/93 in 9.71 seconds. Together with the separately executed safety suite, 109 distinct tests passed; this is not a single full-repository test run.
 
+### Final V3 selected regression suite
+
+```bash
+python -m pytest tests/test_auth_store.py tests/test_user_isolation.py tests/test_numerical_query_parser.py tests/test_numerical_safety.py tests/test_table_retriever.py tests/test_table_quality.py tests/test_native_table_detector.py tests/test_table_geometry.py tests/test_numeric_normalizer.py tests/test_scientific_query_expander.py tests/test_lite_retriever.py tests/test_monitoring.py -q
+```
+
+Recorded result: **147 passed in 12.54s**. This includes the final retrieval and monitoring integration; it is not the entire repository test suite or a code coverage measurement.
+
 ### Run the Complete Test Suite
 
 Requires full retrieval dependencies:
@@ -1083,6 +1119,10 @@ CiteGuard/
 |   |-- numerical_reasoner.py
 |   |-- numerical_query_parser.py
 |   |-- numerical_answer.py
+|   |-- auth.py
+|   |-- scientific_query_expander.py
+|   |-- expanded_lite_retriever.py
+|   |-- monitoring.py
 |   `-- pipeline.py
 |
 |-- tests/
@@ -1103,7 +1143,11 @@ CiteGuard/
 |   |-- test_table_quality.py
 |   |-- test_table_retriever.py
 |   |-- test_numerical_query_parser.py
-|   `-- test_numerical_safety.py
+|   |-- test_numerical_safety.py
+|   |-- test_auth_store.py
+|   |-- test_user_isolation.py
+|   |-- test_scientific_query_expander.py
+|   `-- test_monitoring.py
 |
 |-- evaluation/
 |   |-- build_dataset.py
@@ -1122,12 +1166,16 @@ CiteGuard/
 |   |-- build_conflict_corpus.py
 |   |-- ingest_conflict_corpus.py
 |   |-- conflict_benchmark.py
+|   |-- query_expansion_benchmark.py
+|   |-- comparative_benchmark.py # Local, incomplete benchmark
 |   |-- conflict_corpus/       # Synthetic PDF fixtures
 |   |-- conflict_processed/    # Generated locally
 |   `-- v3_results/
 |
 |-- storage/
-|   `-- table_evidence.json   # Approved public evidence
+|   |-- table_evidence.json   # Approved public evidence
+|   |-- auth.db               # Local, ignored
+|   `-- workspaces/           # Private, ignored
 |-- build_table_evidence.py
 |-- approve_table_evidence.py
 |-- verify_table_evidence.py
@@ -1154,8 +1202,7 @@ CiteGuard/
 
 ## V3 — Advanced Research Intelligence Platform
 
-> Currently under active development on the `development/v3` branch.
-> The stable V2 release remains available on `main`.
+> V3 release candidate on `development/v3`. The running API reports `3.0.0-dev`. The final release tag and merge are not yet confirmed. V2 remains available at tag `v2.0.0`.
 
 V3 focuses on interactive evidence verification, computational
 efficiency, conversational intelligence, scientific reasoning,
@@ -1617,6 +1664,16 @@ The historical V1 benchmark completed 40 questions with 82.50% status accuracy. 
 
 At the last confirmed checkpoint, V2 completed 21/40 questions and V3 completed 5/40. Both runs were interrupted by Gemini service failures. These unequal subsets are not a valid final head-to-head comparison. Historical V1 results are retrospective, not a controlled rerun. Final comparative and cache performance results remain pending.
 
+| Metric | V1 historical | V2 partial | V3 pre-auth partial |
+|---|---:|---:|---:|
+| Completed questions | 40/40 | 21/40 | 5/40 |
+| Correct statuses | 33 | 18 | 5 |
+| Status agreement | 82.50% | 85.71% | 100% |
+| Mean server latency | 12.832s | 5.208s | 4.111s |
+| Mean HTTP latency | Not measured | 5.329s | 4.158s |
+
+Do not interpret these unequal subsets as an overall improvement. The benchmark checkpoints must be resumed against the original pre-authentication implementation (local tag `v3-pre-auth-benchmark`, if created) and frozen V2 worktree. The later authenticated and expanded retrieval release is a different configuration. Retry replacement may omit earlier failed attempts from usage totals. Preserve the original checkpoints; do not clear production user caches for benchmarking.
+
 ### 9. Docker Deployment and Automated CI
 
 CiteGuard provides separate Python 3.11 Slim containers for FastAPI and Streamlit, orchestrated by Docker Compose. The frontend connects to the backend through the internal Compose network. Host ports are bound to loopback, and named volumes preserve application data.
@@ -1648,7 +1705,82 @@ The successful GitHub Actions job validates image builds, Compose startup, backe
 
 #### Limitations
 
-Cloud smoke testing is not public production deployment or exhaustive integration testing. Dependency versions are unpinned. Persistent-volume migration, restart persistence testing, authentication, multi-user isolation and production monitoring remain to be validated or implemented. The application should not be publicly exposed.
+Cloud smoke testing is not public production deployment or exhaustive integration testing. Dependency versions are unpinned. Persistent-volume migration and restart persistence testing remain outstanding. Authentication and lightweight monitoring were subsequently added and selected checks passed in later CI runs. The application should not be publicly exposed.
+
+### 10. Authentication and Multi-User Isolation
+
+The authenticated API creates independent workspaces under `storage/workspaces/<user_id>/`, each with its own PDFs, processed evidence, registry, query history and answer cache. New accounts start empty. The original development corpus is retained separately. The public approved numerical evidence store is only usable when matching source PDFs are present in the current workspace and pass source validation.
+
+```mermaid
+flowchart TD
+    U[Streamlit user] --> A[Bearer session authentication]
+    A --> W[Authenticated workspace]
+    W --> P[Private PDFs and chunks]
+    W --> D[Private SQLite history and cache]
+    P --> R[Expanded Lite retrieval]
+    R --> V[Generation and verification]
+    A --> S[(Account and session database)]
+```
+
+Passwords use salted PBKDF2-SHA256 (600,000 iterations); session tokens are stored as digests, expire after eight hours and can be revoked. Conversation context is browser-session scoped and cleared on account switching. Local tests: 6/6 authentication and isolation tests, 8/8 reported live acceptance checks. The selected combined suite subsequently passed 147/147. This is not an independent security audit. HTTPS, rate limiting, account recovery and comprehensive concurrency/security testing remain outstanding.
+
+### 11. Lightweight Operational Monitoring
+
+Backend operator logs emit JSON events `http_request`, `provider_attempt` and `answer_outcome`. Request identifiers correlate events and are returned as `X-Request-ID` on normal responses. HTTP status and scientific answer status are tracked separately. Provider attempts record failure category, duration and fallback recovery. New telemetry excludes raw request bodies, credentials, account IDs and question text; existing logs still require restricted access.
+
+```mermaid
+flowchart LR
+    Q[API request] --> I[Request ID]
+    I --> H[HTTP event]
+    I --> P[Provider attempt events]
+    I --> A[Answer outcome event]
+    H --> L[Operator logs]
+    P --> L
+    A --> L
+```
+
+| Validation | Result |
+|---|---|
+| Monitoring unit tests | 3/3 |
+| Combined regression suite | 147/147 in 12.54s |
+| Live health request | OK, version 3.0.0-dev, Lite |
+| X-Request-ID | Returned |
+| Latest Docker CI, run #5 | Passed, 1m 43s |
+
+Inspect logs with `docker compose logs backend` or the Uvicorn terminal. No global operational metrics endpoint is exposed to ordinary users. Persistent metrics, alerting, external uptime monitoring and independent security auditing are not included. Unhandled exceptions may not carry the request ID header.
+
+### Additional evaluation: unseen scientific PDF and query expansion
+
+An unseen copy of *Attention Is All You Need* was uploaded into a workspace also containing EfficientNet. The original eight-question development evaluation yielded six supported correct answers, one correct abstention and one false abstention (7/8 expected outcomes). The parameter count was recovered by explicitly mentioning Table 3, but the original wording still failed until retrieval was upgraded.
+
+| Question | Initial outcome |
+|---|---|
+| Transformer contribution | Supported |
+| Base attention heads | Supported: 8 |
+| Attention mechanism comparison | Supported |
+| Dot-product scaling | Supported |
+| WMT14 English–German BLEU | Supported: 28.4 |
+| Big model parameters | False abstention |
+| Optimizer | Supported: Adam |
+| ImageNet accuracy | Correct abstention |
+
+The relevant page 9 chunk was flattened into paragraph text, using `params` and `big`. Baseline BM25 missed it in the top ten; scientific keyword expansion recovered it at rank 2. The implemented expansion plus reciprocal rank fusion recovered it at rank 5 in the offline experiment. After integration, the original natural-language question returned 213 million parameters with a page 9 citation. No paper-specific production rule was added. The original 7/8 score is retained; a complete post-upgrade rerun and independent citation audit have not been performed. A repeated unsupported question also encountered a Gemini service error.
+
+| Retrieval configuration | Source Recall@5 | Complete coverage | Source MRR | Mean latency |
+|---|---:|---:|---:|---:|
+| BM25 | 91.38% | 86.21% | 0.8736 | 3.91ms |
+| Expanded BM25 + RRF | 91.38% | 86.21% | 0.8736 | 8.13ms |
+| Diverse BM25 | 96.55% | 96.55% | 0.8908 | 11.65ms |
+| Diverse Expanded BM25 | 96.55% | 96.55% | 0.8908 | 20.48ms |
+
+Across 29 answerable development questions and 116 retrieval experiments, both expansion comparisons had zero source-recall regressions and zero aggregate improvements. Cross-document recall remained 100% with diversity. The additional mean latency was 8.83ms for the diverse configuration. Expansion uses no additional LLM calls; ordinary RAG still requires Gemini. Source-level recall does not measure exact passage relevance or answer correctness.
+
+```bash
+python evaluation/query_expansion_benchmark.py
+python -m pytest tests/test_scientific_query_expander.py tests/test_lite_retriever.py -v
+```
+
+[Benchmark summary](evaluation/v3_results/query_expansion/summary.json) · [Detailed results](evaluation/v3_results/query_expansion/details.json). Generalization beyond this one additional scientific paper remains unestablished.
 
 ### New API Endpoints
 
@@ -1661,7 +1793,7 @@ Cloud smoke testing is not public production deployment or exhaustive integratio
 
 ### V3 Development Progress
 
-**8 of 11 milestones completed (72.73%).**
+**10 of 11 milestones completed (90.91%).**
 
 - [x] Interactive PDF evidence highlighting
 - [x] Corpus-aware answer caching
@@ -1672,10 +1804,10 @@ Cloud smoke testing is not public production deployment or exhaustive integratio
 - [ ] Full comparative benchmark
 - [x] End-to-end conflicting PDF evaluation (controlled synthetic corpus)
 - [x] Docker-based deployment and cloud CI smoke testing
-- [ ] Authentication and multi-user isolation
-- [ ] Production monitoring
+- [x] Authentication and multi-user isolation (development validation)
+- [x] Lightweight operational monitoring
 
-V3 remains a development release. Docker cloud smoke testing has passed. Full comparative benchmarking, multi-user security, production monitoring and public deployment validation remain pending.
+V3 is feature-frozen at release-candidate stage. Selected local regression tests and Docker CI have passed. Full comparative benchmarking, comprehensive security validation and public deployment remain pending.
 
 ---
 
@@ -1698,6 +1830,7 @@ V3 remains a development release. Docker cloud smoke testing has passed. Full co
 ### V2 — End-to-End Research Intelligence Platform
 
 - Resource-aware execution profiles.
+- Scientific terminology expansion and sparse rank fusion in the authenticated Lite web API.
 - Standard-library BM25 retrieval.
 - Dynamic PDF document management.
 - SQLite document registry.
@@ -1710,7 +1843,7 @@ V3 remains a development release. Docker cloud smoke testing has passed. Full co
 - Lightweight local execution.
 - Expanded automated testing.
 
-### V3 — Advanced Research Intelligence (Development)
+### V3 — Advanced Research Intelligence (Release Candidate)
 
 - Interactive evidence highlighting.
 - Corpus-aware answer caching.
@@ -1720,6 +1853,9 @@ V3 remains a development release. Docker cloud smoke testing has passed. Full co
 - Deterministic numerical calculations and constrained ranking with operand citations.
 - End-to-end synthetic PDF conflict evaluation with checkpointed results and original-page citation audits.
 - Docker Compose containerization and successful GitHub Actions cloud smoke testing.
+- Authenticated private research workspaces.
+- Scientific query expansion and unseen-document evaluation.
+- Structured operational monitoring and provider fallback tracking.
 
 ---
 
@@ -1738,8 +1874,10 @@ V3 remains a development release. Docker cloud smoke testing has passed. Full co
 - Web conversation resolution is rule-based and session-scoped; general-purpose conversational retrieval remains incomplete.
 - The web application currently uses Lite retrieval.
 - Dynamic corpus changes require rebuilding neural indexes for Standard and Full profiles.
-- The application is intended for local, single-user execution.
-- Production authentication and multi-user isolation are not implemented.
+- The application supports authenticated local multi-user workspaces; production security is not established.
+- HTTPS, rate limiting, account recovery and comprehensive security auditing remain outstanding.
+- Unseen-document evaluation covers one additional paper; generalization across domains is not established.
+- Monitoring is log-based, without persistent metrics or automated alerts.
 - Docker CI validates startup and selected smoke tests, not public deployment or production security.
 - Comparative evaluation remains incomplete due to external Gemini failures.
 
@@ -1771,8 +1909,17 @@ V3 remains a development release. Docker cloud smoke testing has passed. Full co
 - [x] End-to-end conflicting PDF evaluation (controlled synthetic corpus)
 - [x] Automated document registry initialization
 - [x] Docker-based deployment and cloud CI smoke testing
-- [ ] Authentication and multi-user isolation
-- [ ] Production monitoring
+- [x] Authentication and multi-user isolation (development validation)
+- [x] Lightweight operational monitoring
+
+---
+
+### Post-release priorities
+
+- [ ] Resume the pinned comparative benchmark and evaluate the final authenticated release separately.
+- [ ] Broader unseen-document and gold-passage evaluation.
+- [ ] General scientific table reasoning and OCR.
+- [ ] Production security hardening, persistent monitoring and deployment validation.
 
 ---
 
@@ -1780,13 +1927,13 @@ V3 remains a development release. Docker cloud smoke testing has passed. Full co
 
 CiteGuard is designed for local research workflows.
 
-API credentials and local query history are excluded from version control.
+API credentials, local query history, `storage/auth.db*` and `storage/workspaces/` are excluded from version control. Do not commit private PDFs, session tokens or operational logs.
 
 For ordinary RAG, retrieved evidence passages and user questions are sent to the configured external LLM provider for generation and verification. Supported verified table lookups and numerical calculations execute locally without external LLM requests.
 
 Users should only upload documents that they are authorized to process and transmit.
 
-The application should not be exposed publicly without appropriate authentication, access control, and deployment security.
+The application includes development authentication and workspace isolation, but should not be exposed publicly without HTTPS, rate limiting, hardened deployment configuration and independent security review.
 
 ---
 
