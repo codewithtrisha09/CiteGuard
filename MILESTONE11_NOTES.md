@@ -1,0 +1,7 @@
+# Operational monitoring (development)
+
+New JSON events in the backend operator logs: `http_request`, `provider_attempt`, `answer_outcome`. Request IDs correlate events and are returned in X-Request-ID for normal responses. Unhandled exceptions may be rendered by outer server middleware without that header. HTTP 200 does not imply scientific success; inspect answer_outcome separately. Provider failures and successful fallback attempts are counted separately. No new global metrics endpoint is exposed to users. Existing health and authenticated registry diagnostics remain unchanged.
+
+Use `docker compose logs backend` or the Uvicorn terminal. New telemetry does not log bodies, raw paths, account IDs, credentials or question text. Existing application and server logs are unchanged and may contain sensitive information; restrict operator log access. No persistent metrics database, alerting, external uptime checks or production security audit is included. Logs are process-local output and retention depends on the host. Monitoring changes source fingerprints and may invalidate old cache entries. Keep comparative benchmark pinned to the pre-authentication tag.
+
+Validation in patch environment: three monitoring tests passed; changed Python modules compile. Full application tests and Docker CI must run in the project environment (Google GenAI dependency unavailable in patch environment).

@@ -3,6 +3,8 @@ import os
 import time
 import logging
 
+from src.monitoring import provider_event
+
 from google import genai
 from google.genai import types
 
@@ -71,7 +73,7 @@ class GeminiClient:
 
         last_error = None
 
-        for model in models:
+        for attempt, model in enumerate(models):
 
             start = time.perf_counter()
 
@@ -134,6 +136,7 @@ class GeminiClient:
                     time.perf_counter() - start
                 )
 
+                provider_event("success", time.perf_counter() - start, fallback=attempt > 0, recovered=attempt > 0)
                 return result
 
             except Exception as error:
@@ -156,6 +159,11 @@ class GeminiClient:
                     code,
                     time.perf_counter() - start
                 )
+
+                telemetry_code = code
+                if telemetry_code is None and (isinstance(error, TimeoutError) or "timeout" in str(error).lower() or "timed out" in str(error).lower()):
+                    telemetry_code = 408
+                provider_event("failure", time.perf_counter() - start, fallback=attempt > 0, code=telemetry_code)
 
                 if not temporary:
 

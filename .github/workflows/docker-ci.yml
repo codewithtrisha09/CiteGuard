@@ -18,6 +18,16 @@ jobs:
       - run: docker compose up -d --wait --wait-timeout 180
       - run: curl --fail http://127.0.0.1:8000/health
       - run: curl --fail http://127.0.0.1:8501/_stcore/health
+      - name: Request tracing smoke test
+        run: |
+          python - <<'PY'
+          import urllib.request
+          ids = []
+          for _ in range(2):
+              with urllib.request.urlopen('http://127.0.0.1:8000/health') as r:
+                  ids.append(r.headers['X-Request-ID'])
+          assert all(ids) and ids[0] != ids[1]
+          PY
       - name: Authenticated isolation and offline reasoning
         run: |
           python - <<'PY'

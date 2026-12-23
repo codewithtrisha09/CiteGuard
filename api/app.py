@@ -1,4 +1,4 @@
-﻿import pymupdf
+import pymupdf
 import time
 import os
 import hashlib
@@ -39,6 +39,7 @@ from pydantic import BaseModel, Field
 from src.document_service import DocumentService
 from src.expanded_lite_retriever import ExpandedLiteRetriever
 from src.diverse_retriever import DiverseRetriever
+from src.monitoring import MonitoringMiddleware, record_answer
 
 
 load_dotenv()
@@ -50,6 +51,8 @@ app = FastAPI(
     description="Evidence-grounded scientific document intelligence",
     version="3.0.0-dev"
 )
+
+app.add_middleware(MonitoringMiddleware)
 
 from fastapi import Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -266,6 +269,12 @@ def pipeline_fingerprint():
 
 @app.post("/ask")
 def ask(request: QuestionRequest, ws: Workspace = Depends(workspace)):
+    result = _ask(request, ws)
+    record_answer(result)
+    return result
+
+
+def _ask(request: QuestionRequest, ws: Workspace):
 
     service, history, answer_cache = ws.service, ws.history, ws.answer_cache
     started = time.perf_counter()
@@ -646,4 +655,3 @@ def registry_status(ws: Workspace = Depends(workspace)):
                 service
             )
         }
-
